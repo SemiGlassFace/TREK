@@ -1,16 +1,4 @@
-import {
-  ChevronDown,
-  Eye,
-  EyeOff,
-  Fingerprint,
-  Globe,
-  Loader2,
-  Lock,
-  Mail,
-  Plane,
-  Shield,
-  User,
-} from 'lucide-react';
+import { ChevronDown, Eye, EyeOff, Fingerprint, Globe, Loader2, Lock, Mail, Plane, Shield, User } from 'lucide-react';
 import React from 'react';
 import ToggleSwitch from '../components/Settings/ToggleSwitch';
 import { SUPPORTED_LANGUAGES, useTranslation } from '../i18n';

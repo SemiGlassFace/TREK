@@ -26,6 +26,7 @@ import MUserMenu from './MUserMenu'
 import { useMobileDashOrder, useMobileDashVisibility, MobileDashWidget } from './MDashWidgets'
 import MNewTripSheet from './MNewTripSheet'
 import { TripAlbumLink } from '../../../components/Dashboard/TripAlbumLink'
+import { TripVisibilityBadge } from '../../../components/Dashboard/TripVisibilityBadge'
 import MContextMenu from '../../components/MContextMenu'
 import { useLongPress } from '../../components/useLongPress'
 import { tripTagKey, type MobileDashToken } from '@trek/shared'
@@ -450,7 +451,7 @@ function MSpotlightCard({ trip, t, onOpen, onLongPress }: {
         ? <img src={trip.cover_image} alt={trip.title} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: coverPositionStyle(trip) }} />
         : <div className="absolute inset-0" style={{ backgroundImage: entityGradient(trip.id) }} />}
       <CoverMenuButton onOpen={onLongPress} />
-        <CoverAlbumLink url={trip.album_url} />
+        <CoverTripBadges trip={trip} />
       <div className="absolute bottom-[10px] inset-x-[10px] rounded-[18px] border border-white/[.16] bg-[rgba(14,14,17,.52)] p-[12px_14px] text-white backdrop-blur-[22px] backdrop-saturate-[1.6] wide:bottom-4 wide:end-auto wide:start-4 wide:w-[min(560px,calc(100%-32px))] wide:p-[16px_18px]">{/* theme-lint-disable — fixed dark glass on the cover photo */}
         {(primaryBadge || secondaryBadge) && (
           <span className="mb-[7px] flex gap-[6px]">
@@ -506,11 +507,14 @@ function SpotlightPill({ icon, label }: { icon: React.ReactElement; label: strin
 }
 
 // ── Trip cards ───────────────────────────────────────────────────────────────
-/** The photo album link, beside the cover's menu button. */
-function CoverAlbumLink({ url }: { url?: string | null }): React.ReactElement {
+const COVER_BADGE_CLS = 'flex h-[34px] w-[34px] items-center justify-center rounded-full border border-white/25 bg-[color:var(--overlay)] text-white backdrop-blur-[8px]'
+
+/** Who sees the trip and its photo album, beside the cover's menu button. */
+function CoverTripBadges({ trip }: { trip: DashboardTrip }): React.ReactElement {
   return (
-    <span className="absolute end-[60px] top-[13px] flex">
-      <TripAlbumLink url={url} variant="phone" className="flex h-[34px] w-[34px] items-center justify-center rounded-full border border-white/25 bg-[color:var(--overlay)] text-white backdrop-blur-[8px]" />
+    <span className="absolute end-[60px] top-[13px] flex gap-[6px]">
+      <TripVisibilityBadge trip={trip} variant="phone" className={COVER_BADGE_CLS} />
+      <TripAlbumLink url={trip.album_url} variant="phone" className={COVER_BADGE_CLS} />
     </span>
   )
 }
@@ -586,7 +590,7 @@ function MTripGridCard({ trip, locale, pluginBadges, onOpen, onLongPress }: {
       <div className="relative h-[96px]" style={coverStyle(trip)}>
         <div className="absolute inset-0 bg-[image:linear-gradient(180deg,rgba(0,0,0,.32),rgba(0,0,0,0)_60%)]" />
         <CoverMenuButton onOpen={onLongPress} />
-        <CoverAlbumLink url={trip.album_url} />
+        <CoverTripBadges trip={trip} />
       </div>
       <div className="p-[9px_12px_12px]">
         {/* The name has the card's whole width; the dates take the line under it. */}
@@ -621,7 +625,7 @@ function MTripListCard({ trip, locale, t, pluginBadges, onOpen, onLongPress }: {
       <div className="relative h-[188px]" style={coverStyle(trip)}>
         <div className="absolute inset-0 bg-[image:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,0)_42%,rgba(0,0,0,.55))]" />
         <CoverMenuButton onOpen={onLongPress} />
-        <CoverAlbumLink url={trip.album_url} />
+        <CoverTripBadges trip={trip} />
         <div className="absolute bottom-[14px] inset-x-4">
           <TripTagChips tags={trip.tags} limit={3} className="mb-1.5 !flex-nowrap" />
           <div dir="auto" className="truncate text-[1.625rem] font-extrabold text-white [text-shadow:0_2px_12px_rgba(0,0,0,.4)]">{trip.title}</div>
