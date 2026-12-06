@@ -14,7 +14,6 @@ import PlaceInspector from '../components/Planner/PlaceInspector'
 import DayDetailPanel from '../components/Planner/DayDetailPanel'
 import PlaceFormModal from '../components/Planner/PlaceFormModal'
 import TripFormModal from '../components/Trips/TripFormModal'
-import SlidingTabs, { TabLabel } from '../components/shared/SlidingTabs'
 import TripMembersModal from '../components/Trips/TripMembersModal'
 import { ReservationModal } from '../components/Planner/ReservationModal'
 import TransitJourneyModal from '../components/Planner/TransitJourneyModal'
@@ -33,7 +32,7 @@ import ConfirmDialog from '../components/shared/ConfirmDialog'
 import { Tooltip } from '../components/shared/Tooltip'
 import type { Reservation } from '../types'
 import { useTripPlannerPage } from './tripPlanner/useTripPlannerPage'
-import { TripAlbumLink } from '../components/Dashboard/TripAlbumLink'
+import { TripTabBar } from './tripPlanner/TripTabBar'
 import { TripPlannerNavbar } from './tripPlanner/TripPlannerNavbar'
 import { useBookingExpenseEditor } from './tripPlanner/useBookingExpenseEditor'
 import { applyTripCoverUpdate } from './tripPlanner/tripCover'
@@ -232,29 +231,7 @@ function TripPlannerPageDesktop(): React.ReactElement | null {
       <HelpAnchor id={helpId} />
       <TripPlannerNavbar trip={trip} tripId={tripId} tripJoin={tripJoin} onBack={() => navigate('/dashboard')} onSettings={() => setShowMembersModal(true)} />
 
-      <div className="bg-surface-elevated border-b border-edge-faint" style={{
-        position: 'fixed', top: 'var(--nav-h)', insetInline: 0, zIndex: 40,
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        padding: '0 12px',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
-        height: 44,
-      }}>
-        <div style={{ position: 'absolute', insetInlineStart: 12, top: '50%', transform: 'translateY(-50%)' }}>
-          <TripAlbumLink url={trip.album_url} variant="bar" />
-        </div>
-        <SlidingTabs
-          tabs={TRIP_TABS.map(tab => ({
-            id: tab.id,
-            label: <TabLabel label={tab.label} short={tab.shortLabel} />,
-            // An abbreviated label gives its full name to assistive tech, not to a tooltip under the cursor.
-            ariaLabel: tab.label,
-            icon: tab.icon,
-          }))}
-          activeTab={activeTab}
-          onChange={handleTabChange}
-        />
-      </div>
+      <TripTabBar tabs={TRIP_TABS} activeTab={activeTab} onChange={handleTabChange} albumUrl={trip.album_url} />
 
       {/* Offset by navbar + tab bar (44px) */}
       <div style={{ position: 'fixed', top: 'calc(var(--nav-h) + 44px)', insetInline: 0, bottom: 0, overflow: 'hidden', overscrollBehavior: 'contain' }}>

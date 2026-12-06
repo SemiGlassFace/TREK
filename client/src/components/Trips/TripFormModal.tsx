@@ -11,6 +11,7 @@ import { useSettingsStore } from '../../store/settingsStore';
 import { isEffectivelyOffline } from '../../sync/networkMode';
 import { type Trip } from '../../types';
 import type { ShiftMode } from '../../utils/dayImpactLines';
+import { isHttpUrl } from '../../utils/isHttpUrl';
 import { currenciesWith, SYMBOLS } from '../Budget/BudgetPanel.constants';
 import { CustomDatePicker } from '../shared/CustomDateTimePicker';
 import CustomSelect from '../shared/CustomSelect';
@@ -33,15 +34,6 @@ import { tripTagsToSave } from './tripTags';
 import { useTripCoverPicker } from './useTripCoverPicker';
 
 type DateShiftMode = ShiftMode;
-// A link is kept only when it is http(s): the dashboard renders it as an href.
-const isHttpUrl = (value: string): boolean => {
-  try {
-    return ['http:', 'https:'].includes(new URL(value).protocol);
-  } catch {
-    return false;
-  }
-};
-
 type TripPayload = TripCreateRequest & { date_shift_mode?: DateShiftMode; album_url?: string | null };
 const MEMBER_CHIP =
   'trek-form-chip inline-flex min-w-0 items-center gap-1.5 rounded-full border border-edge bg-surface-input px-3 font-medium text-content hover:bg-surface-hover';
