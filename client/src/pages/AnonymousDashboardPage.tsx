@@ -27,16 +27,9 @@ export default function AnonymousDashboardPage(): React.ReactElement {
               <h1 className="m-0 text-title font-semibold text-content">{t('dashboard.mobile.completed')}</h1>
               <button
                 type="button"
-                className="tool-action"
+                className="btn btn-secondary"
                 onClick={signIn}
-                style={{
-                  height: 38,
-                  borderRadius: 11,
-                  padding: '0 14px',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 6,
-                }}
+                style={{ flexShrink: 0, whiteSpace: 'nowrap', padding: '9px 14px' }}
               >
                 <LogIn size={16} /> {t('login.signIn')}
               </button>
