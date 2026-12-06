@@ -73,6 +73,7 @@ const TRIP_EDIT_FIELDS = [
   'start_date',
   'end_date',
   'currency',
+  'album_url',
   'reminder_days',
   'day_count',
 ];

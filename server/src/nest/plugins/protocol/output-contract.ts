@@ -67,8 +67,9 @@ export const PLUGIN_ENTITY_CONTRACT = {
       'reminder_sent_for',
       'costs_mode',
     ],
-    // Keep the calendar credential and internal tag serialization out of the plugin API.
-    withheld: ['feed_token', 'tags_json'],
+    // The calendar credential and internal tag serialization stay out of the plugin API, and so does the
+    // owner's photo album link (fork), which is often a private share link.
+    withheld: ['feed_token', 'tags_json', 'album_url'],
     wholeRow: true,
     derived: ['day_count', 'place_count', 'is_owner', 'owner_username', 'shared_count', 'tags'],
   },

@@ -20,6 +20,7 @@ export interface TripDatabaseRow {
   end_date: string | null;
   currency: string | null;
   cover_image: string | null;
+  album_url: string | null;
   is_archived: number | null;
   reminder_days: number | null;
   feed_token: string | null;

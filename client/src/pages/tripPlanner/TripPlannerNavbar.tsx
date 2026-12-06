@@ -4,7 +4,7 @@ import { useTranslation } from '../../i18n';
 import type { useTripJoinRequest } from './useTripJoinRequest';
 
 interface TripPlannerNavbarProps {
-  trip: { title: string };
+  trip: { title: string; description?: string | null; album_url?: string | null };
   tripId: number;
   tripJoin: ReturnType<typeof useTripJoinRequest>;
   onBack: () => void;
@@ -19,11 +19,21 @@ interface TripPlannerNavbarProps {
 export function TripPlannerNavbar({ trip, tripId, tripJoin, onBack, onSettings }: TripPlannerNavbarProps) {
   const { t } = useTranslation();
   if (!tripJoin.readOnly)
-    return <Navbar tripTitle={trip.title} tripId={tripId} showBack onBack={onBack} onSettings={onSettings} />;
+    return (
+      <Navbar
+        tripTitle={trip.title}
+        tripDescription={trip.description}
+        tripId={tripId}
+        showBack
+        onBack={onBack}
+        onSettings={onSettings}
+      />
+    );
   const pending = tripJoin.joinStatus === 'pending';
   return (
     <Navbar
       tripTitle={trip.title}
+      tripDescription={trip.description}
       tripId={tripId}
       showBack
       onBack={onBack}

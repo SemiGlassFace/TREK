@@ -36,6 +36,8 @@ interface NavbarProps {
   /** Replaces the "Settings" label and icon, e.g. for a visitor's "Request to join". */
   settingsLabel?: string
   settingsIcon?: React.ReactNode
+  /** The trip's description, shown in the middle of the bar. */
+  tripDescription?: string | null
 }
 
 interface Addon {
@@ -46,7 +48,7 @@ interface Addon {
   enabled: boolean
 }
 
-export default function Navbar({ tripTitle, tripId, onBack, showBack, onSettings, settingsLabel, settingsIcon }: NavbarProps): React.ReactElement {
+export default function Navbar({ tripTitle, tripId, onBack, showBack, onSettings, settingsLabel, settingsIcon, tripDescription }: NavbarProps): React.ReactElement {
   const { user, logout, isPrerelease, appVersion, managed } = useAuthStore()
   const { settings, updateSetting } = useSettingsStore()
   const { addons: allAddons, loadAddons } = useAddonStore()
@@ -199,20 +201,13 @@ export default function Navbar({ tripTitle, tripId, onBack, showBack, onSettings
             <span className="truncate text-caption font-semibold text-content">{tripTitle}</span>
           </span>
         ))}
-
-        {onSettings && (
-          <button
-            type="button"
-            onClick={onSettings}
-            aria-label={t('trip.settings.title')}
-            title={t('trip.settings.title')}
-            className="trek-desktop-panel inline-flex h-9 flex-none items-center gap-1.5 rounded-xl bg-surface-secondary px-2.5 text-content transition-colors hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
-          >
-            {settingsIcon ?? <Settings className="h-4 w-4 flex-none text-content-muted" aria-hidden="true" />}
-            <span className="hidden text-caption font-medium sm:inline">{settingsLabel ?? t('trip.settings.title')}</span>
-          </button>
-        )}
       </div>
+
+      {tripTitle && tripDescription && (
+        <p className="hidden md:block min-w-0 max-w-[40%] flex-none truncate text-center text-caption text-content-muted" title={tripDescription}>
+          {tripDescription}
+        </p>
+      )}
 
       {/* Centred liquid-glass tab menu (design handoff).
           
@@ -283,6 +278,21 @@ export default function Navbar({ tripTitle, tripId, onBack, showBack, onSettings
           loose siblings, which centred nothing and left the pill to fend for
           itself on top of them. */}
       <div className="flex items-center gap-4 flex-1 basis-0 min-w-max justify-end">
+
+        {/* The trip's Settings sit first in the right cluster: they are about this
+            trip, not about the app the right side of the bar belongs to. */}
+        {onSettings && (
+          <button
+            type="button"
+            onClick={onSettings}
+            aria-label={t('trip.settings.title')}
+            title={t('trip.settings.title')}
+            className="trek-desktop-panel inline-flex h-9 flex-none items-center gap-1.5 rounded-xl bg-surface-secondary px-2.5 text-content transition-colors hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+          >
+            {settingsIcon ?? <Settings className="h-4 w-4 flex-none text-content-muted" aria-hidden="true" />}
+            <span className="hidden text-caption font-medium sm:inline">{settingsLabel ?? t('trip.settings.title')}</span>
+          </button>
+        )}
 
       {/* The assistant, only once a connection this user can use is set up */}
       {user && <AssistantLauncher variant="navbar" />}

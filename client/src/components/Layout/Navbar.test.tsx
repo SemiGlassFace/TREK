@@ -179,11 +179,11 @@ describe('Navbar', () => {
     expect(adminLink).toHaveAttribute('href', '/admin');
   });
 
-  it('FE-COMP-NAVBAR-019: the trip settings button sits beside the back pill when onSettings is given', () => {
+  it('FE-COMP-NAVBAR-019: the trip settings button sits in the right cluster, not beside the back pill', () => {
     render(<Navbar tripTitle="Japan" showBack onBack={vi.fn()} onSettings={vi.fn()} />);
     const back = screen.getByRole('button', { name: /back/i });
     const settings = screen.getByRole('button', { name: 'Trip settings' });
-    expect(back.parentElement).toBe(settings.closest('div'));
+    expect(back.parentElement).not.toBe(settings.closest('div'));
   });
 
   it('FE-COMP-NAVBAR-020: the trip settings button calls onSettings', async () => {

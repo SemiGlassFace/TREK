@@ -21,6 +21,7 @@ import {
   Plane, Hotel, Utensils, Clock, RefreshCw, ArrowRightLeft, Calendar,
   LayoutGrid, List, Ticket, X, CalendarPlus, ParkingSquare, LogIn, LogOut, Search, UserPlus,
 } from 'lucide-react'
+import { TripAlbumLink } from '../components/Dashboard/TripAlbumLink'
 import { IcsSubscribeModal } from '../components/Planner/IcsSubscribeModal'
 import CollectionsWidget from '../components/Dashboard/CollectionsWidget'
 import { useCurrencyConverter } from '../components/Dashboard/useCurrencyConverter'
@@ -648,6 +649,8 @@ function TripCard({ trip, locale, badges, matchedPlaces, onOpen, onEdit, onCopy,
             </div>}
             <TripTagChips tags={trip.tags} limit={3} chipClassName="hero-badge min-w-0 max-w-full" className="trip-card-tags" />
           </div>
+          {/* Top left of the cover; for everyone who can see the card. */}
+          <TripAlbumLink url={trip.album_url} variant="card" />
           <div className="trip-actions">
           {readOnly ? (
             // Someone else's public trip: it can be opened and read, and the owner can be
@@ -667,6 +670,7 @@ function TripCard({ trip, locale, badges, matchedPlaces, onOpen, onEdit, onCopy,
         </div>
         <div className="trip-cover-content">
           {readOnly && <span className="trip-public-tag">{t('trips.public.label')}</span>}
+          {trip.description && <p className="trip-desc trip-desc-cover" title={trip.description}>{trip.description}</p>}
           <h3 className="trip-name">{trip.title}</h3>
         </div>
       </div>
@@ -679,7 +683,9 @@ function TripCard({ trip, locale, badges, matchedPlaces, onOpen, onEdit, onCopy,
               <span className="date-num">{fullDate(trip.end_date, locale)}</span>
             </>
           ) : <span>{t('dashboard.hero.noDates')}</span>}
+          <span className={`trip-status-chip ${statusClass}`}><span className="indicator" /> {statusLabel}</span>
         </div>
+        {trip.description && <p className="trip-desc trip-desc-row" title={trip.description}>{trip.description}</p>}
         {matchedPlaces && matchedPlaces.length > 0 && (
           <div className="trip-match" title={matchedPlaces.join(', ')}>
             <MapPin size={12} strokeWidth={2.2} aria-hidden />
