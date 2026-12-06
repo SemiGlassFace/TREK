@@ -114,6 +114,7 @@ const trip: TranslationStrings = {
     'Lülita funktsioone sisse või välja ainult selle reisi jaoks. See kehtib kõigile reisil osalejatele.',
   'trip.addons.thisTripOnly': 'Ainult see reis',
   'trip.form.coverTitle': 'Kaanepilt',
+  'trip.form.coverDrag': 'Lohista, et valida kuvatav osa',
   'trip.form.aboutTitle': 'Nimi ja kirjeldus',
   'trip.form.whenTitle': 'Kuupäevad ja valuuta',
   'trip.tabs.journal': 'Päevik',
@@ -159,7 +160,8 @@ const trip: TranslationStrings = {
   'trips.public.makePrivate': 'Tee privaatseks',
   'trips.public.makeAnonymous': 'Ava kõigile (ilma sisselogimata)',
   'trips.public.makeSignedIn': 'Piira sisselogitud kasutajatega',
-  'trips.public.enabledAnonymous': 'Sisse logimata külastajad näevad seda lõppenud reisi avalehel. Avada saavad nad selle ainult avaliku lingi kaudu.',
+  'trips.public.enabledAnonymous':
+    'Sisse logimata külastajad näevad seda lõppenud reisi avalehel. Avada saavad nad selle ainult avaliku lingi kaudu.',
   'trips.anonymous.noLink': 'Sellel reisil pole avalikku linki',
   'trips.anonymous.empty': 'Avalikke reise pole veel.',
   'trips.joinRequests.request': 'Palu liituda',

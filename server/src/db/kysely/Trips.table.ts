@@ -20,4 +20,5 @@ export interface TripsTable {
   costs_mode: InsertOptional<string>;
   tags_json: InsertOptional<string | null>;
   album_url: InsertOptional<string | null>;
+  cover_position: InsertOptional<string | null>;
 }

@@ -38,7 +38,8 @@ const trip: TranslationStrings = {
   'trips.public.makePrivate': 'Hacer privado',
   'trips.public.makeAnonymous': 'Abrir a todos (sin iniciar sesión)',
   'trips.public.makeSignedIn': 'Limitar a usuarios con sesión iniciada',
-  'trips.public.enabledAnonymous': 'Quienes no han iniciado sesión ven este viaje terminado en la página de inicio. Solo pueden abrirlo mediante su enlace público.',
+  'trips.public.enabledAnonymous':
+    'Quienes no han iniciado sesión ven este viaje terminado en la página de inicio. Solo pueden abrirlo mediante su enlace público.',
   'trips.anonymous.noLink': 'Este viaje no tiene enlace público',
   'trips.anonymous.empty': 'Aún no hay viajes públicos.',
   'trips.joinRequests.request': 'Solicitar unirse',
@@ -131,6 +132,7 @@ const trip: TranslationStrings = {
   'trip.settings.addonsHint': 'Activa o desactiva funciones solo para este viaje. Se aplica a todos los del viaje.',
   'trip.addons.thisTripOnly': 'Solo este viaje',
   'trip.form.coverTitle': 'Imagen de portada',
+  'trip.form.coverDrag': 'Arrastra para encuadrar la imagen',
   'trip.form.aboutTitle': 'Nombre y descripción',
   'trip.form.whenTitle': 'Fechas y moneda',
   'trip.tabs.journal': 'Diario',

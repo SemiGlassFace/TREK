@@ -38,7 +38,8 @@ const trip: TranslationStrings = {
   'trips.public.makePrivate': 'Gizli yap',
   'trips.public.makeAnonymous': 'Herkese aç (giriş yapmadan)',
   'trips.public.makeSignedIn': 'Giriş yapmış kullanıcılarla sınırla',
-  'trips.public.enabledAnonymous': 'Giriş yapmamış ziyaretçiler bu tamamlanmış gezi başlangıç sayfasında görür. Yalnızca herkese açık bağlantısıyla açabilirler.',
+  'trips.public.enabledAnonymous':
+    'Giriş yapmamış ziyaretçiler bu tamamlanmış gezi başlangıç sayfasında görür. Yalnızca herkese açık bağlantısıyla açabilirler.',
   'trips.anonymous.noLink': 'Bu gezinin herkese açık bağlantısı yok',
   'trips.anonymous.empty': 'Henüz herkese açık gezi yok.',
   'trips.joinRequests.request': 'Katılmayı iste',
@@ -133,6 +134,7 @@ const trip: TranslationStrings = {
     'Özellikleri yalnızca bu seyahat için açın veya kapatın. Seyahatteki herkes için geçerlidir.',
   'trip.addons.thisTripOnly': 'Yalnızca bu seyahat',
   'trip.form.coverTitle': 'Kapak görseli',
+  'trip.form.coverDrag': 'Kadrajı ayarlamak için sürükleyin',
   'trip.form.aboutTitle': 'Ad ve açıklama',
   'trip.form.whenTitle': 'Tarihler ve para birimi',
   'trip.tabs.journal': 'Günlük',

@@ -38,7 +38,8 @@ const trip: TranslationStrings = {
   'trips.public.makePrivate': 'Зробити приватною',
   'trips.public.makeAnonymous': 'Відкрити для всіх (без входу)',
   'trips.public.makeSignedIn': 'Обмежити користувачами, які увійшли',
-  'trips.public.enabledAnonymous': 'Відвідувачі без входу бачать цю завершену подорож на початковій сторінці. Відкрити її можна лише за публічним посиланням.',
+  'trips.public.enabledAnonymous':
+    'Відвідувачі без входу бачать цю завершену подорож на початковій сторінці. Відкрити її можна лише за публічним посиланням.',
   'trips.anonymous.noLink': 'У цієї подорожі немає публічного посилання',
   'trips.anonymous.empty': 'Публічних подорожей поки немає.',
   'trips.joinRequests.request': 'Попросити приєднатися',
@@ -141,6 +142,7 @@ const trip: TranslationStrings = {
   'trip.settings.addonsHint': 'Вмикайте або вимикайте функції лише для цієї подорожі. Це діє для всіх учасників.',
   'trip.addons.thisTripOnly': 'Лише ця подорож',
   'trip.form.coverTitle': 'Обкладинка',
+  'trip.form.coverDrag': 'Перетягніть, щоб обрати кадр',
   'trip.form.aboutTitle': 'Назва й опис',
   'trip.form.whenTitle': 'Дати й валюта',
   'trip.tabs.journal': 'Щоденник',

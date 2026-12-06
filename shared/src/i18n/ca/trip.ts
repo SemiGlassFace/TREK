@@ -34,7 +34,8 @@ const trip: TranslationStrings = {
   'trips.public.makePrivate': 'Fes-lo privat',
   'trips.public.makeAnonymous': 'Obre a tothom (sense iniciar sessió)',
   'trips.public.makeSignedIn': 'Limita als usuaris amb sessió iniciada',
-  'trips.public.enabledAnonymous': 'Els visitants sense sessió veuen aquest viatge acabat a la pàgina d\'inici. Només el poden obrir mitjançant el seu enllaç públic.',
+  'trips.public.enabledAnonymous':
+    "Els visitants sense sessió veuen aquest viatge acabat a la pàgina d'inici. Només el poden obrir mitjançant el seu enllaç públic.",
   'trips.anonymous.noLink': 'Aquest viatge no té enllaç públic',
   'trips.anonymous.empty': 'Encara no hi ha viatges públics.',
   'trips.joinRequests.request': 'Sol·licita unir-te',
@@ -131,6 +132,7 @@ const trip: TranslationStrings = {
   'trip.settings.addonsHint': "Activa o desactiva funcions només per a aquest viatge. S'aplica a tothom del viatge.",
   'trip.addons.thisTripOnly': 'Només aquest viatge',
   'trip.form.coverTitle': 'Imatge de portada',
+  'trip.form.coverDrag': "Arrossega per triar l'enquadrament",
   'trip.form.aboutTitle': 'Nom i descripció',
   'trip.form.whenTitle': 'Dates i moneda',
   'trip.tabs.journal': 'Diari',

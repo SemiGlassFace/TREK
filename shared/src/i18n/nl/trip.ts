@@ -38,7 +38,8 @@ const trip: TranslationStrings = {
   'trips.public.makePrivate': 'Privé maken',
   'trips.public.makeAnonymous': 'Openstellen voor iedereen (zonder inloggen)',
   'trips.public.makeSignedIn': 'Beperken tot ingelogde gebruikers',
-  'trips.public.enabledAnonymous': 'Bezoekers die niet zijn ingelogd zien deze afgeronde reis op de startpagina. Ze kunnen hem alleen openen via de openbare link.',
+  'trips.public.enabledAnonymous':
+    'Bezoekers die niet zijn ingelogd zien deze afgeronde reis op de startpagina. Ze kunnen hem alleen openen via de openbare link.',
   'trips.anonymous.noLink': 'Deze reis heeft geen openbare link',
   'trips.anonymous.empty': 'Nog geen openbare reizen.',
   'trips.joinRequests.request': 'Vraag om mee te doen',
@@ -131,6 +132,7 @@ const trip: TranslationStrings = {
   'trip.settings.addonsHint': 'Zet functies alleen voor deze reis aan of uit. Dit geldt voor iedereen op de reis.',
   'trip.addons.thisTripOnly': 'Alleen deze reis',
   'trip.form.coverTitle': 'Omslagfoto',
+  'trip.form.coverDrag': 'Sleep om de uitsnede te kiezen',
   'trip.form.aboutTitle': 'Naam en beschrijving',
   'trip.form.whenTitle': 'Data en valuta',
   'trip.tabs.journal': 'Dagboek',

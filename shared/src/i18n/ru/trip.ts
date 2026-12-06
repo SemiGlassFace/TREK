@@ -38,7 +38,8 @@ const trip: TranslationStrings = {
   'trips.public.makePrivate': 'Сделать приватной',
   'trips.public.makeAnonymous': 'Открыть для всех (без входа)',
   'trips.public.makeSignedIn': 'Ограничить вошедшими пользователями',
-  'trips.public.enabledAnonymous': 'Посетители без входа видят эту завершённую поездку на стартовой странице. Открыть её можно только по публичной ссылке.',
+  'trips.public.enabledAnonymous':
+    'Посетители без входа видят эту завершённую поездку на стартовой странице. Открыть её можно только по публичной ссылке.',
   'trips.anonymous.noLink': 'У этой поездки нет публичной ссылки',
   'trips.anonymous.empty': 'Публичных поездок пока нет.',
   'trips.joinRequests.request': 'Запросить присоединение',
@@ -142,6 +143,7 @@ const trip: TranslationStrings = {
     'Включайте и выключайте функции только для этой поездки. Это действует для всех участников.',
   'trip.addons.thisTripOnly': 'Только эта поездка',
   'trip.form.coverTitle': 'Обложка',
+  'trip.form.coverDrag': 'Перетащите, чтобы выбрать кадр',
   'trip.form.aboutTitle': 'Название и описание',
   'trip.form.whenTitle': 'Даты и валюта',
   'trip.tabs.journal': 'Дневник',

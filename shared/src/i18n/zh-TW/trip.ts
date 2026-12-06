@@ -123,6 +123,7 @@ const trip: TranslationStrings = {
   'trip.settings.addonsHint': '僅為此旅程開啟或關閉功能。對旅程中的所有人生效。',
   'trip.addons.thisTripOnly': '僅此旅程',
   'trip.form.coverTitle': '封面圖片',
+  'trip.form.coverDrag': '拖曳以調整顯示範圍',
   'trip.form.aboutTitle': '名稱與描述',
   'trip.form.whenTitle': '日期與貨幣',
   'trip.tabs.journal': '日誌',

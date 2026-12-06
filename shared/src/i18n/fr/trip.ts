@@ -38,8 +38,9 @@ const trip: TranslationStrings = {
   'trips.public.makePrivate': 'Rendre privé',
   'trips.public.makeAnonymous': 'Ouvrir à tous (sans connexion)',
   'trips.public.makeSignedIn': 'Limiter aux utilisateurs connectés',
-  'trips.public.enabledAnonymous': 'Les visiteurs non connectés voient ce voyage terminé sur la page d\'accueil. Ils ne peuvent l\'ouvrir que par son lien public.',
-  'trips.anonymous.noLink': 'Ce voyage n\'a pas de lien public',
+  'trips.public.enabledAnonymous':
+    "Les visiteurs non connectés voient ce voyage terminé sur la page d'accueil. Ils ne peuvent l'ouvrir que par son lien public.",
+  'trips.anonymous.noLink': "Ce voyage n'a pas de lien public",
   'trips.anonymous.empty': 'Aucun voyage public pour le moment.',
   'trips.joinRequests.request': 'Demander à rejoindre',
   'trips.joinRequests.pending': 'En attente',
@@ -133,6 +134,7 @@ const trip: TranslationStrings = {
     'Activez ou désactivez des fonctions pour ce voyage uniquement. Cela vaut pour tous les participants.',
   'trip.addons.thisTripOnly': 'Ce voyage uniquement',
   'trip.form.coverTitle': 'Image de couverture',
+  'trip.form.coverDrag': "Faites glisser pour cadrer l'image",
   'trip.form.aboutTitle': 'Nom et description',
   'trip.form.whenTitle': 'Dates et devise',
   'trip.tabs.journal': 'Journal', // same-as-en

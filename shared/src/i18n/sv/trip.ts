@@ -38,7 +38,8 @@ const trip: TranslationStrings = {
   'trips.public.makePrivate': 'Gör privat',
   'trips.public.makeAnonymous': 'Öppna för alla (utan inloggning)',
   'trips.public.makeSignedIn': 'Begränsa till inloggade användare',
-  'trips.public.enabledAnonymous': 'Besökare som inte är inloggade ser den här avslutade resan på startsidan. De kan bara öppna den via dess offentliga länk.',
+  'trips.public.enabledAnonymous':
+    'Besökare som inte är inloggade ser den här avslutade resan på startsidan. De kan bara öppna den via dess offentliga länk.',
   'trips.anonymous.noLink': 'Den här resan har ingen offentlig länk',
   'trips.anonymous.empty': 'Inga offentliga resor ännu.',
   'trips.joinRequests.request': 'Be om att få gå med',
@@ -131,6 +132,7 @@ const trip: TranslationStrings = {
   'trip.settings.addonsHint': 'Slå på eller av funktioner bara för den här resan. Det gäller alla på resan.',
   'trip.addons.thisTripOnly': 'Bara den här resan',
   'trip.form.coverTitle': 'Omslagsbild',
+  'trip.form.coverDrag': 'Dra för att välja utsnitt',
   'trip.form.aboutTitle': 'Namn och beskrivning',
   'trip.form.whenTitle': 'Datum och valuta',
   'trip.tabs.journal': 'Dagbok',

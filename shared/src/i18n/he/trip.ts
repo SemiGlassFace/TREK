@@ -117,6 +117,7 @@ const trip: TranslationStrings = {
   'trip.settings.addonsHint': 'הפעלה או כיבוי של תכונות לטיול הזה בלבד. זה חל על כל מי שבטיול.',
   'trip.addons.thisTripOnly': 'לטיול הזה בלבד',
   'trip.form.coverTitle': 'תמונת שער',
+  'trip.form.coverDrag': 'גררו כדי לבחור את החלק הנראה',
   'trip.form.aboutTitle': 'שם ותיאור',
   'trip.form.whenTitle': 'תאריכים ומטבע',
   'trip.tabs.journal': 'יומן',
@@ -161,7 +162,8 @@ const trip: TranslationStrings = {
   'trips.public.makePrivate': 'הפיכה לפרטי',
   'trips.public.makeAnonymous': 'פתיחה לכולם (ללא התחברות)',
   'trips.public.makeSignedIn': 'הגבלה למשתמשים מחוברים',
-  'trips.public.enabledAnonymous': 'מבקרים שאינם מחוברים רואים את הטיול שהסתיים בעמוד הראשי. הם יכולים לפתוח אותו רק דרך הקישור הציבורי שלו.',
+  'trips.public.enabledAnonymous':
+    'מבקרים שאינם מחוברים רואים את הטיול שהסתיים בעמוד הראשי. הם יכולים לפתוח אותו רק דרך הקישור הציבורי שלו.',
   'trips.anonymous.noLink': 'לטיול הזה אין קישור ציבורי',
   'trips.anonymous.empty': 'עדיין אין טיולים ציבוריים.',
   'trips.joinRequests.request': 'בקשה להצטרף',

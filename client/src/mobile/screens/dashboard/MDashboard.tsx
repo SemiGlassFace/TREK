@@ -17,6 +17,7 @@ import type { TripCardBadge } from '../../../api/client'
 import MDemoWelcome from './MDemoWelcome'
 import MIcsSubscribeSheet from '../trip/sheets/MIcsSubscribeSheet'
 import PluginWidgets from '../../../components/Plugins/PluginWidgets'
+import { coverPositionStyle } from '../../../utils/coverPosition';
 import { entityGradient } from '../../../utils/gradients';
 import MGlassBar from '../../components/MGlassBar'
 import MIconBtn from '../../components/MIconBtn'
@@ -446,7 +447,7 @@ function MSpotlightCard({ trip, t, onOpen, onLongPress }: {
       className="relative h-[clamp(200px,calc(100svh-var(--m-safe-top,12px)-82px-var(--bottom-nav-h,84px)-14px),300px)] cursor-pointer overflow-hidden rounded-[26px] shadow-[0_24px_56px_-22px_rgba(0,0,0,.5)] outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--m-act)] wide:h-[clamp(300px,42vh,440px)]"
     >
       {trip.cover_image
-        ? <img src={trip.cover_image} alt={trip.title} className="absolute inset-0 h-full w-full object-cover" />
+        ? <img src={trip.cover_image} alt={trip.title} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: coverPositionStyle(trip) }} />
         : <div className="absolute inset-0" style={{ backgroundImage: entityGradient(trip.id) }} />}
       <CoverMenuButton onOpen={onLongPress} />
         <CoverAlbumLink url={trip.album_url} />
@@ -564,7 +565,7 @@ function MTripBadges({ items }: { items: TripCardBadge[] }): React.ReactElement 
 
 function coverStyle(trip: DashboardTrip): React.CSSProperties {
   return trip.cover_image
-    ? { backgroundImage: `url(${trip.cover_image})`, backgroundSize: 'cover', backgroundPosition: 'center' }
+    ? { backgroundImage: `url(${trip.cover_image})`, backgroundSize: 'cover', backgroundPosition: coverPositionStyle(trip) ?? 'center' }
     : { backgroundImage: entityGradient(trip.id) }
 }
 
@@ -627,7 +628,6 @@ function MTripListCard({ trip, locale, t, pluginBadges, onOpen, onLongPress }: {
         </div>
       </div>
       <div className="p-[14px_16px_16px]">
-        {trip.description && <div dir="auto" title={trip.description} className="mb-[10px] truncate text-center text-body text-m-faint">{trip.description}</div>}
         <div className="flex justify-center">
           <div className="inline-flex items-center gap-[9px] rounded-full bg-[color:var(--m-ic)] px-[15px] py-[7px] text-[0.875rem] font-medium">
             <span>{fullDate(trip.start_date, locale) ?? '—'}</span>
@@ -639,8 +639,9 @@ function MTripListCard({ trip, locale, t, pluginBadges, onOpen, onLongPress }: {
         <div className="flex text-center">
           <ListStat value={trip.day_count ?? 0} label={t('dashboard.days', { count: trip.day_count ?? 0 })} />
           <ListStat value={trip.place_count ?? 0} label={t('dashboard.places', { count: trip.place_count ?? 0 })} />
-          <ListStat value={trip.shared_count ?? 0} label={t('dashboard.card.buddies', { count: trip.shared_count ?? 0 })} />
+          <ListStat value={(trip.shared_count ?? 0) + 1} label={t('dashboard.card.people', { count: (trip.shared_count ?? 0) + 1 })} />
         </div>
+        {trip.description && <div dir="auto" title={trip.description} className="mt-[12px] truncate text-center text-body text-m-faint">{trip.description}</div>}
         <MTripBadges items={pluginBadges} />
       </div>
     </div>

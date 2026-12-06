@@ -119,6 +119,7 @@ const trip: TranslationStrings = {
     'Zapnite alebo vypnite funkcie len pre tento výlet. Platí to pre všetkých účastníkov výletu.',
   'trip.addons.thisTripOnly': 'Len tento výlet',
   'trip.form.coverTitle': 'Titulný obrázok',
+  'trip.form.coverDrag': 'Presunutím nastavte výrez',
   'trip.form.aboutTitle': 'Názov a popis',
   'trip.form.whenTitle': 'Dátumy a mena',
   'trip.tabs.journal': 'Denník',
@@ -164,7 +165,8 @@ const trip: TranslationStrings = {
   'trips.public.makePrivate': 'Nastaviť ako súkromný',
   'trips.public.makeAnonymous': 'Otvoriť všetkým (bez prihlásenia)',
   'trips.public.makeSignedIn': 'Obmedziť na prihlásených používateľov',
-  'trips.public.enabledAnonymous': 'Neprihlásení návštevníci vidia túto dokončenú cestu na úvodnej stránke. Otvoriť ju môžu len cez jej verejný odkaz.',
+  'trips.public.enabledAnonymous':
+    'Neprihlásení návštevníci vidia túto dokončenú cestu na úvodnej stránke. Otvoriť ju môžu len cez jej verejný odkaz.',
   'trips.anonymous.noLink': 'Táto cesta nemá verejný odkaz',
   'trips.anonymous.empty': 'Zatiaľ žiadne verejné cesty.',
   'trips.joinRequests.request': 'Požiadať o pripojenie',

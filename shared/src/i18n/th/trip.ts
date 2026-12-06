@@ -105,6 +105,7 @@ const trip: TranslationStrings = {
   'trip.settings.addonsHint': 'เปิดหรือปิดฟีเจอร์สำหรับทริปนี้เท่านั้น มีผลกับทุกคนในทริป',
   'trip.addons.thisTripOnly': 'เฉพาะทริปนี้',
   'trip.form.coverTitle': 'ภาพปก',
+  'trip.form.coverDrag': 'ลากเพื่อเลือกส่วนที่แสดง',
   'trip.form.aboutTitle': 'ชื่อและคำอธิบาย',
   'trip.form.whenTitle': 'วันที่และสกุลเงิน',
   'trip.tabs.journal': 'บันทึก',

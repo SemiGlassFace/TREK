@@ -136,3 +136,29 @@ describe('tripUpdateRequestSchema album_url', () => {
     );
   });
 });
+
+describe('tripUpdateRequestSchema cover_position', () => {
+  it('accepts two percentages from 0 to 100, null (centres it) and leaves it out', () => {
+    for (const ok of ['0% 0%', '50% 50%', '100% 100%', '7% 93%']) {
+      expect(tripUpdateRequestSchema.safeParse({ cover_position: ok }).success).toBe(true);
+    }
+    expect(tripUpdateRequestSchema.safeParse({ cover_position: null }).success).toBe(true);
+    expect(tripUpdateRequestSchema.safeParse({}).success).toBe(true);
+  });
+
+  it('refuses anything else, since the value lands in a style attribute', () => {
+    for (const bad of [
+      '101% 50%',
+      '-1% 50%',
+      '50% 50',
+      '50%  50%',
+      '5.5% 50%',
+      'center',
+      '50% 50%; x:y',
+      'url(x)',
+      '',
+    ]) {
+      expect(tripUpdateRequestSchema.safeParse({ cover_position: bad }).success).toBe(false);
+    }
+  });
+});

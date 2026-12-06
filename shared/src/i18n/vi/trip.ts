@@ -38,7 +38,8 @@ const trip: TranslationStrings = {
   'trips.public.makePrivate': 'Đặt riêng tư',
   'trips.public.makeAnonymous': 'Mở cho mọi người (không cần đăng nhập)',
   'trips.public.makeSignedIn': 'Chỉ giới hạn người dùng đã đăng nhập',
-  'trips.public.enabledAnonymous': 'Khách chưa đăng nhập thấy chuyến đi đã kết thúc này ở trang chủ. Họ chỉ có thể mở nó qua liên kết công khai.',
+  'trips.public.enabledAnonymous':
+    'Khách chưa đăng nhập thấy chuyến đi đã kết thúc này ở trang chủ. Họ chỉ có thể mở nó qua liên kết công khai.',
   'trips.anonymous.noLink': 'Chuyến đi này không có liên kết công khai',
   'trips.anonymous.empty': 'Chưa có chuyến đi công khai nào.',
   'trips.joinRequests.request': 'Yêu cầu tham gia',
@@ -126,6 +127,7 @@ const trip: TranslationStrings = {
   'trip.settings.addonsHint': 'Bật hoặc tắt tính năng chỉ cho chuyến đi này. Áp dụng cho mọi người trong chuyến đi.',
   'trip.addons.thisTripOnly': 'Chỉ chuyến đi này',
   'trip.form.coverTitle': 'Ảnh bìa',
+  'trip.form.coverDrag': 'Kéo để chọn phần hiển thị',
   'trip.form.aboutTitle': 'Tên và mô tả',
   'trip.form.whenTitle': 'Ngày và tiền tệ',
   'trip.tabs.journal': 'Nhật ký',

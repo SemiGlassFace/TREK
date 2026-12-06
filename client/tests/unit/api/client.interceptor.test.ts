@@ -67,9 +67,16 @@ describe('FE-CLIENT-INTERCEPTOR: 401 AUTH_REQUIRED redirect allowlist', () => {
     it('FE-CLIENT-INTERCEPTOR-013: /trips/123', () => {
       expect(isAuthPublicPath('/trips/123')).toBe(false)
     })
+  })
 
-    it('FE-CLIENT-INTERCEPTOR-014: / (root)', () => {
-      expect(isAuthPublicPath('/')).toBe(false)
+  describe('the start page of a visitor without a session', () => {
+    it('FE-CLIENT-INTERCEPTOR-014: / (root) is public, it lists the finished anonymous trips', () => {
+      expect(isAuthPublicPath('/')).toBe(true)
+    })
+
+    it('FE-CLIENT-INTERCEPTOR-015: only the root itself, not a private path that starts with it', () => {
+      expect(isAuthPublicPath('/dashboard')).toBe(false)
+      expect(isAuthPublicPath('/trips')).toBe(false)
     })
   })
 })
