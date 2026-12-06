@@ -1,6 +1,6 @@
 import React from 'react'
 import { render, screen, waitFor, act } from '@testing-library/react'
-import { MemoryRouter, useLocation } from 'react-router'
+import { MemoryRouter, useLocation, useNavigate } from 'react-router'
 import { describe, it, expect, beforeEach, onTestFinished, vi } from 'vitest'
 import { http, HttpResponse } from 'msw'
 import { server } from '../tests/helpers/msw/server'
@@ -84,6 +84,18 @@ describe('RootRedirect', () => {
     seedAuth({ isAuthenticated: true, user: buildUser() })
     renderApp('/')
     await waitFor(() => expect(screen.getByText('Dashboard')).toBeInTheDocument())
+  })
+
+  it('FE-COMP-APP-003a: from the sign-in page back to / the session is checked then, not left waiting for good', async () => {
+    // The app opened on /login never asked for the session (that page skips it), so isLoading stays set.
+    const loadUser = vi.fn(async () => { useAuthStore.setState({ isLoading: false }) })
+    seedAuth({ isLoading: true, isAuthenticated: false, loadUser })
+    function ToStart() { const go = useNavigate(); return <button onClick={() => { void go('/') }}>to-start</button> }
+    render(<MemoryRouter initialEntries={['/login']}><App /><ToStart /></MemoryRouter>)
+    expect(loadUser).not.toHaveBeenCalled()
+    act(() => { screen.getByText('to-start').click() })
+    await waitFor(() => expect(screen.getByText('AnonymousDashboard')).toBeInTheDocument())
+    expect(loadUser).toHaveBeenCalledTimes(1)
   })
 
   it('FE-COMP-APP-003: / shows loading spinner while auth is loading', () => {

@@ -308,6 +308,8 @@ export const anonymousTripSchema = z.object({
   share_token: z.string().nullable(),
   day_count: z.number(),
   place_count: z.number(),
+  // The end date is past; false for a trip still to come or without dates.
+  finished: z.boolean(),
 });
 export type AnonymousTrip = z.infer<typeof anonymousTripSchema>;
 

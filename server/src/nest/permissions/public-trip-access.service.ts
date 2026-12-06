@@ -27,8 +27,8 @@ export class PublicTripAccessService {
   }
 
   /** Finished, unarchived trips open to visitors without a session. See the repository. */
-  listAnonymousTrips(today: string, now: string) {
-    return this.visibility.listAnonymousTrips(today, now);
+  listAnonymousTrips(now: string) {
+    return this.visibility.listAnonymousTrips(now);
   }
 
   unpublish(tripId: number) {

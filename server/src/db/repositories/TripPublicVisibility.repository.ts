@@ -131,12 +131,12 @@ export class TripPublicVisibilityRepository extends TrekRepository<TripPublicVis
   }
 
   /**
-   * What a visitor without a session may see: finished, not archived trips whose owner
-   * opened them to anyone. Columns are named one by one on purpose (no owner, no members,
+   * What a visitor without a session may see: the not archived trips, finished or still to
+   * come, whose owner opened them to anyone. Columns are named one by one on purpose (no owner, no members,
    * no join requests); `share_token` is the newest link that has not expired, or null,
    * and is the only way into the trip itself.
    */
-  async listAnonymousTrips(today: string, now: string): Promise<AnonymousTripRow[]> {
+  async listAnonymousTrips(now: string): Promise<AnonymousTripRow[]> {
     return (await this.kysely<Pick<DB, 'trips' | 'trip_public_visibility' | 'share_tokens' | 'days' | 'places'>>()
       .selectFrom('trips as t')
       .innerJoin('trip_public_visibility as pv', 'pv.trip_id', 't.id')
@@ -170,7 +170,6 @@ export class TripPublicVisibilityRepository extends TrekRepository<TripPublicVis
       ])
       .where('pv.anonymous', '=', 1)
       .where((eb) => eb.or([eb('t.is_archived', '=', 0), eb('t.is_archived', 'is', null)]))
-      .where('t.end_date', '<', today)
       .orderBy('t.end_date', 'desc')
       .execute()) as AnonymousTripRow[];
   }

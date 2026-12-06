@@ -327,11 +327,15 @@ export default function App() {
   const { loadSettings } = useSettingsStore()
   const { loadAddons } = useAddonStore()
   const { loadPlugins } = usePluginStore()
+  // The session check below skips the sign-in and public pages; a visitor who opened one first and then
+  // moves on (back to the start page) needs it asked once then, or the app waits on it for good.
+  const userLoadAsked = useRef(false)
 
   useEffect(() => {
     if (!location.pathname.startsWith('/shared/') && !location.pathname.startsWith('/public/') && !location.pathname.startsWith('/login')) {
       // If the persist snapshot already has an authenticated user, validate
       // silently so the PWA shell renders immediately without a spinner.
+      userLoadAsked.current = true
       const alreadyAuthenticated = useAuthStore.getState().isAuthenticated
       if (alreadyAuthenticated) {
         useAuthStore.setState({ isLoading: false })
@@ -404,6 +408,13 @@ export default function App() {
   }, [])
 
   const location = useLocation()
+
+  useEffect(() => {
+    const path = location.pathname
+    if (userLoadAsked.current || path.startsWith('/shared/') || path.startsWith('/public/') || path.startsWith('/login')) return
+    userLoadAsked.current = true
+    void useAuthStore.getState().loadUser()
+  }, [location.pathname])
   const isSharedPage = location.pathname.startsWith('/shared/')
 
   // Inside the app: the handover from its address screen ends once a signed-in

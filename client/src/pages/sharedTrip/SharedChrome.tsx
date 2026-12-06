@@ -1,5 +1,6 @@
 import type { ComponentType, ReactNode } from 'react'
 import { CalendarDays, Eye, Heart } from 'lucide-react'
+import { Link } from 'react-router'
 import { useTranslation } from '../../i18n'
 import { fs } from '../../components/shared/DialogShell'
 import { SlidingTabs } from '../../components/shared/SlidingTabs'
@@ -35,8 +36,11 @@ export function SharedTopBar({ title, locale, langOpen, onLangOpenChange }: TopB
   return (
     <header className="border-b border-edge-faint bg-surface-elevated">
       <div className={`${PAGE_WIDTH} flex h-14 items-center gap-3`}>
-        <img src="/icons/icon-dark.svg" alt="TREK" className="sm:hidden" style={{ height: 22, width: 22 }} />
-        <img src="/logo-dark.svg" alt="TREK" className="hidden sm:block" style={{ height: 26 }} />
+        {/* The brand leads back to the start page, the finished public trips for a visitor without a session. */}
+        <Link to="/" className="flex flex-none items-center" aria-label="TREK">
+          <img src="/icons/icon-dark.svg" alt="" className="sm:hidden" style={{ height: 22, width: 22 }} />
+          <img src="/logo-dark.svg" alt="" className="hidden sm:block" style={{ height: 26 }} />
+        </Link>
         <span className="hidden text-content-faint sm:inline">/</span>
         <span className="hidden min-w-0 truncate font-medium text-content-muted sm:inline" style={fs(14, 'body')}>{title}</span>
         <div className="ms-auto flex flex-none items-center gap-2">

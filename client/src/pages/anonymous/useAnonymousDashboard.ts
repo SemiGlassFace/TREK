@@ -5,8 +5,8 @@ import { useTranslation } from '../../i18n';
 import { tripPublicRepo } from '../../repo/tripPublicRepo';
 
 /**
- * The start page of a visitor who is not signed in: finished trips whose owners opened
- * them to anyone, and nothing else (no atlas, totals, archive, sidebar or join button).
+ * The start page of a visitor who is not signed in: the trips, to come and finished, whose
+ * owners opened them to anyone, and nothing else (no atlas, totals, archive, sidebar or join button).
  * A trip opens only through its public link; without one the tile is not clickable.
  */
 export function useAnonymousDashboard() {
@@ -39,5 +39,9 @@ export function useAnonymousDashboard() {
   };
   const signIn = () => navigate('/login');
 
-  return { t, locale, trips, isLoading, loadError, openTrip, signIn };
+  // The server sends the ones to come first and says which are finished; one list, two sections.
+  const planned = trips.filter((trip) => !trip.finished);
+  const finished = trips.filter((trip) => trip.finished);
+
+  return { t, locale, trips, planned, finished, isLoading, loadError, openTrip, signIn };
 }

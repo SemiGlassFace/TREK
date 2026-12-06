@@ -19,6 +19,7 @@ import LoginWorld from './login/LoginWorld';
 import AppLogin from './login/AppLogin';
 import { heading as headingOf, submitLabel } from './login/loginModel';
 import MfaCodeStep from './login/MfaCodeStep';
+import BackToStart from './login/BackToStart';
 import { LANGUAGE_CORNER_CLASS } from './login/languageCorner';
 import PasswordChecklist from '../components/shared/PasswordChecklist';
 
@@ -237,6 +238,7 @@ export default function LoginPage(): React.ReactElement {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', fontFamily: 'var(--font-system)', position: 'relative' }}>
+      <BackToStart />
       <div className={LANGUAGE_CORNER_CLASS}>
         <button type="button"
           onClick={(e) => {
