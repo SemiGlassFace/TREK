@@ -24,6 +24,7 @@ import MSegmented from '../../components/MSegmented'
 import MUserMenu from './MUserMenu'
 import { useMobileDashOrder, useMobileDashVisibility, MobileDashWidget } from './MDashWidgets'
 import MNewTripSheet from './MNewTripSheet'
+import { TripAlbumLink } from '../../../components/Dashboard/TripAlbumLink'
 import MContextMenu from '../../components/MContextMenu'
 import { useLongPress } from '../../components/useLongPress'
 import type { MobileDashToken } from '@trek/shared'
@@ -427,6 +428,7 @@ function MSpotlightCard({ trip, t, onOpen, actions, onLongPress }: {
         ? <img src={trip.cover_image} alt={trip.title} className="absolute inset-0 h-full w-full object-cover" />
         : <div className="absolute inset-0" style={{ backgroundImage: entityGradient(trip.id) }} />}
       <div className="absolute end-[10px] top-[10px] flex gap-[6px]">
+        <TripAlbumLink url={trip.album_url} variant="phone" className={COVER_BTN_CLS} />
         {actions.map(a => <CoverActionBtn key={a.key} action={a} />)}
       </div>
       <div className="absolute bottom-[10px] inset-x-[10px] rounded-[18px] border border-white/[.16] bg-[rgba(14,14,17,.52)] p-[12px_14px] text-white backdrop-blur-[22px] backdrop-saturate-[1.6] wide:bottom-4 wide:end-auto wide:start-4 wide:w-[min(560px,calc(100%-32px))] wide:p-[16px_18px]">{/* theme-lint-disable — fixed dark glass on the cover photo */}
@@ -441,6 +443,7 @@ function MSpotlightCard({ trip, t, onOpen, actions, onLongPress }: {
           )}
         </span>
         <div dir="auto" className="mt-[7px] truncate text-[1.4375rem] font-bold">{trip.title}</div>
+        {trip.description && <div dir="auto" title={trip.description} className="truncate text-caption opacity-80">{trip.description}</div>}
         {ongoing && (
           <div className="relative mb-2 mt-[9px] h-1 rounded-full bg-white/25">
             <span className="absolute bottom-0 start-0 top-0 rounded-full bg-white" style={{ width: `${progress}%` }} />
@@ -478,6 +481,8 @@ function SpotlightPill({ icon, label }: { icon: React.ReactElement; label: strin
 }
 
 // ── Trip cards ───────────────────────────────────────────────────────────────
+const COVER_BTN_CLS = 'flex h-[34px] w-[34px] items-center justify-center rounded-full border border-white/25 bg-[color:var(--overlay)] text-white backdrop-blur-[8px]'
+
 function CoverActionBtn({ action }: { action: CardAction }): React.ReactElement {
   return (
     <button
@@ -486,7 +491,7 @@ function CoverActionBtn({ action }: { action: CardAction }): React.ReactElement 
       onClick={e => { e.stopPropagation(); action.onClick() }}
       // A dark ground, not a white veil: over a bright sky the veil and its white
       // icon disappeared together.
-      className="flex h-[34px] w-[34px] items-center justify-center rounded-full border border-white/25 bg-[color:var(--overlay)] text-white backdrop-blur-[8px]"
+      className={COVER_BTN_CLS}
     >
       {action.icon}
     </button>
@@ -560,12 +565,14 @@ function MTripGridCard({ trip, locale, badge, pluginBadges, actions, onOpen, onL
         <div className="absolute inset-0 bg-[image:linear-gradient(180deg,rgba(0,0,0,.32),rgba(0,0,0,0)_60%)]" />
         <CoverBadge label={badge} offset={8} />
         <div className="absolute end-2 top-2 flex gap-[6px]">
+          <TripAlbumLink url={trip.album_url} variant="phone" className={COVER_BTN_CLS} />
           {actions.map(a => <CoverActionBtn key={a.key} action={a} />)}
         </div>
       </div>
       <div className="p-[9px_12px_12px]">
         {/* The name has the card's whole width; the dates take the line under it. */}
         <div dir="auto" className="truncate text-[0.875rem] font-semibold">{trip.title}</div>
+        {trip.description && <div dir="auto" title={trip.description} className="truncate text-caption text-m-faint">{trip.description}</div>}
         <span className="mt-[6px] inline-flex max-w-full items-center gap-[6px] rounded-full bg-[color:var(--m-ic)] px-[10px] py-1 font-geist text-[0.6875rem] font-semibold text-m-ink">
           <span className="truncate">{fullDate(trip.start_date, locale) ?? '—'}</span>
           <ArrowRight size={12} strokeWidth={2.2} className="flex-none text-m-faint" />
@@ -596,6 +603,7 @@ function MTripListCard({ trip, locale, t, badge, pluginBadges, actions, onOpen, 
         <div className="absolute inset-0 bg-[image:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,0)_42%,rgba(0,0,0,.55))]" />
         <CoverBadge label={badge} offset={12} />
         <div className="absolute end-3 top-3 flex gap-[7px]">
+          <TripAlbumLink url={trip.album_url} variant="phone" className={COVER_BTN_CLS} />
           {actions.map(a => <CoverActionBtn key={a.key} action={a} />)}
         </div>
         <div dir="auto" className="absolute bottom-[14px] inset-x-4 truncate text-[1.625rem] font-extrabold text-white [text-shadow:0_2px_12px_rgba(0,0,0,.4)]">
@@ -603,6 +611,7 @@ function MTripListCard({ trip, locale, t, badge, pluginBadges, actions, onOpen, 
         </div>
       </div>
       <div className="p-[14px_16px_16px]">
+        {trip.description && <div dir="auto" title={trip.description} className="mb-[10px] truncate text-center text-body text-m-faint">{trip.description}</div>}
         <div className="flex justify-center">
           <div className="inline-flex items-center gap-[9px] rounded-full bg-[color:var(--m-ic)] px-[15px] py-[7px] text-[0.875rem] font-medium">
             <span>{fullDate(trip.start_date, locale) ?? '—'}</span>

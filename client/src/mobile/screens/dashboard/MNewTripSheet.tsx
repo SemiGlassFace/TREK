@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { isHttpUrl } from '../../../utils/isHttpUrl'
 import { Archive, ArchiveRestore, Bell, Camera, Luggage, Search, X } from 'lucide-react'
 import { useTranslation } from '../../../i18n'
 import { useCanDo } from '../../../store/permissionsStore'
@@ -56,6 +57,7 @@ export default function MNewTripSheet({ open, trip: tripProp, onClose, onSave, o
 
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
+  const [albumUrl, setAlbumUrl] = useState('')
   const [startDate, setStartDate] = useState('')
   const [endDate, setEndDate] = useState('')
   const [currency, setCurrency] = useState('EUR')
@@ -75,6 +77,7 @@ export default function MNewTripSheet({ open, trip: tripProp, onClose, onSave, o
     if (!open) return
     setTitle(trip?.title || '')
     setDescription(trip?.description || '')
+    setAlbumUrl(trip?.album_url || '')
     setStartDate(trip?.start_date || '')
     setEndDate(trip?.end_date || '')
     setCurrency(trip?.currency || defaultCurrency)
@@ -100,6 +103,8 @@ export default function MNewTripSheet({ open, trip: tripProp, onClose, onSave, o
     setError('')
     const formError = tripFormError({ title, startDate, endDate }, trip, t)
     if (formError) { setError(formError); return null }
+    // The photo album link is set when editing; only http(s) is a link worth keeping.
+    if (isEditing && albumUrl.trim() && !isHttpUrl(albumUrl.trim())) { setError(t('dashboard.albumUrlInvalid')); return null }
     const dateless = !startDate && !endDate
     if (dateless && (dayCount === '' || dayCount < 1 || dayCount > MAX_TRIP_DAYS)) {
       setError(t('dashboard.dayCountRequired')); return null
@@ -110,6 +115,7 @@ export default function MNewTripSheet({ open, trip: tripProp, onClose, onSave, o
     return {
       title: title.trim(),
       description: description.trim() || null,
+      ...(isEditing ? { album_url: albumUrl.trim() || null } : {}),
       start_date: startDate || null,
       end_date: endDate || null,
       currency,
@@ -184,6 +190,21 @@ export default function MNewTripSheet({ open, trip: tripProp, onClose, onSave, o
           rows={2}
           className={FIELD_AREA_CLS}
         />
+        {isEditing && (
+          <>
+            <Eyebrow className="mb-[5px] mt-3 uppercase">{t('dashboard.albumUrl')}</Eyebrow>
+            <input
+              type="url"
+              value={albumUrl}
+              onChange={e => { if (canEditTrip) { setError(''); setAlbumUrl(e.target.value) } }}
+              readOnly={!canEditTrip}
+              placeholder="https://"
+              maxLength={2048}
+              aria-label={t('dashboard.albumUrl')}
+              className={FIELD_CLS}
+            />
+          </>
+        )}
 
         {/* Side by side. A placeholder longer than its field ("Дата окончания")
             ends in an ellipsis inside it rather than running past its edge. */}
