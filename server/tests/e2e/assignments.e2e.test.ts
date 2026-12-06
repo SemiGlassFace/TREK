@@ -256,7 +256,15 @@ describe('Assignments e2e (real auth guard + temp SQLite)', () => {
           .post('/api/trips/5/days/3/assignments')
           .set('Cookie', sessionCookie(1))
           .send({ place_id: tourPlaceId });
-      const results = await Promise.all([createTourAssignment(), createTourAssignment()]);
+      // Two requests at once need a server that is listening: supertest binds an
+      // unstarted one per request, and the two binds reset each other (ECONNRESET).
+      await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+      let results: Awaited<ReturnType<typeof createTourAssignment>>[];
+      try {
+        results = await Promise.all([createTourAssignment(), createTourAssignment()]);
+      } finally {
+        await new Promise<void>((resolve) => server.close(() => resolve()));
+      }
 
       expect(results.map((result) => result.status).sort()).toEqual([201, 409]);
       expect(await countRows(orm, DayAssignments, { day: 3, place: tourPlaceId })).toBe(1);

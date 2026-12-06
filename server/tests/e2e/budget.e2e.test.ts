@@ -317,14 +317,16 @@ describe('Budget e2e (real auth guard + temp SQLite, real budget SQL)', () => {
     expect(flows.every((f) => Number.isInteger(f.amount))).toBe(true);
     expect(flows.reduce((a, f) => a + f.amount, 0)).toBe(balances.find((b) => b.user_id === 1)?.balance);
 
-    const paid = await Promise.all(
-      flows.map((f) =>
-        request(server)
+    // One after another: supertest binds the unstarted server per request, and requests at once reset each other.
+    const paid: { status: number }[] = [];
+    for (const f of flows) {
+      paid.push(
+        await request(server)
           .post(`/api/trips/${krwTrip}/budget/settlements`)
           .set('Cookie', sessionCookie(1))
           .send({ from_user_id: f.from.user_id, to_user_id: f.to.user_id, amount: f.amount, currency: 'KRW' }),
-      ),
-    );
+      );
+    }
     expect(paid.map((r) => r.status)).toEqual(flows.map(() => 201));
     const after = await read();
     expect((after.body.balances as { balance: number }[]).map((b) => b.balance)).toEqual([0, 0, 0]);

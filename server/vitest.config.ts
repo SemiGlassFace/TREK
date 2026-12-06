@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import swc from 'unplugin-swc';
 import { defineConfig } from 'vitest/config';
 
@@ -29,7 +30,7 @@ export default defineConfig({
     // Migrates one database for the whole run and snapshots it; workers open a
     // copy instead of replaying 242 migrations per file. See tests/global-setup.ts.
     globalSetup: ['tests/global-setup.ts'],
-    setupFiles: ['tests/setup.ts', 'tests/setup.console-noise.ts'],
+    setupFiles: ['tests/setup.ts', 'tests/setup.console-noise.ts', 'tests/setup.loopback-listen.ts'],
     testTimeout: 15000,
     hookTimeout: 15000,
     pool: 'forks',
@@ -257,22 +258,18 @@ export default defineConfig({
       // MCP SDK's exports map uses extension-less wildcard targets that neither
       // Node nor Vite can resolve. Point directly at the CJS dist files.
       // Paths are relative to the monorepo root (packages are hoisted there).
-      '@modelcontextprotocol/sdk/server/mcp': new URL(
-        '../node_modules/@modelcontextprotocol/sdk/dist/cjs/server/mcp.js',
-        import.meta.url,
-      ).pathname,
-      '@modelcontextprotocol/sdk/server/streamableHttp': new URL(
-        '../node_modules/@modelcontextprotocol/sdk/dist/cjs/server/streamableHttp.js',
-        import.meta.url,
-      ).pathname,
-      '@modelcontextprotocol/sdk/inMemory': new URL(
-        '../node_modules/@modelcontextprotocol/sdk/dist/cjs/inMemory.js',
-        import.meta.url,
-      ).pathname,
-      '@modelcontextprotocol/sdk/client/index': new URL(
-        '../node_modules/@modelcontextprotocol/sdk/dist/cjs/client/index.js',
-        import.meta.url,
-      ).pathname,
+      '@modelcontextprotocol/sdk/server/mcp': fileURLToPath(
+        new URL('../node_modules/@modelcontextprotocol/sdk/dist/cjs/server/mcp.js', import.meta.url),
+      ),
+      '@modelcontextprotocol/sdk/server/streamableHttp': fileURLToPath(
+        new URL('../node_modules/@modelcontextprotocol/sdk/dist/cjs/server/streamableHttp.js', import.meta.url),
+      ),
+      '@modelcontextprotocol/sdk/inMemory': fileURLToPath(
+        new URL('../node_modules/@modelcontextprotocol/sdk/dist/cjs/inMemory.js', import.meta.url),
+      ),
+      '@modelcontextprotocol/sdk/client/index': fileURLToPath(
+        new URL('../node_modules/@modelcontextprotocol/sdk/dist/cjs/client/index.js', import.meta.url),
+      ),
     },
   },
 });

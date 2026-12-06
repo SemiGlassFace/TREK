@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+
 import { TrekPhotoRegistrationService } from '../photos/trek-photo-registration.service';
 import { StorageService } from '../storage/storage.service';
 import { exifCaptureInstant } from './memories.helpers';
@@ -39,10 +41,30 @@ function coordinate(value: unknown, limit: number): number | null {
  * The capture time and place in a file's EXIF, or null when it names neither.
  * Throws for a file exifr cannot read at all.
  */
+/**
+ * The first bytes of a file, where a camera writes its EXIF block (a JPEG's APP1
+ * segment, a HEIC's meta box). exifr is handed these bytes instead of the path:
+ * its path reader calls `FileHandle.stat(path)`, which Node 26 refuses, so every
+ * path read came back empty there.
+ */
+const EXIF_HEADER_BYTES = 4 * 1024 * 1024;
+
+async function readHeader(abs: string): Promise<Buffer> {
+  const handle = await fs.promises.open(abs, 'r');
+  try {
+    const buffer = Buffer.alloc(EXIF_HEADER_BYTES);
+    const { bytesRead } = await handle.read(buffer, 0, buffer.length, 0);
+    return buffer.subarray(0, bytesRead);
+  } finally {
+    await handle.close();
+  }
+}
+
 async function readCapture(abs: string): Promise<LocalCapture | null> {
   // Raw values on purpose: see exifCaptureInstant for why the stamps are not
   // left to exifr's reviver.
-  const parsed = (await exifr.parse(abs, { pick: [...CAPTURE_TAGS], reviveValues: false })) as Exif | undefined;
+  const header = await readHeader(abs);
+  const parsed = (await exifr.parse(header, { pick: [...CAPTURE_TAGS], reviveValues: false })) as Exif | undefined;
   if (!parsed) return null;
 
   // Each stamp has an offset tag of its own. The others stand in for a missing

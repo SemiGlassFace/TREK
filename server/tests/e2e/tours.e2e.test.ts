@@ -126,6 +126,14 @@ function readAgain(body: { obstacle_check?: { evaluated_at: string } }): unknown
   return body.obstacle_check ? { ...body, obstacle_check: { ...body.obstacle_check, evaluated_at: 'read' } } : body;
 }
 
+// supertest binds the unstarted server per request, and requests at once reset each
+// other (ECONNRESET), so these refusals go out one after another.
+async function inOrder<T>(jobs: Array<() => Promise<T>>): Promise<T[]> {
+  const results: T[] = [];
+  for (const job of jobs) results.push(await job());
+  return results;
+}
+
 describe('Tours e2e (real guards + temp SQLite)', () => {
   let server: Server;
   let app: Awaited<ReturnType<typeof build>>;
@@ -645,8 +653,8 @@ describe('Tours e2e (real guards + temp SQLite)', () => {
           { lat: 47.02, lng: 11.02, role: 'end', sequence: 1 },
         ],
       });
-      const refused = await Promise.all(
-        [paddleBody({ boat_type: null }), tourBody({ boat_type: 'kayak' }), offTrack].map((body) =>
+      const refused = await inOrder(
+        [paddleBody({ boat_type: null }), tourBody({ boat_type: 'kayak' }), offTrack].map((body) => () =>
           request(server).post('/api/trips/5/tours').set('Cookie', sessionCookie(OWNER)).send(body),
         ),
       );
@@ -1027,12 +1035,12 @@ describe('Tours e2e (real guards + temp SQLite)', () => {
     });
 
     it('400 for a paddle import without its boat, or a hike import that names one; nothing written', async () => {
-      const refused = await Promise.all(
+      const refused = await inOrder(
         [
           { tour_type: 'kayak', water_context: 'lake' },
           { tour_type: 'hike', boat_type: 'sup' },
           { tour_type: 'food' },
-        ].map((fields) => importGpx(OWNER, TRACK_GPX, 5, fields)),
+        ].map((fields) => () => importGpx(OWNER, TRACK_GPX, 5, fields)),
       );
       for (const res of refused) {
         expect(res.status).toBe(400);
@@ -1350,8 +1358,8 @@ describe('Tours e2e (real guards + temp SQLite)', () => {
 
     it('400 for a stage end at the start or the end of the tour, and nothing is written', async () => {
       const before = await countRows(orm, Tours, {});
-      const refused = await Promise.all(
-        [0, 2].map((at) =>
+      const refused = await inOrder(
+        [0, 2].map((at) => () =>
           request(server).post('/api/trips/5/tours').set('Cookie', sessionCookie(OWNER)).send(twoDays(at)),
         ),
       );
