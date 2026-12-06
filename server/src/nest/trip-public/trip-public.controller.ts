@@ -37,8 +37,8 @@ import {
 import type { Request } from 'express';
 
 /**
- * The one answer a visitor without a session gets: finished, unarchived trips their
- * owners opened to anyone. Its own class because TripPublicController is behind
+ * The one answer a visitor without a session gets: the unarchived trips, finished or still
+ * to come, their owners opened to anyone. Its own class because TripPublicController is behind
  * JwtAuthGuard as a whole.
  */
 @Controller('api/anonymous-trips')

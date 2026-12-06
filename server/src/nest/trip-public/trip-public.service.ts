@@ -74,9 +74,19 @@ export class TripPublicService implements OnModuleInit {
   }
 
   /** The trips a visitor without a session sees; nothing else about the install. */
-  listAnonymousTrips(now: Date = new Date()) {
+  async listAnonymousTrips(now: Date = new Date()) {
     const stamp = dbNow(now);
-    return this.visibility.listAnonymousTrips(stamp.slice(0, 10), stamp);
+    const today = stamp.slice(0, 10);
+    const rows = await this.visibility.listAnonymousTrips(stamp);
+    // A trip is finished once its end date is past; one without dates is still to come.
+    const trips = rows.map((row) => ({ ...row, finished: !!row.end_date && row.end_date < today }));
+    // Coming first and soonest first, then the finished ones, newest first.
+    const byStart = (a: { start_date: string | null }, b: { start_date: string | null }) =>
+      (a.start_date ?? '9999').localeCompare(b.start_date ?? '9999');
+    return [
+      ...trips.filter((t) => !t.finished).sort(byStart),
+      ...trips.filter((t) => t.finished).sort((a, b) => (b.end_date ?? '').localeCompare(a.end_date ?? '')),
+    ];
   }
 
   async setVisibility(tripId: number, level: TripVisibilityLevel, userId: number): Promise<void> {

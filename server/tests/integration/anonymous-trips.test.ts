@@ -1,6 +1,6 @@
 /**
  * Anonymous trips: a published trip can be open to visitors without a session
- * (ANONTRIP-xxx). They get a list of finished, unarchived trips and, per trip, the
+ * (ANONTRIP-xxx). They get a list of unarchived trips, finished or to come, and, per trip, the
  * public link when there is one. Most cases are negatives: what must not leak.
  */
 import { buildApp } from '../../src/bootstrap';
@@ -67,7 +67,7 @@ describe('ANONTRIP visibility levels', () => {
 });
 
 describe('ANONTRIP the visitor list', () => {
-  it('ANONTRIP-010 needs no session and lists only anonymous, finished, unarchived trips', async () => {
+  it('ANONTRIP-010 needs no session and lists only anonymous, unarchived trips, finished or still to come', async () => {
     const { user: owner } = await makeUser(orm);
     const open = await makeTrip(orm, owner.id, { ...PAST, title: 'open' });
     const signedInOnly = await makeTrip(orm, owner.id, PAST);
@@ -84,8 +84,21 @@ describe('ANONTRIP the visitor list', () => {
     const res = await request(app).get('/api/anonymous-trips');
     expect(res.status).toBe(200);
     const ids = res.body.trips.map((t: { id: number }) => t.id);
-    expect(ids).toContain(open.id);
-    for (const hidden of [signedInOnly, priv, archived, future, undated]) expect(ids).not.toContain(hidden.id);
+    for (const shown of [open, future, undated]) expect(ids).toContain(shown.id);
+    for (const hidden of [signedInOnly, priv, archived]) expect(ids).not.toContain(hidden.id);
+  });
+
+  it('ANONTRIP-016 a trip is finished once its end date is past, and the ones to come are listed first', async () => {
+    const { user: owner } = await makeUser(orm);
+    const finished = await makeTrip(orm, owner.id, { ...PAST, title: 'done' });
+    const soon = await makeTrip(orm, owner.id, { start_date: '2998-01-01', end_date: '2998-01-03' });
+    const later = await makeTrip(orm, owner.id, { start_date: '2999-01-01', end_date: '2999-01-03' });
+    const undated = await makeTrip(orm, owner.id);
+    for (const t of [finished, later, soon, undated]) await setVisibility(t.id, owner.id, { visibility: 'anonymous' });
+
+    const list = (await anonymousList()).filter((t) => [finished, soon, later, undated].some((x) => x.id === t.id));
+    expect(list.map((t) => t.id)).toEqual([soon.id, later.id, undated.id, finished.id]);
+    expect(list.map((t) => t.finished)).toEqual([false, false, false, true]);
   });
 
   it('ANONTRIP-011 a tile carries no owner, member or request data', async () => {
@@ -101,6 +114,7 @@ describe('ANONTRIP the visitor list', () => {
       'day_count',
       'description',
       'end_date',
+      'finished',
       'id',
       'place_count',
       'share_token',

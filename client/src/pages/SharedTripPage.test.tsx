@@ -104,6 +104,14 @@ describe('SharedTripPage', () => {
     });
   });
 
+  describe('FE-PAGE-SHARED-002b: The way back', () => {
+    it('the TREK brand in the top bar is a link to the start page', async () => {
+      renderSharedTrip('test-token');
+      await screen.findByRole('heading', { name: 'Shared Paris Trip' });
+      expect(screen.getByRole('link', { name: 'TREK' })).toHaveAttribute('href', '/');
+    });
+  });
+
   describe('FE-PAGE-SHARED-003: Trip details displayed', () => {
     it('shows trip name after data loads', async () => {
       renderSharedTrip('test-token');
