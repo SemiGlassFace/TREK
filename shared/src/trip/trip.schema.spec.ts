@@ -115,3 +115,24 @@ describe('tripCalendarQuerySchema', () => {
     expect(tripCalendarQuerySchema.parse({ days: '0', client: 'ios' })).toEqual({ days: '0' });
   });
 });
+
+describe('tripUpdateRequestSchema album_url', () => {
+  it('accepts an http(s) link, null (clears it) and leaves it out', () => {
+    expect(tripUpdateRequestSchema.safeParse({ album_url: 'https://photos.example.com/a/1' }).success).toBe(true);
+    expect(tripUpdateRequestSchema.safeParse({ album_url: 'http://nas.local/album' }).success).toBe(true);
+    expect(tripUpdateRequestSchema.safeParse({ album_url: null }).success).toBe(true);
+    expect(tripUpdateRequestSchema.safeParse({}).success).toBe(true);
+  });
+
+  it('refuses a link that is not http(s), so it never becomes a script href', () => {
+    for (const bad of ['javascript:alert(1)', 'data:text/html,x', 'ftp://host/a', 'not a url', '//host/a', '']) {
+      expect(tripUpdateRequestSchema.safeParse({ album_url: bad }).success).toBe(false);
+    }
+  });
+
+  it('bounds the link', () => {
+    expect(tripUpdateRequestSchema.safeParse({ album_url: `https://a.example/${'x'.repeat(2049)}` }).success).toBe(
+      false,
+    );
+  });
+});

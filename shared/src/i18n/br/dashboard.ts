@@ -238,5 +238,11 @@ const dashboard: TranslationStrings = {
   'dashboard.ics.dayEvents': 'Eventos de resumo do dia',
   'dashboard.ics.dayEventsHint':
     'Um evento de dia inteiro para cada dia com os lugares e notas sem horário. Mudar isso muda o link, então assine de novo com o novo link.',
+  'dashboard.openAlbum': 'Digeriñ an albom skeudennoù',
+  'dashboard.albumUrl': 'Liamm an albom skeudennoù',
+  'dashboard.albumUrlHint':
+    "Diret. Ul liamm d'an albom gant skeudennoù ar veaj-mañ; diskouezet e vez evel arlun skeudennoù war gartenn ar veaj.",
+  'dashboard.albumUrlInvalid': 'Lakait ul liamm a grog gant http:// pe https://',
+  'dashboard.albumShort': 'Albom',
 };
 export default dashboard;

@@ -445,7 +445,7 @@ export class TripsService {
     const trip = await this.tripsRepo.findRaw(tripId) as (Trip & { reminder_days?: number }) | null; // TP24
     if (!trip) throw new NotFoundError('Trip not found');
 
-    const { title, description, currency, is_archived, cover_image, reminder_days, costs_mode } = data;
+    const { title, description, currency, is_archived, cover_image, album_url, reminder_days, costs_mode } = data;
     const { newStart, newEnd, dayCount, regenerate } = this.resolveRange(trip, data);
 
     const newTitle = title || trip.title;
@@ -453,6 +453,8 @@ export class TripsService {
     const newCurrency = currency || trip.currency;
     const newArchived = is_archived !== undefined ? (is_archived ? 1 : 0) : trip.is_archived;
     const newCover = cover_image !== undefined ? cover_image : trip.cover_image;
+    // The photo album link (fork): sent as null/'' clears it, left out keeps it.
+    const newAlbum = album_url !== undefined ? album_url : trip.album_url;
     // A stored trip is read as one of the two modes the column allows.
     const storedCostsMode = trip.costs_mode === TripsCostsMode.TOTALS ? TripsCostsMode.TOTALS : TripsCostsMode.SPLIT;
     const newCostsMode = costs_mode ?? storedCostsMode;
@@ -483,6 +485,7 @@ export class TripsService {
         // silently un-nulling a column the caller never asked to change.
         is_archived: newArchived,
         cover_image: newCover ?? null,
+        album_url: newAlbum ?? null,
         reminder_days: newReminder,
         costs_mode: newCostsMode,
       });

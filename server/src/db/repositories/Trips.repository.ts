@@ -31,6 +31,7 @@ export interface TripRawRow {
   end_date: string | null;
   currency: string | null;
   cover_image: string | null;
+  album_url: string | null;
   is_archived: number | null;
   reminder_days: number | null;
   feed_token: string | null;
@@ -584,10 +585,9 @@ export class TripsRepository extends TrekRepository<Trips> {
   }
 
   /**
-   * TP25 (`trips.service.ts::updateTrip`) — `UPDATE trips SET title=?,
-   * description=?, start_date=?, end_date=?, currency=?, is_archived=?,
-   * cover_image=?, reminder_days=?, costs_mode=?, updated_at=CURRENT_TIMESTAMP WHERE
-   * id=?`. The `||`/`!== undefined` pre-image fallbacks are the SERVICE's
+   * TP25 (`trips.service.ts::updateTrip`) — `UPDATE trips SET title=?, description=?, start_date=?,
+   * end_date=?, currency=?, is_archived=?, cover_image=?, album_url=?, reminder_days=?, costs_mode=?,
+   * updated_at=CURRENT_TIMESTAMP WHERE id=?`. The `||`/`!== undefined` pre-image fallbacks are the SERVICE's
    * own (R5/§18.6 — this write stays OUTSIDE the days-regeneration
    * transaction, unchanged); this takes the final, already-decided values
    * and writes them verbatim, `updated_at` stamped unconditionally like the
@@ -605,7 +605,7 @@ export class TripsRepository extends TrekRepository<Trips> {
    */
   async updateTripRow(
     id: number,
-    data: Pick<TripRawRow, 'title' | 'description' | 'start_date' | 'end_date' | 'is_archived' | 'cover_image' | 'costs_mode'>
+    data: Pick<TripRawRow, 'title' | 'description' | 'start_date' | 'end_date' | 'is_archived' | 'cover_image' | 'album_url' | 'costs_mode'>
       & { currency: string; reminder_days: number },
   ): Promise<void> {
     const platform = this.getEntityManager().getPlatform();

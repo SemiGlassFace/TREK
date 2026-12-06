@@ -31,7 +31,16 @@ import { tripFormError } from './tripFormModel';
 import { useTripCoverPicker } from './useTripCoverPicker';
 
 type DateShiftMode = ShiftMode;
-type TripPayload = TripCreateRequest & { date_shift_mode?: DateShiftMode };
+// A link is kept only when it is http(s): the dashboard renders it as an href.
+const isHttpUrl = (value: string): boolean => {
+  try {
+    return ['http:', 'https:'].includes(new URL(value).protocol);
+  } catch {
+    return false;
+  }
+};
+
+type TripPayload = TripCreateRequest & { date_shift_mode?: DateShiftMode; album_url?: string | null };
 
 /**
  * A save held back for a look first: the start of a dated trip moved and the
@@ -90,6 +99,7 @@ export default function TripFormModal({
     start_date: '',
     end_date: '',
     currency: 'EUR',
+    album_url: '',
     reminder_days: 0 as number,
     day_count: 7 as number | '',
   });
@@ -128,6 +138,7 @@ export default function TripFormModal({
         start_date: trip.start_date || '',
         end_date: trip.end_date || '',
         currency: trip.currency || 'EUR',
+        album_url: trip.album_url || '',
         reminder_days: rd,
         day_count: trip.day_count || 7,
       });
@@ -140,6 +151,7 @@ export default function TripFormModal({
         start_date: '',
         end_date: '',
         currency: defaultCurrency,
+        album_url: '',
         reminder_days: tripRemindersEnabled ? 3 : 0,
         day_count: 7,
       });
@@ -193,6 +205,12 @@ export default function TripFormModal({
       setError(formError);
       return;
     }
+    // The photo album link is set when editing; only http(s) is a link worth keeping.
+    const albumUrl = formData.album_url.trim();
+    if (isEditing && albumUrl && !isHttpUrl(albumUrl)) {
+      setError(t('dashboard.albumUrlInvalid'));
+      return;
+    }
     if (!formData.start_date && !formData.end_date) {
       const dc = Number(formData.day_count);
       if (formData.day_count === '' || !Number.isInteger(dc) || dc < 1 || dc > MAX_TRIP_DAYS) {
@@ -212,6 +230,7 @@ export default function TripFormModal({
       start_date: formData.start_date || null,
       end_date: formData.end_date || null,
       currency: formData.currency,
+      ...(isEditing ? { album_url: albumUrl || null } : {}),
       reminder_days: formData.reminder_days,
       ...(sendDayCount ? { day_count: dayCount } : {}),
     };
@@ -541,6 +560,22 @@ export default function TripFormModal({
                   className={`${inputCls} resize-none`}
                 />
               </div>
+
+              {isEditing && (
+                <div>
+                  <label className={labelCls}>{t('dashboard.albumUrl')}</label>
+                  <input
+                    type="url"
+                    value={formData.album_url}
+                    onChange={(e) => canEditTrip && update('album_url', e.target.value)}
+                    readOnly={!canEditTrip}
+                    placeholder="https://"
+                    maxLength={2048}
+                    className={inputCls}
+                  />
+                  <p className="mt-1 text-caption text-content-muted">{t('dashboard.albumUrlHint')}</p>
+                </div>
+              )}
             </div>
           </div>
           {/* /left column */}

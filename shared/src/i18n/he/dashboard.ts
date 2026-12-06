@@ -253,6 +253,11 @@ const dashboard: TranslationStrings = {
   'dashboard.ics.dayEvents': 'אירועי סיכום יום',
   'dashboard.ics.dayEventsHint':
     'אירוע של יום שלם לכל יום עם המקומות וההערות ללא שעה. שינוי ההגדרה משנה את הקישור, לכן יש להירשם שוב עם הקישור החדש.',
+  'dashboard.openAlbum': 'פתיחת אלבום התמונות',
+  'dashboard.albumUrl': 'קישור לאלבום התמונות',
+  'dashboard.albumUrlHint': 'אופציונלי. קישור לאלבום התמונות של הטיול הזה; יוצג כסמל תמונות בכרטיס הטיול.',
+  'dashboard.albumUrlInvalid': 'הזינו קישור שמתחיל ב-http:// או ב-https://',
+  'dashboard.albumShort': 'אלבום',
 };
 
 export default dashboard;

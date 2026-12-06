@@ -220,5 +220,11 @@ const dashboard: TranslationStrings = {
   'dashboard.ics.dayEvents': '日ごとの概要イベント',
   'dashboard.ics.dayEventsHint':
     '時刻のない場所とメモをまとめた終日イベントを1日ごとに追加します。切り替えるとリンクが変わるため、新しいリンクで登録し直してください。',
+  'dashboard.openAlbum': 'フォトアルバムを開く',
+  'dashboard.albumUrl': 'フォトアルバムのリンク',
+  'dashboard.albumUrlHint':
+    '任意。この旅行の写真があるアルバムへのリンクです。旅行カードに写真アイコンとして表示されます。',
+  'dashboard.albumUrlInvalid': 'http:// または https:// で始まるリンクを入力してください',
+  'dashboard.albumShort': 'アルバム',
 };
 export default dashboard;

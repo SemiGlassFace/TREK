@@ -242,5 +242,11 @@ const dashboard: TranslationStrings = {
   'dashboard.ics.dayEvents': 'Napi összefoglaló események',
   'dashboard.ics.dayEventsHint':
     'Egész napos esemény minden naphoz az időpont nélküli helyekkel és jegyzetekkel. A beállítás módosítása megváltoztatja a linket, ezért iratkozz fel újra az új linkkel.',
+  'dashboard.openAlbum': 'Fotóalbum megnyitása',
+  'dashboard.albumUrl': 'Fotóalbum hivatkozása',
+  'dashboard.albumUrlHint':
+    'Nem kötelező. Az utazás fotóit tartalmazó albumra mutató hivatkozás; fotó ikonként jelenik meg az utazás kártyáján.',
+  'dashboard.albumUrlInvalid': 'Adj meg egy http://-vel vagy https://-sel kezdődő hivatkozást',
+  'dashboard.albumShort': 'Album', // same-as-en
 };
 export default dashboard;

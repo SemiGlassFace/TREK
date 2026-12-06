@@ -215,5 +215,10 @@ const dashboard: TranslationStrings = {
   'dashboard.ics.dayEvents': '每日概覽事件',
   'dashboard.ics.dayEventsHint':
     '為每一天新增一個全天事件，列出沒有時間的地點和備註。變更此項會改變連結，請用新連結重新訂閱。',
+  'dashboard.openAlbum': '開啟相簿',
+  'dashboard.albumUrl': '相簿連結',
+  'dashboard.albumUrlHint': '選填。指向本次旅行照片相簿的連結，會在旅行卡片上顯示為相片圖示。',
+  'dashboard.albumUrlInvalid': '請輸入以 http:// 或 https:// 開頭的連結',
+  'dashboard.albumShort': '相簿',
 };
 export default dashboard;

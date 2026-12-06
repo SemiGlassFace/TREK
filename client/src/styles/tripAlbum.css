@@ -1,0 +1,7 @@
+/* The photo album link of a trip: a warm gradient of its own instead of the accent, which is
+   near-black in the default theme, so the link reads as a colourful shortcut on a card and in
+   the planner's bar. */
+.trip-album-fill {
+  background: linear-gradient(135deg, oklch(0.74 0.17 55), oklch(0.66 0.23 12));
+  color: oklch(0.99 0 0);
+}

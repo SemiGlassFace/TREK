@@ -222,5 +222,11 @@ const dashboard: TranslationStrings = {
   'dashboard.ics.dayEvents': 'Acara ringkasan hari',
   'dashboard.ics.dayEventsHint':
     'Acara sepanjang hari untuk setiap hari berisi tempat dan catatan tanpa waktu. Mengubah ini akan mengubah tautan, jadi berlangganan lagi dengan tautan baru.',
+  'dashboard.openAlbum': 'Buka album foto',
+  'dashboard.albumUrl': 'Tautan album foto',
+  'dashboard.albumUrlHint':
+    'Opsional. Tautan ke album berisi foto perjalanan ini; tampil sebagai ikon foto pada kartu perjalanan.',
+  'dashboard.albumUrlInvalid': 'Masukkan tautan yang diawali http:// atau https://',
+  'dashboard.albumShort': 'Album', // same-as-en
 };
 export default dashboard;

@@ -241,5 +241,11 @@ const dashboard: TranslationStrings = {
   'dashboard.ics.dayEvents': 'Dagoverzicht als afspraken',
   'dashboard.ics.dayEventsHint':
     'Een afspraak van een hele dag per dag met de plekken en notities zonder tijd. Als je dit wijzigt verandert de link, dus abonneer je opnieuw met de nieuwe link.',
+  'dashboard.openAlbum': 'Fotoalbum openen',
+  'dashboard.albumUrl': 'Link naar het fotoalbum',
+  'dashboard.albumUrlHint':
+    "Optioneel. Een link naar het album met de foto's van deze reis; het verschijnt als fotopictogram op de reiskaart.",
+  'dashboard.albumUrlInvalid': 'Voer een link in die begint met http:// of https://',
+  'dashboard.albumShort': 'Album', // same-as-en
 };
 export default dashboard;

@@ -239,5 +239,11 @@ const dashboard: TranslationStrings = {
   'dashboard.ics.dayEvents': 'Gün özeti etkinlikleri',
   'dashboard.ics.dayEventsHint':
     'Her gün için saati olmayan yerleri ve notları içeren tüm gün süren bir etkinlik. Bunu değiştirmek bağlantıyı değiştirir, bu yüzden yeni bağlantıyla yeniden abone ol.',
+  'dashboard.openAlbum': 'Fotoğraf albümünü aç',
+  'dashboard.albumUrl': 'Fotoğraf albümü bağlantısı',
+  'dashboard.albumUrlHint':
+    'İsteğe bağlı. Bu geziye ait fotoğrafların bulunduğu albümün bağlantısı; gezi kartında fotoğraf simgesi olarak görünür.',
+  'dashboard.albumUrlInvalid': 'http:// veya https:// ile başlayan bir bağlantı girin',
+  'dashboard.albumShort': 'Albüm',
 };
 export default dashboard;

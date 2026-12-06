@@ -241,5 +241,11 @@ const dashboard: TranslationStrings = {
   'dashboard.ics.dayEvents': 'Esdeveniments de resum del dia',
   'dashboard.ics.dayEventsHint':
     'Un esdeveniment de dia sencer per a cada dia amb els llocs i les notes sense hora. Canviar-ho canvia l’enllaç, així que torna a subscriure’t amb el nou.',
+  'dashboard.openAlbum': "Obre l'àlbum de fotos",
+  'dashboard.albumUrl': "Enllaç a l'àlbum de fotos",
+  'dashboard.albumUrlHint':
+    "Opcional. Un enllaç a l'àlbum amb les fotos d'aquest viatge; es mostra com una icona de fotos a la targeta del viatge.",
+  'dashboard.albumUrlInvalid': 'Introdueix un enllaç que comenci per http:// o https://',
+  'dashboard.albumShort': 'Àlbum',
 };
 export default dashboard;

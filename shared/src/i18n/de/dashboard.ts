@@ -242,5 +242,11 @@ const dashboard: TranslationStrings = {
   'dashboard.ics.dayEvents': 'Tagesübersicht als Termine',
   'dashboard.ics.dayEventsHint':
     'Ein ganztägiger Termin pro Tag mit den Orten und Notizen ohne Uhrzeit. Beim Umstellen entsteht ein neuer Link, mit dem neu abonniert werden muss.',
+  'dashboard.openAlbum': 'Fotoalbum öffnen',
+  'dashboard.albumUrl': 'Link zum Fotoalbum',
+  'dashboard.albumUrlHint':
+    'Optional. Ein Link zum Album mit den Fotos dieser Reise; er erscheint als Fotosymbol auf der Reisekarte.',
+  'dashboard.albumUrlInvalid': 'Gib einen Link ein, der mit http:// oder https:// beginnt',
+  'dashboard.albumShort': 'Album', // same-as-en
 };
 export default dashboard;

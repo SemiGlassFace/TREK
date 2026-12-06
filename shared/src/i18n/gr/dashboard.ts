@@ -243,5 +243,11 @@ const dashboard: TranslationStrings = {
   'dashboard.ics.dayEvents': 'Συμβάντα σύνοψης ημέρας',
   'dashboard.ics.dayEventsHint':
     'Ένα ολοήμερο συμβάν για κάθε ημέρα με τα μέρη και τις σημειώσεις χωρίς ώρα. Η αλλαγή αυτής της ρύθμισης αλλάζει τον σύνδεσμο, οπότε εγγραφείτε ξανά με τον νέο.',
+  'dashboard.openAlbum': 'Άνοιγμα άλμπουμ φωτογραφιών',
+  'dashboard.albumUrl': 'Σύνδεσμος άλμπουμ φωτογραφιών',
+  'dashboard.albumUrlHint':
+    'Προαιρετικό. Σύνδεσμος προς το άλμπουμ με τις φωτογραφίες αυτού του ταξιδιού· εμφανίζεται ως εικονίδιο φωτογραφιών στην κάρτα του ταξιδιού.',
+  'dashboard.albumUrlInvalid': 'Εισαγάγετε έναν σύνδεσμο που ξεκινά με http:// ή https://',
+  'dashboard.albumShort': 'Άλμπουμ',
 };
 export default dashboard;

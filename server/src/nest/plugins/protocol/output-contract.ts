@@ -67,8 +67,9 @@ export const PLUGIN_ENTITY_CONTRACT = {
       'reminder_sent_for',
       'costs_mode',
     ],
-    // The sole credential of the anonymous calendar feed.
-    withheld: ['feed_token'],
+    // The sole credential of the anonymous calendar feed, and the owner's photo album link
+    // (fork), which is often a private share link and not something a plugin needs.
+    withheld: ['feed_token', 'album_url'],
     wholeRow: true,
     derived: ['day_count', 'place_count', 'is_owner', 'owner_username', 'shared_count'],
   },

@@ -238,5 +238,11 @@ const dashboard: TranslationStrings = {
   'dashboard.ics.dayEvents': 'Dagsöversikt som händelser',
   'dashboard.ics.dayEventsHint':
     'En heldagshändelse per dag med platserna och anteckningarna utan tid. Om du ändrar detta ändras länken, så prenumerera igen med den nya länken.',
+  'dashboard.openAlbum': 'Öppna fotoalbumet',
+  'dashboard.albumUrl': 'Länk till fotoalbumet',
+  'dashboard.albumUrlHint':
+    'Valfritt. En länk till albumet med bilderna från den här resan; den visas som en fotoikon på reskortet.',
+  'dashboard.albumUrlInvalid': 'Ange en länk som börjar med http:// eller https://',
+  'dashboard.albumShort': 'Album', // same-as-en
 };
 export default dashboard;

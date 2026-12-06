@@ -50,6 +50,27 @@ export type TripCostsMode = z.infer<typeof tripCostsModeSchema>;
  * table plus the computed list fields (day_count, place_count, is_owner as 0/1,
  * owner_username, shared_count). `is_archived` is the raw SQLite INTEGER.
  */
+/**
+ * The link to a trip's photo album kept elsewhere (`trips.album_url`). Only http(s) is
+ * accepted: the dashboard renders it as an `href`, and a `javascript:` or `data:` URL there
+ * would run script. Bounded like the other stored URLs.
+ */
+export const tripAlbumUrlSchema = z
+  .string()
+  .trim()
+  .max(2048)
+  .refine(
+    (value) => {
+      try {
+        const { protocol } = new URL(value);
+        return protocol === 'https:' || protocol === 'http:';
+      } catch {
+        return false;
+      }
+    },
+    { message: 'Invalid album link' },
+  );
+
 export const tripSchema = z.object({
   id: z.number(),
   user_id: z.number(),
@@ -59,6 +80,8 @@ export const tripSchema = z.object({
   end_date: z.string().nullable().optional(),
   currency: z.string(),
   cover_image: z.string().nullable().optional(),
+  // The photo album link (fork); null/absent when none is set. Shown to everyone who sees the trip's card.
+  album_url: z.string().nullable().optional(),
   is_archived: z.number(),
   reminder_days: z.number(),
   // Optional: a trip cached before the column existed has none, and reads as `split`.
@@ -140,6 +163,8 @@ export const tripUpdateRequestSchema = z.object({
   // Bounded like a place's image url: a replaced cover is queued for release,
   // and every upload path the old value spells out is one queued object.
   cover_image: z.string().max(2048).nullable().optional(),
+  /** Link to a photo album kept elsewhere; null clears it. Needs `trip_edit`. */
+  album_url: tripAlbumUrlSchema.nullable().optional(),
   /** Costs as totals only or split between the travellers; needs `budget_edit`, not `trip_edit`. */
   costs_mode: tripCostsModeSchema.optional(),
 });

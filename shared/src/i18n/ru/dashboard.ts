@@ -274,5 +274,11 @@ const dashboard: TranslationStrings = {
   'dashboard.ics.dayEvents': 'События с обзором дня',
   'dashboard.ics.dayEventsHint':
     'Событие на весь день для каждого дня с местами и заметками без времени. При изменении этой настройки меняется ссылка, поэтому подпишитесь заново по новой ссылке.',
+  'dashboard.openAlbum': 'Открыть фотоальбом',
+  'dashboard.albumUrl': 'Ссылка на фотоальбом',
+  'dashboard.albumUrlHint':
+    'Необязательно. Ссылка на альбом с фотографиями из этой поездки; отображается значком фото на карточке поездки.',
+  'dashboard.albumUrlInvalid': 'Введите ссылку, начинающуюся с http:// или https://',
+  'dashboard.albumShort': 'Альбом',
 };
 export default dashboard;

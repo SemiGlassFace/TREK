@@ -214,5 +214,10 @@ const dashboard: TranslationStrings = {
   'dashboard.ics.dayEvents': 'กิจกรรมสรุปรายวัน',
   'dashboard.ics.dayEventsHint':
     'กิจกรรมทั้งวันสำหรับแต่ละวัน พร้อมสถานที่และบันทึกที่ไม่มีเวลา การเปลี่ยนตัวเลือกนี้จะเปลี่ยนลิงก์ จึงต้องสมัครรับใหม่ด้วยลิงก์ใหม่',
+  'dashboard.openAlbum': 'เปิดอัลบั้มรูป',
+  'dashboard.albumUrl': 'ลิงก์อัลบั้มรูป',
+  'dashboard.albumUrlHint': 'ไม่บังคับ ลิงก์ไปยังอัลบั้มรูปของทริปนี้ จะแสดงเป็นไอคอนรูปภาพบนการ์ดทริป',
+  'dashboard.albumUrlInvalid': 'กรอกลิงก์ที่ขึ้นต้นด้วย http:// หรือ https://',
+  'dashboard.albumShort': 'อัลบั้ม',
 };
 export default dashboard;

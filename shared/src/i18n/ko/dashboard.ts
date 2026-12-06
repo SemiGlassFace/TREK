@@ -220,5 +220,11 @@ const dashboard: TranslationStrings = {
   'dashboard.ics.dayEvents': '일별 개요 일정',
   'dashboard.ics.dayEventsHint':
     '시간이 없는 장소와 메모를 담은 종일 일정을 하루마다 추가합니다. 이 설정을 바꾸면 링크가 바뀌므로 새 링크로 다시 구독하세요.',
+  'dashboard.openAlbum': '사진 앨범 열기',
+  'dashboard.albumUrl': '사진 앨범 링크',
+  'dashboard.albumUrlHint':
+    '선택 사항입니다. 이 여행의 사진이 있는 앨범 링크이며, 여행 카드에 사진 아이콘으로 표시됩니다.',
+  'dashboard.albumUrlInvalid': 'http:// 또는 https://로 시작하는 링크를 입력하세요',
+  'dashboard.albumShort': '앨범',
 };
 export default dashboard;

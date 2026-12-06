@@ -241,5 +241,11 @@ const dashboard: TranslationStrings = {
   'dashboard.ics.dayEvents': 'Günün icmalı tədbirləri',
   'dashboard.ics.dayEventsHint':
     'Hər gün üçün vaxtı olmayan məkanları və qeydləri göstərən bütün günlük tədbir. Bunu dəyişmək linki dəyişir, ona görə yeni linklə yenidən abunə olun.',
+  'dashboard.openAlbum': 'Foto albomu aç',
+  'dashboard.albumUrl': 'Foto albom linki',
+  'dashboard.albumUrlHint':
+    'İstəyə bağlı. Bu səfərin şəkilləri olan albomun linki; səfər kartında foto ikonu kimi göstərilir.',
+  'dashboard.albumUrlInvalid': 'http:// və ya https:// ilə başlayan link daxil edin',
+  'dashboard.albumShort': 'Albom',
 };
 export default dashboard;

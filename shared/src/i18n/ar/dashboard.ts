@@ -307,5 +307,10 @@ const dashboard: TranslationStrings = {
   'dashboard.ics.dayEvents': 'أحداث ملخص اليوم',
   'dashboard.ics.dayEventsHint':
     'حدث يستمر طوال اليوم لكل يوم يضم الأماكن والملاحظات التي ليس لها وقت. تغيير هذا الخيار يغيّر الرابط، لذا اشترك مجددًا بالرابط الجديد.',
+  'dashboard.openAlbum': 'فتح ألبوم الصور',
+  'dashboard.albumUrl': 'رابط ألبوم الصور',
+  'dashboard.albumUrlHint': 'اختياري. رابط إلى ألبوم صور هذه الرحلة؛ يظهر كأيقونة صور على بطاقة الرحلة.',
+  'dashboard.albumUrlInvalid': 'أدخل رابطًا يبدأ بـ http:// أو https://',
+  'dashboard.albumShort': 'ألبوم',
 };
 export default dashboard;

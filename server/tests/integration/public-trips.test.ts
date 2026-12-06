@@ -591,3 +591,53 @@ describe('Join requests', () => {
     );
   });
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// The photo album link (trips.album_url)
+// ─────────────────────────────────────────────────────────────────────────────
+
+describe('Photo album link', () => {
+  const setAlbum = (tripId: number, userId: number, album_url: string | null) =>
+    request(app).put(`/api/trips/${tripId}`).set(as(userId)).send({ album_url });
+
+  it('PUBTRIP-060 — the owner sets the link, it comes back on the trip and in the list, and null clears it', async () => {
+    const { owner, trip } = await seedPublicTrip();
+
+    const set = await setAlbum(trip.id, owner.id, 'https://photos.example.com/a/iceland');
+    expect(set.status).toBe(200);
+    expect(set.body.trip.album_url).toBe('https://photos.example.com/a/iceland');
+
+    const list = await request(app).get('/api/trips').set(as(owner.id));
+    expect(list.body.trips.find((t: { id: number }) => t.id === trip.id).album_url).toBe(
+      'https://photos.example.com/a/iceland',
+    );
+
+    const cleared = await setAlbum(trip.id, owner.id, null);
+    expect(cleared.status).toBe(200);
+    expect(cleared.body.trip.album_url).toBeNull();
+  });
+
+  it('PUBTRIP-061 — a link that is not http(s) is refused, so it can never become a script href', async () => {
+    const { owner, trip } = await seedPublicTrip();
+    for (const bad of ['javascript:alert(1)', 'data:text/html,x', 'ftp://host/a', 'not a url']) {
+      expect((await setAlbum(trip.id, owner.id, bad)).status).toBe(400);
+    }
+    const res = await request(app).get(`/api/trips/${trip.id}`).set(as(owner.id));
+    expect(res.body.trip.album_url ?? null).toBeNull();
+  });
+
+  it('PUBTRIP-062 — the album link is on the card for everyone who sees the trip: owner, member and visitor', async () => {
+    const { owner, member, visitor, trip } = await seedPublicTrip();
+    await publish(trip.id, owner.id);
+    await setAlbum(trip.id, owner.id, 'https://photos.example.com/a/iceland');
+
+    for (const who of [owner, member, visitor]) {
+      const list = await request(app).get('/api/trips').set(as(who.id));
+      expect(list.body.trips.find((t: { id: number }) => t.id === trip.id).album_url).toBe(
+        'https://photos.example.com/a/iceland',
+      );
+    }
+    const one = await request(app).get(`/api/trips/${trip.id}`).set(as(visitor.id));
+    expect(one.body.trip.album_url).toBe('https://photos.example.com/a/iceland');
+  });
+});

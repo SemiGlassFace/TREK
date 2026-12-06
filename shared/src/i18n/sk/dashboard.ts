@@ -255,5 +255,11 @@ const dashboard: TranslationStrings = {
   'dashboard.ics.dayEvents': 'Udalosti s prehľadom dňa',
   'dashboard.ics.dayEventsHint':
     'Celodenná udalosť pre každý deň s miestami a poznámkami bez času. Zmena tohto nastavenia zmení odkaz, preto sa prihláste na odber znova s novým odkazom.',
+  'dashboard.openAlbum': 'Otvoriť fotoalbum',
+  'dashboard.albumUrl': 'Odkaz na fotoalbum',
+  'dashboard.albumUrlHint':
+    'Voliteľné. Odkaz na album s fotkami z tohto výletu; zobrazí sa ako ikona fotiek na karte výletu.',
+  'dashboard.albumUrlInvalid': 'Zadajte odkaz začínajúci http:// alebo https://',
+  'dashboard.albumShort': 'Album', // same-as-en
 };
 export default dashboard;

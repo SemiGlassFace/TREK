@@ -222,5 +222,11 @@ const dashboard: TranslationStrings = {
   'dashboard.ics.dayEvents': 'Sự kiện tóm tắt ngày',
   'dashboard.ics.dayEventsHint':
     'Một sự kiện cả ngày cho mỗi ngày với các địa điểm và ghi chú không có giờ. Thay đổi tùy chọn này sẽ đổi liên kết, vì vậy hãy đăng ký lại bằng liên kết mới.',
+  'dashboard.openAlbum': 'Mở album ảnh',
+  'dashboard.albumUrl': 'Liên kết album ảnh',
+  'dashboard.albumUrlHint':
+    'Tùy chọn. Liên kết đến album ảnh của chuyến đi này; hiển thị dưới dạng biểu tượng ảnh trên thẻ chuyến đi.',
+  'dashboard.albumUrlInvalid': 'Nhập liên kết bắt đầu bằng http:// hoặc https://',
+  'dashboard.albumShort': 'Album', // same-as-en
 };
 export default dashboard;

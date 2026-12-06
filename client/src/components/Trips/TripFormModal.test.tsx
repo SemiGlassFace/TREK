@@ -1547,4 +1547,45 @@ describe('TripFormModal', () => {
       expect(created).not.toHaveBeenCalled();
     });
   });
+
+  describe('photo album link', () => {
+    const editedTrip = (over: Partial<Trip> = {}) => buildTrip({ id: 1, title: 'Iceland', start_date: null, end_date: null, ...over });
+    const save = async (user: ReturnType<typeof userEvent.setup>) =>
+      user.click(screen.getByRole('button', { name: /Save|Update/i }));
+
+    it('FE-COMP-TRIPFORM-098: the field is in the Edit trip panel, filled from the trip, and not in the new trip form', () => {
+      const view = render(<TripFormModal {...defaultProps} trip={editedTrip({ album_url: 'https://photos.example.com/a/1' })} />);
+      expect(screen.getByDisplayValue('https://photos.example.com/a/1')).toBeInTheDocument();
+      view.unmount();
+
+      render(<TripFormModal {...defaultProps} trip={null} />);
+      expect(screen.queryByText('Photo album link')).not.toBeInTheDocument();
+    });
+
+    it('FE-COMP-TRIPFORM-099: a pasted link is sent trimmed with the update, and emptying the field sends null', async () => {
+      const user = userEvent.setup();
+      const onSave = vi.fn().mockResolvedValue({ trip: editedTrip() });
+      const view = render(<TripFormModal {...defaultProps} trip={editedTrip()} onSave={onSave} />);
+      await user.type(screen.getByPlaceholderText('https://'), '  https://photos.example.com/a/1  ');
+      await save(user);
+      await waitFor(() => expect(onSave).toHaveBeenCalledWith(expect.objectContaining({ album_url: 'https://photos.example.com/a/1' })));
+      view.unmount();
+
+      const onClear = vi.fn().mockResolvedValue({ trip: editedTrip() });
+      render(<TripFormModal {...defaultProps} trip={editedTrip({ album_url: 'https://photos.example.com/a/1' })} onSave={onClear} />);
+      await user.clear(screen.getByPlaceholderText('https://'));
+      await save(user);
+      await waitFor(() => expect(onClear).toHaveBeenCalledWith(expect.objectContaining({ album_url: null })));
+    });
+
+    it('FE-COMP-TRIPFORM-100: a link that is not http(s) is refused with a message and nothing is saved', async () => {
+      const user = userEvent.setup();
+      const onSave = vi.fn();
+      render(<TripFormModal {...defaultProps} trip={editedTrip()} onSave={onSave} />);
+      await user.type(screen.getByPlaceholderText('https://'), 'javascript:alert(1)');
+      await save(user);
+      expect(await screen.findByText('Enter a link that starts with http:// or https://')).toBeInTheDocument();
+      expect(onSave).not.toHaveBeenCalled();
+    });
+  });
 });

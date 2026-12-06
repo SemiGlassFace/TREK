@@ -33,6 +33,7 @@ import ConfirmDialog from '../components/shared/ConfirmDialog'
 import { Tooltip } from '../components/shared/Tooltip'
 import type { Reservation } from '../types'
 import { useTripPlannerPage } from './tripPlanner/useTripPlannerPage'
+import { TripAlbumLink } from '../components/Dashboard/TripAlbumLink'
 import { TripPlannerNavbar } from './tripPlanner/TripPlannerNavbar'
 import { useBookingExpenseEditor } from './tripPlanner/useBookingExpenseEditor'
 import { applyTripCoverUpdate } from './tripPlanner/tripCover'
@@ -239,6 +240,9 @@ function TripPlannerPageDesktop(): React.ReactElement | null {
         WebkitBackdropFilter: 'blur(16px)',
         height: 44,
       }}>
+        <div style={{ position: 'absolute', insetInlineStart: 12, top: '50%', transform: 'translateY(-50%)' }}>
+          <TripAlbumLink url={trip.album_url} variant="bar" />
+        </div>
         <SlidingTabs
           tabs={TRIP_TABS.map(tab => ({
             id: tab.id,

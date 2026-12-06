@@ -496,6 +496,25 @@
   border: 1px solid oklch(1 0 0 / .34); color: #fff; text-transform: uppercase;
   box-shadow: 0 2px 8px oklch(0 0 0 / .28);
 }
+.trek-dash .trip-status-chip {
+  display: inline-flex; align-items: center; gap: 6px; margin-inline-start: 10px; padding: 3px 9px 3px 8px;
+  border-radius: 999px; font-size: 11px; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase;
+  color: var(--ink-3); background: color-mix(in oklch, var(--ink) 7%, transparent); white-space: nowrap;
+}
+.trek-dash .trip-status-chip .indicator { width: 6px; height: 6px; border-radius: 50%; background: oklch(0.84 0.16 145); }
+.trek-dash .trip-status-chip.completed .indicator { background: oklch(0.75 0.02 220); }
+.trek-dash .trip-status-chip.upcoming .indicator { background: oklch(0.84 0.18 85); }
+.trek-dash .trip-status-chip.idea .indicator { background: oklch(0.78 0.14 280); }
+/* The trip's own description: one line, cut with an ellipsis, the whole text in its tooltip.
+   Above the title on a grid card's cover; under the dates, across the body, in the list. */
+.trek-dash .trip-desc { margin: 0; font-size: 13px; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trek-dash .trip-desc-cover { color: oklch(1 0 0 / .9); text-shadow: 0 1px 6px oklch(0 0 0 / .55); margin-bottom: 4px; }
+.trek-dash .trip-desc-row { display: none; color: var(--ink-3); }
+.trek-dash .trips.list-view .trip-desc-cover { display: none; }
+.trek-dash .trips.list-view .trip-body { flex-wrap: wrap; align-content: center; row-gap: 6px; }
+.trek-dash .trips.list-view .trip-desc-row { display: block; order: 3; flex: 0 0 100%; min-width: 0; text-align: start; }
+/* The photo album: a camera circle like the owner's tools, in the corner opposite them. */
+.trek-dash .trip-album-btn { position: absolute; top: 14px; inset-inline-start: 14px; z-index: 1; }
 .trek-dash .trip-status .indicator { width: 6px; height: 6px; border-radius: 50%; background: oklch(0.84 0.16 145); }
 .trek-dash .trip-status.completed .indicator { background: oklch(0.75 0.02 220); }
 .trek-dash .trip-status.upcoming .indicator { background: oklch(0.84 0.18 85); }

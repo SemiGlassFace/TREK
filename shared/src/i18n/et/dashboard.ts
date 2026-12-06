@@ -238,5 +238,10 @@ const dashboard: TranslationStrings = {
   'dashboard.ics.dayEvents': 'Päeva ülevaate sündmused',
   'dashboard.ics.dayEventsHint':
     'Iga päeva kohta terve päeva sündmus kellaajata kohtade ja märkmetega. Selle muutmine muudab linki, seega telli uuesti uue lingiga.',
+  'dashboard.openAlbum': 'Ava fotoalbum',
+  'dashboard.albumUrl': 'Fotoalbumi link',
+  'dashboard.albumUrlHint': 'Valikuline. Link selle reisi fotodega albumile; kuvatakse reisikaardil fotoikoonina.',
+  'dashboard.albumUrlInvalid': 'Sisesta link, mis algab http:// või https://',
+  'dashboard.albumShort': 'Album', // same-as-en
 };
 export default dashboard;

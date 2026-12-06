@@ -239,5 +239,11 @@ const dashboard: TranslationStrings = {
   'dashboard.ics.dayEvents': 'Day overview events',
   'dashboard.ics.dayEventsHint':
     'An all-day event per day with its places and notes that have no time. Switching this changes the link, so subscribe again with the new one.',
+  'dashboard.openAlbum': 'Open photo album',
+  'dashboard.albumUrl': 'Photo album link',
+  'dashboard.albumUrlHint':
+    "Optional. A link to the album with this trip's photos; it shows as a photos icon on the trip's card.",
+  'dashboard.albumUrlInvalid': 'Enter a link that starts with http:// or https://',
+  'dashboard.albumShort': 'Album',
 };
 export default dashboard;

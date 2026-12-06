@@ -276,5 +276,11 @@ const dashboard: TranslationStrings = {
   'dashboard.ics.dayEvents': 'Wydarzenia z podsumowaniem dnia',
   'dashboard.ics.dayEventsHint':
     'Całodniowe wydarzenie na każdy dzień z miejscami i notatkami bez godziny. Zmiana tego ustawienia zmienia link, więc zasubskrybuj ponownie nowy link.',
+  'dashboard.openAlbum': 'Otwórz album ze zdjęciami',
+  'dashboard.albumUrl': 'Link do albumu ze zdjęciami',
+  'dashboard.albumUrlHint':
+    'Opcjonalnie. Link do albumu ze zdjęciami z tej podróży; pokaże się jako ikona zdjęć na karcie podróży.',
+  'dashboard.albumUrlInvalid': 'Podaj link zaczynający się od http:// lub https://',
+  'dashboard.albumShort': 'Album', // same-as-en
 };
 export default dashboard;
