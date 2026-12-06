@@ -694,6 +694,9 @@ const settings: TranslationStrings = {
   'settings.offline.tileStore.title': 'Vaadatud kaardiruudud',
   'settings.offline.tileStore.usage': '{used} / {limit} selles seadmes, hoitakse kuni 30 päeva',
   'settings.offline.tileStore.clear': 'Tühjenda',
+  'settings.notifyTripJoinRequest': 'Liitumistaotlused',
+  'settings.notifyTripJoinAccepted': 'Liitumine kinnitatud',
+  'settings.notifyTripJoinRejected': 'Liitumine tagasi lükatud',
 };
 
 export default settings;

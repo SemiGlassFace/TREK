@@ -133,6 +133,20 @@ function emptyWhenAddonOff<T>(err: unknown, empty: T): T {
   throw err
 }
 
+/**
+ * A visitor of a public trip may read the itinerary but not its packing list or
+ * to-dos; the server answers those with 403 "Read-only access". That is an empty
+ * list to show, not a failed load. A 404 from a switched-off addon reads the same
+ * way; any other error still fails the load.
+ */
+function emptyWhenReadOnly<T>(empty: T) {
+  return (err: unknown): T => {
+    const res = (err as { response?: { status?: number; data?: { error?: string } } } | null)?.response
+    if (res?.status === 403 && res.data?.error === 'Read-only access') return empty
+    return emptyWhenAddonOff(err, empty)
+  }
+}
+
 export const useTripStore = create<TripStoreState>((set, get) => ({
   trip: null,
   days: [],
@@ -198,9 +212,10 @@ export const useTripStore = create<TripStoreState>((set, get) => ({
         tripRepo.get(tripId),
         dayRepo.list(tripId),
         placeRepo.list(tripId),
-        // A trip with Lists switched off answers 404 for both; the trip still opens, without them.
-        packingRepo.list(tripId).catch(err => emptyWhenAddonOff(err, { items: [] as PackingItem[] })),
-        todoRepo.list(tripId).catch(err => emptyWhenAddonOff(err, { items: [] as TodoItem[] })),
+        // A trip with Lists switched off answers 404 for both, and a visitor of a public trip 403;
+        // the trip still opens, without them.
+        packingRepo.list(tripId).catch(emptyWhenReadOnly({ items: [] as PackingItem[] })),
+        todoRepo.list(tripId).catch(emptyWhenReadOnly({ items: [] as TodoItem[] })),
         // Budget / reservations / files are hydrated here too so the offline
         // path is uniform (no separate tab-gated effects). Non-fatal: a failure
         // in any of these must not blank the whole trip.

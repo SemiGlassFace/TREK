@@ -752,6 +752,9 @@ const settings: TranslationStrings = {
   'settings.offline.tileStore.title': 'Baxılmış xəritə kafelləri',
   'settings.offline.tileStore.usage': 'Bu cihazda {limit}-dən {used}, 30 günə qədər saxlanılır',
   'settings.offline.tileStore.clear': 'Təmizlə',
+  'settings.notifyTripJoinRequest': 'Qoşulma sorğuları',
+  'settings.notifyTripJoinAccepted': 'Qoşulma qəbul edildi',
+  'settings.notifyTripJoinRejected': 'Qoşulma rədd edildi',
 };
 
 export default settings;

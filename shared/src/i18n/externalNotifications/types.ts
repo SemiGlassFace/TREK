@@ -43,7 +43,10 @@ export type NotificationEventKey =
   | 'mail_booking_added'
   | 'mail_booking_pending'
   | 'mail_ingest_paused'
-  | 'plugin_notification';
+  | 'plugin_notification'
+  | 'trip_join_request'
+  | 'trip_join_accepted'
+  | 'trip_join_rejected';
 
 export interface NotificationLocale {
   email: EmailStrings;

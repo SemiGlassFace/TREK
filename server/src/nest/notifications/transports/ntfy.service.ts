@@ -42,6 +42,9 @@ const NTFY_EVENT_META: Partial<Record<NotifEventType, { priority: 1 | 2 | 3 | 4 
   mail_booking_added: { priority: 3, tags: ['envelope'] },
   mail_booking_pending: { priority: 2, tags: ['envelope'] },
   mail_ingest_paused: { priority: 3, tags: ['pause_button'] },
+  trip_join_request: { priority: 4, tags: ['raising_hand'] },
+  trip_join_accepted: { priority: 3, tags: ['white_check_mark'] },
+  trip_join_rejected: { priority: 3, tags: ['no_entry_sign'] },
 };
 const NTFY_DEFAULT_META = { priority: 3 as const, tags: [] as string[] };
 

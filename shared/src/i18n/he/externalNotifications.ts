@@ -118,6 +118,18 @@ const he: NotificationLocale = {
       body: 'TREK אינו מקבל כרגע הודעות הזמנה שהועברו, לכן המתינו לפני שתעבירו אותן. הכתובות שלכם נשמרות ויעבדו שוב כשהייבוא יחזור, והזמנות שכבר נוספו נשארות בטיולים שלכם.',
     }),
     plugin_notification: (p) => ({ title: p.title ?? '', body: p.body ?? '' }),
+    trip_join_request: (p) => ({
+      title: `בקשת הצטרפות ל"${p.trip}"`,
+      body: `${p.actor} רוצה להצטרף לטיול "${p.trip}".`,
+    }),
+    trip_join_accepted: (p) => ({
+      title: `בקשת ההצטרפות אושרה`,
+      body: `הבקשה שלכם להצטרף ל"${p.trip}" אושרה.`,
+    }),
+    trip_join_rejected: (p) => ({
+      title: `בקשת ההצטרפות נדחתה`,
+      body: `הבקשה שלכם להצטרף ל"${p.trip}" נדחתה.`,
+    }),
   },
   passwordReset: {
     subject: 'איפוס הסיסמה שלכם',

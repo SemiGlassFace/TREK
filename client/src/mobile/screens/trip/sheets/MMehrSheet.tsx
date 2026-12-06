@@ -1,4 +1,4 @@
-import { ChevronRight, CloudDownload, FileDown, Settings, Settings2, Sparkles } from 'lucide-react'
+import { ChevronRight, CloudDownload, FileDown, Settings, Settings2, Sparkles, UserPlus, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
@@ -80,24 +80,41 @@ export default function MMehrSheet({ planner, shell }: MTripSheetsProps) {
     shell.setTrTab(id)
   }
 
-  const actions: { id: string; icon: LucideIcon; label: string; sub?: string; go: () => void }[] = [
-    { id: 'members', icon: Settings2, label: t('trip.settings.title'), go: () => shell.openSheet('members') },
-    { id: 'export', icon: FileDown, label: t('mobileTrip.export'), go: () => shell.openSheet('export') },
-    // Whether this trip is on the device, without a trip to the settings to find out (#1580).
-    {
-      id: 'offline',
-      icon: CloudDownload,
-      label: t('settings.tabs.offline'),
-      sub: offlineLine(offline, t, language, is12h),
-      go: () => {
-        shell.closeSheet()
-        void navigate('/settings?tab=offline')
-      },
-    },
-    ...(canEditTrip
-      ? [{ id: 'tripedit', icon: Settings, label: t('dashboard.editTrip'), go: () => shell.openSheet('tripedit') }]
-      : []),
-  ]
+  // A visitor of someone else's public trip has no roster to manage and no calendar
+  // feed to export (both are members-only on the server): their one action is asking
+  // the owner to add them, or taking that request back.
+  const join = planner.tripJoin
+  const pending = join.joinStatus === 'pending'
+  const actions: { id: string; icon: LucideIcon; label: string; sub?: string; go: () => void }[] = join.readOnly
+    ? [
+        {
+          id: 'join',
+          icon: pending ? X : UserPlus,
+          label: pending ? t('trips.joinRequests.cancel') : t('trips.joinRequests.request'),
+          go: () => {
+            shell.closeSheet()
+            void (pending ? join.cancelJoin() : join.requestJoin())
+          },
+        },
+      ]
+    : [
+        { id: 'members', icon: Settings2, label: t('trip.settings.title'), go: () => shell.openSheet('members') },
+        { id: 'export', icon: FileDown, label: t('mobileTrip.export'), go: () => shell.openSheet('export') },
+        // Whether this trip is on the device, without a trip to the settings to find out (#1580).
+        {
+          id: 'offline',
+          icon: CloudDownload,
+          label: t('settings.tabs.offline'),
+          sub: offlineLine(offline, t, language, is12h),
+          go: () => {
+            shell.closeSheet()
+            void navigate('/settings?tab=offline')
+          },
+        },
+        ...(canEditTrip
+          ? [{ id: 'tripedit', icon: Settings, label: t('dashboard.editTrip'), go: () => shell.openSheet('tripedit') }]
+          : []),
+      ]
 
   return (
     <MSheet open={open} onClose={shell.closeSheet} variant="bottom" dimTransparent wideWidth="compact" wideAnchor="rail-foot" ariaLabel={t('mobileTrip.more')}>

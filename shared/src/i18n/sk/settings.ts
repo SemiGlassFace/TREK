@@ -704,6 +704,9 @@ const settings: TranslationStrings = {
   'settings.offline.tileStore.title': 'Zobrazené dlaždice mapy',
   'settings.offline.tileStore.usage': '{used} z {limit} v tomto zariadení, uchováva sa až 30 dní',
   'settings.offline.tileStore.clear': 'Vymazať',
+  'settings.notifyTripJoinRequest': 'Žiadosti o pripojenie',
+  'settings.notifyTripJoinAccepted': 'Pripojenie prijaté',
+  'settings.notifyTripJoinRejected': 'Pripojenie zamietnuté',
 };
 
 export default settings;

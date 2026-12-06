@@ -28,6 +28,9 @@ interface NavbarProps {
   showBack?: boolean
   /** The trip's Settings: who is on it, its links and its journal. */
   onSettings?: () => void
+  /** Replaces the "Settings" label and icon, e.g. for a visitor's "Request to join". */
+  settingsLabel?: string
+  settingsIcon?: React.ReactNode
 }
 
 interface Addon {
@@ -38,7 +41,7 @@ interface Addon {
   enabled: boolean
 }
 
-export default function Navbar({ tripTitle, tripId, onBack, showBack, onSettings }: NavbarProps): React.ReactElement {
+export default function Navbar({ tripTitle, tripId, onBack, showBack, onSettings, settingsLabel, settingsIcon }: NavbarProps): React.ReactElement {
   const { user, logout, isPrerelease, appVersion, managed } = useAuthStore()
   const { settings, updateSetting } = useSettingsStore()
   const { addons: allAddons, loadAddons } = useAddonStore()
@@ -191,8 +194,8 @@ export default function Navbar({ tripTitle, tripId, onBack, showBack, onSettings
             onClick={onSettings}
             className="inline-flex flex-none items-center gap-1.5 rounded-full bg-surface-card py-1 ps-2 pe-3 text-content shadow-sm ring-1 ring-inset ring-edge-faint transition-colors hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
           >
-            <Settings className="h-4 w-4 flex-none text-content-muted" aria-hidden="true" />
-            <span className="text-caption font-semibold">{t('trip.settings.title')}</span>
+            {settingsIcon ?? <Settings className="h-4 w-4 flex-none text-content-muted" aria-hidden="true" />}
+            <span className="text-caption font-semibold">{settingsLabel ?? t('trip.settings.title')}</span>
           </button>
         )}
       </div>

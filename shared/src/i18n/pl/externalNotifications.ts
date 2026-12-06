@@ -121,6 +121,18 @@ const pl: NotificationLocale = {
       body: 'TREK na razie nie przyjmuje przekazanych e-maili z rezerwacjami, więc wstrzymaj się z ich przekazywaniem. Twoje adresy zostają i znów zadziałają, gdy import wróci, a dodane już rezerwacje zostają w Twoich podróżach.',
     }),
     plugin_notification: (p) => ({ title: p.title ?? '', body: p.body ?? '' }),
+    trip_join_request: (p) => ({
+      title: `Prośba o dołączenie do "${p.trip}"`,
+      body: `${p.actor} chce dołączyć do podróży "${p.trip}".`,
+    }),
+    trip_join_accepted: (p) => ({
+      title: `Prośba o dołączenie zaakceptowana`,
+      body: `Twoja prośba o dołączenie do "${p.trip}" została zaakceptowana.`,
+    }),
+    trip_join_rejected: (p) => ({
+      title: `Prośba o dołączenie odrzucona`,
+      body: `Twoja prośba o dołączenie do "${p.trip}" została odrzucona.`,
+    }),
   },
   passwordReset: {
     subject: 'Zresetuj hasło',

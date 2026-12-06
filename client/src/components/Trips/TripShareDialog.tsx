@@ -12,6 +12,7 @@ import type { Trip } from '../../types'
 import TripFormModal from './TripFormModal'
 import { TripJournalLinkSection } from './TripJournalLinkSection'
 import { TripMemberAvatar } from './TripMemberAvatar'
+import { JoinRequestsList, PublicTripCard } from './TripPublicSections'
 import { useTripJournalSectionVisible } from './useTripJournalLink'
 import { useTripAddonRows } from './useTripAddonRows'
 import { SHARE_OPTIONS, useShareLink, useTripInviteLink, useTripMembers, type TripMembersState } from './useTripShare'
@@ -85,7 +86,13 @@ function OpenDialog({ onClose, tripId, tripTitle, onMembersChanged, editTrip }: 
   const [area, setArea] = useState<Area>('people')
   const [tripReviewing, setTripReviewing] = useState(false)
   const journalSection = useTripJournalSectionVisible(tripId)
-  const shows: Record<Area, boolean> = { people: true, sharing: m.canManageShare, journal: journalSection, addons: m.isCurrentOwner, trip: !!editTrip }
+  const shows: Record<Area, boolean> = {
+    people: true,
+    sharing: m.canOpenSharing,
+    journal: journalSection,
+    addons: m.isCurrentOwner,
+    trip: !!editTrip,
+  }
   const areas = AREAS.filter(a => shows[a.id])
   const current = areas.find(a => a.id === area) ?? areas[0]
   const panelOf = (id: Area) => areas.find(a => a.id === id)
@@ -122,13 +129,19 @@ function OpenDialog({ onClose, tripId, tripTitle, onMembersChanged, editTrip }: 
           {/* Every area stays mounted, so its links and lists are loaded by the time it is picked. */}
           <AreaPanel area={panelOf('people')} shown={current.id === 'people'} titled={withNav}>
             {m.canManageMembers && <InviteUser m={m} />}
+            {m.isCurrentOwner && <JoinRequestsList tripId={tripId} onAccepted={() => void m.reload(true)} />}
             <MembersList m={m} onAsk={setAsk} />
             {(m.isCurrentOwner || m.guests.length > 0) && <GuestsList m={m} onAsk={setAsk} />}
           </AreaPanel>
-          {m.canManageShare && (
+          {m.canOpenSharing && (
             <AreaPanel area={panelOf('sharing')} shown={current.id === 'sharing'} titled>
-              <PublicLink tripId={tripId} />
-              <InviteLink tripId={tripId} />
+              {m.isCurrentOwner && <PublicTripCard tripId={tripId} />}
+              {m.canManageShare && (
+                <>
+                  <PublicLink tripId={tripId} />
+                  <InviteLink tripId={tripId} />
+                </>
+              )}
             </AreaPanel>
           )}
           {journalSection && (

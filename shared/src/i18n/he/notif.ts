@@ -75,6 +75,13 @@ const notif: TranslationStrings = {
   'notif.generic.text': 'יש לכם התראה חדשה',
   'notif.dev.unknown_event.title': '[DEV] אירוע לא מוכר',
   'notif.dev.unknown_event.text': 'סוג האירוע "{event}" אינו רשום ב-EVENT_NOTIFICATION_CONFIG',
+  'notif.trip_join_request.title': 'בקשת הצטרפות',
+  'notif.trip_join_request.text': '{actor} רוצה להצטרף ל-{trip}',
+  'notif.trip_join_accepted.title': 'הבקשה אושרה',
+  'notif.trip_join_accepted.text': 'הבקשה שלכם להצטרף ל-{trip} אושרה',
+  'notif.trip_join_rejected.title': 'הבקשה נדחתה',
+  'notif.trip_join_rejected.text': 'הבקשה שלכם להצטרף ל-{trip} נדחתה',
+  'notif.action.reject': 'דחייה',
 };
 
 export default notif;

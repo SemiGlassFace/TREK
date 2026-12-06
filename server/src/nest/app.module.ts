@@ -109,6 +109,7 @@ import { TransitModule } from './transit/transit.module';
 import { TripInviteModule } from './trip-invite/trip-invite.module';
 import { TripAccessService } from './trip-membership/trip-access.service';
 import { TripMembershipModule } from './trip-membership/trip-membership.module';
+import { TripPublicModule } from './trip-public/trip-public.module';
 import { TripsModule } from './trips/trips.module';
 import { VacayModule } from './vacay/vacay.module';
 import { WalletPassModule } from './wallet-pass/wallet-pass.module';
@@ -188,6 +189,7 @@ import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
     PaddleRoutingModule,
     SkiRoutingModule,
     TripsModule,
+    TripPublicModule,
     CollabModule,
     FilesModule,
     DocSyncModule,

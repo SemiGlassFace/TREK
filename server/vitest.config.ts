@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import swc from 'unplugin-swc';
 import { configDefaults, defineConfig } from 'vitest/config';
 
@@ -31,7 +32,7 @@ export default defineConfig({
     // Migrates one database for the whole run and snapshots it; workers open a
     // copy instead of replaying 242 migrations per file. See tests/global-setup.ts.
     globalSetup: ['tests/global-setup.ts'],
-    setupFiles: ['tests/setup.ts', 'tests/setup.console-noise.ts'],
+    setupFiles: ['tests/setup.ts', 'tests/setup.console-noise.ts', 'tests/setup.loopback-listen.ts'],
     testTimeout: 15000,
     hookTimeout: 15000,
     pool: 'forks',
@@ -227,6 +228,7 @@ export default defineConfig({
         'src/nest/trip-invite/**/*.ts': { statements: 91, branches: 93, functions: 93, lines: 89 },
         'src/nest/trip-membership/**/*.ts': { statements: 99, branches: 86, functions: 99, lines: 99 },
         'src/nest/trip-members/**/*.ts': { statements: 95, branches: 91, functions: 99, lines: 95 },
+        'src/nest/trip-public/**/*.ts': { statements: 85, branches: 70, functions: 85, lines: 85 },
         'src/nest/trip-read-model/**/*.ts': { statements: 97, branches: 96, functions: 99, lines: 97 },
         'src/nest/trips/**/*.ts': { statements: 95, branches: 86, functions: 95, lines: 96 },
         'src/nest/unsplash/**/*.ts': { statements: 99, branches: 88, functions: 99, lines: 99 },
@@ -278,22 +280,18 @@ export default defineConfig({
       // MCP SDK's exports map uses extension-less wildcard targets that neither
       // Node nor Vite can resolve. Point directly at the CJS dist files.
       // Paths are relative to the monorepo root (packages are hoisted there).
-      '@modelcontextprotocol/sdk/server/mcp': new URL(
-        '../node_modules/@modelcontextprotocol/sdk/dist/cjs/server/mcp.js',
-        import.meta.url,
-      ).pathname,
-      '@modelcontextprotocol/sdk/server/streamableHttp': new URL(
-        '../node_modules/@modelcontextprotocol/sdk/dist/cjs/server/streamableHttp.js',
-        import.meta.url,
-      ).pathname,
-      '@modelcontextprotocol/sdk/inMemory': new URL(
-        '../node_modules/@modelcontextprotocol/sdk/dist/cjs/inMemory.js',
-        import.meta.url,
-      ).pathname,
-      '@modelcontextprotocol/sdk/client/index': new URL(
-        '../node_modules/@modelcontextprotocol/sdk/dist/cjs/client/index.js',
-        import.meta.url,
-      ).pathname,
+      '@modelcontextprotocol/sdk/server/mcp': fileURLToPath(
+        new URL('../node_modules/@modelcontextprotocol/sdk/dist/cjs/server/mcp.js', import.meta.url),
+      ),
+      '@modelcontextprotocol/sdk/server/streamableHttp': fileURLToPath(
+        new URL('../node_modules/@modelcontextprotocol/sdk/dist/cjs/server/streamableHttp.js', import.meta.url),
+      ),
+      '@modelcontextprotocol/sdk/inMemory': fileURLToPath(
+        new URL('../node_modules/@modelcontextprotocol/sdk/dist/cjs/inMemory.js', import.meta.url),
+      ),
+      '@modelcontextprotocol/sdk/client/index': fileURLToPath(
+        new URL('../node_modules/@modelcontextprotocol/sdk/dist/cjs/client/index.js', import.meta.url),
+      ),
     },
   },
 });

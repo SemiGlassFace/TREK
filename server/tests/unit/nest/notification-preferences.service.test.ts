@@ -157,14 +157,15 @@ describe('getPreferencesMatrix', () => {
     // +1 for plugin_notification: users can mute host-mediated plugin notifications.
     // +1 for wanderer_source_hint: the hints of the user's own wanderer watch (WAN-02).
     // +3 for flight_departed, flight_delayed and flight_landed (live flight status, on by default).
-    expect(event_types.length).toBe(16);
+    // +3 for the fork's trip_join_request, trip_join_accepted and trip_join_rejected.
+    expect(event_types.length).toBe(19);
   });
 
   it('NPREF-005 — user scope excludes version_available for everyone including admins', async () => {
     const { user } = createAdmin(testDb);
     const { event_types } = await getPreferencesMatrix(user.id, 'admin', 'user');
     expect(event_types).not.toContain('version_available');
-    expect(event_types.length).toBe(16);
+    expect(event_types.length).toBe(19);
   });
 
   it('NPREF-005b — admin scope returns the admin-scoped events', async () => {

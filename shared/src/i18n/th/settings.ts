@@ -649,6 +649,9 @@ const settings: TranslationStrings = {
   'settings.offline.tileStore.title': 'ไทล์แผนที่ที่ดูแล้ว',
   'settings.offline.tileStore.usage': '{used} จาก {limit} บนอุปกรณ์นี้ เก็บไว้สูงสุด 30 วัน',
   'settings.offline.tileStore.clear': 'ล้าง',
+  'settings.notifyTripJoinRequest': 'คำขอเข้าร่วม',
+  'settings.notifyTripJoinAccepted': 'อนุมัติการเข้าร่วม',
+  'settings.notifyTripJoinRejected': 'ปฏิเสธการเข้าร่วม',
 };
 
 export default settings;

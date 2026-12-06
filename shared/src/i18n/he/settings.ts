@@ -670,6 +670,9 @@ const settings: TranslationStrings = {
   'settings.offline.tileStore.title': 'אריחי מפה שנצפו',
   'settings.offline.tileStore.usage': '{used} מתוך {limit} במכשיר הזה, נשמרים עד 30 יום',
   'settings.offline.tileStore.clear': 'ניקוי',
+  'settings.notifyTripJoinRequest': 'בקשות הצטרפות',
+  'settings.notifyTripJoinAccepted': 'הצטרפות אושרה',
+  'settings.notifyTripJoinRejected': 'הצטרפות נדחתה',
 };
 
 export default settings;

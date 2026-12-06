@@ -157,6 +157,20 @@ const trip: TranslationStrings = {
   'trip.journal.linked': 'היומן קושר',
   'trip.journal.membersSaved': 'הגישה נשמרה',
   'trip.journal.unlinked': 'הקישור ליומן בוטל',
+  'trips.public.label': 'טיול ציבורי',
+  'trips.public.title': 'טיול ציבורי',
+  'trips.public.enabled': 'כל אחד יכול למצוא את הטיול הזה ולצפות בו, ואפשר לבקש להצטרף.',
+  'trips.public.disabled': 'רק חברים מוזמנים יכולים לראות את הטיול הזה.',
+  'trips.public.makePublic': 'הפיכה לציבורי',
+  'trips.public.makePrivate': 'הפיכה לפרטי',
+  'trips.joinRequests.request': 'בקשה להצטרף',
+  'trips.joinRequests.pending': 'ממתין',
+  'trips.joinRequests.sent': 'בקשת ההצטרפות נשלחה',
+  'trips.joinRequests.cancelled': 'הבקשה בוטלה',
+  'trips.joinRequests.cancel': 'ביטול בקשת הצטרפות',
+  'trips.joinRequests.accept': 'אישור',
+  'trips.joinRequests.reject': 'דחייה',
+  'trips.joinRequests.title': 'בקשות הצטרפות',
 };
 
 export default trip;
