@@ -121,6 +121,8 @@ const UNNUMBERED = [
   'Migration20200101046520_a_reset_link_belongs_to_the_address_it_was_sent_to',
   // The fork's: public trips and their join requests (docs/fork-upgrade.md).
   'Migration20200101900100_public_trips_with_join_requests',
+  // The fork's: the two tables its older builds' numbering skipped (docs/fork-upgrade.md).
+  'Migration20200101900200_tables_a_fork_install_never_got',
 ];
 // The last step the positional runner ever had; planLegacyBaseline refuses a
 // schema_version past it.
