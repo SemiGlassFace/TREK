@@ -1,6 +1,8 @@
 import {
+  anonymousTripListResponseSchema,
   tripJoinRequestListResponseSchema,
   tripVisibilityResponseSchema,
+  type TripVisibilityLevel,
   type TripVisibilityRequest,
 } from '@trek/shared';
 import { apiClient } from '../api/client';
@@ -15,10 +17,16 @@ export const tripPublicRepo = {
     return tripVisibilityResponseSchema.parse(data);
   },
 
-  async setVisibility(tripId: number | string, isPublic: boolean) {
-    const body: TripVisibilityRequest = { is_public: isPublic };
+  async setVisibility(tripId: number | string, visibility: TripVisibilityLevel) {
+    const body: TripVisibilityRequest = { visibility };
     const { data } = await apiClient.put(`/trips/${tripId}/visibility`, body);
     return tripVisibilityResponseSchema.parse(data);
+  },
+
+  /** The start page of a visitor without a session: finished trips opened to anyone. */
+  async listAnonymous() {
+    const { data } = await apiClient.get('/anonymous-trips');
+    return anonymousTripListResponseSchema.parse(data).trips;
   },
 
   async requestJoin(tripId: number | string) {

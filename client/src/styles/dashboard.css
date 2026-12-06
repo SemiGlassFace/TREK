@@ -550,11 +550,6 @@
 .trek-dash .trip-join-btn:disabled { opacity: .6; cursor: default; }
 .trek-dash .trip-join-btn svg { width: 15px; height: 15px; }
 .trek-dash .trip-join-btn.is-done { background: oklch(0.45 0.1 150 / .7); }
-.trek-dash .trip-public-tag {
-  display: inline-block; margin-bottom: 6px; padding: 2px 9px; border-radius: 999px;
-  font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
-  background: oklch(0.22 0.01 260 / .58); border: 1px solid oklch(1 0 0 / .34); color: #fff;
-}
 .trek-dash .trip-cover-content { position: absolute; inset-inline: 18px; bottom: 16px; z-index: 1; color: #fff; }
 .trek-dash .trip-name {
   font-size: 26px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.12; margin: 0;

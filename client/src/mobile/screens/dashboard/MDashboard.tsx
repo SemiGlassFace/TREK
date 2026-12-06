@@ -122,7 +122,6 @@ export default function MDashboard(): React.ReactElement {
   }
 
   const statusLabel = (trip: DashboardTrip): string => {
-    if (isReadOnlyTrip(trip)) return t('trips.public.label')
     if (trip.is_archived) return t('dashboard.archived')
     const status = getTripStatus(trip)
     const until = daysUntil(trip.start_date)

@@ -648,7 +648,6 @@ function TripCard({ trip, locale, badges, matchedPlaces, onOpen, onEdit, onCopy,
           )}
         </div>
         <div className="trip-cover-content">
-          {readOnly && <span className="trip-public-tag">{t('trips.public.label')}</span>}
           {trip.description && <p className="trip-desc trip-desc-cover" title={trip.description}>{trip.description}</p>}
           <h3 className="trip-name">{trip.title}</h3>
         </div>

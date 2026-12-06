@@ -1111,12 +1111,12 @@ describe('DashboardPage', () => {
       http.get('/api/trips', ({ request }) => HttpResponse.json({ trips: new URL(request.url).searchParams.get('archived') ? [] : [trip] })),
     );
 
-    it('FE-PAGE-DASH-PUB-001: shows a "Public trip" card with a join button and none of the owner tools', async () => {
+    it('FE-PAGE-DASH-PUB-001: shows a read-only card with a join button, no "Public trip" tag and none of the owner tools', async () => {
       serve(theirs());
       render(<DashboardPage />);
 
       expect(await screen.findByText('Their Iceland')).toBeInTheDocument();
-      expect(screen.getByText('Public trip')).toBeInTheDocument();
+      expect(screen.queryByText('Public trip')).not.toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Request to Join' })).toBeInTheDocument();
       expect(screen.queryByRole('button', { name: 'Delete' })).not.toBeInTheDocument();
       expect(screen.queryByRole('button', { name: 'Edit' })).not.toBeInTheDocument();

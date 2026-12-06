@@ -4,6 +4,7 @@ import type {
   TripJoinRequestsRepository,
 } from '../../db/repositories/TripJoinRequests.repository';
 import type { ViewerTripAccess } from '../../db/repositories/TripPublicVisibility.repository';
+import { dbNow } from '../../db/types';
 import { NotFoundError, ValidationError } from '../common/domain-errors';
 import { UnitOfWork } from '../database/unit-of-work';
 import { NotificationsService } from '../notifications/notifications.service';
@@ -12,6 +13,7 @@ import { TripAccessService } from '../trip-membership/trip-access.service';
 import { TripMembershipService } from '../trip-membership/trip-membership.service';
 import { InjectRepository } from '@mikro-orm/nestjs';
 import { Injectable, OnModuleInit } from '@nestjs/common';
+import type { TripVisibilityLevel } from '@trek/shared';
 
 export type JoinRequest = PendingJoinRequestRow;
 
@@ -65,9 +67,21 @@ export class TripPublicService implements OnModuleInit {
     return this.visibility.isPublic(tripId);
   }
 
-  async setPublic(tripId: number, isPublic: boolean, userId: number): Promise<void> {
-    if (isPublic) {
-      await this.visibility.publish(tripId, userId);
+  /** private (no row), public (signed-in users) or anonymous (anyone). */
+  async visibilityOf(tripId: number): Promise<TripVisibilityLevel> {
+    if (!(await this.visibility.isPublic(tripId))) return 'private';
+    return (await this.visibility.isAnonymous(tripId)) ? 'anonymous' : 'public';
+  }
+
+  /** The trips a visitor without a session sees; nothing else about the install. */
+  listAnonymousTrips(now: Date = new Date()) {
+    const stamp = dbNow(now);
+    return this.visibility.listAnonymousTrips(stamp.slice(0, 10), stamp);
+  }
+
+  async setVisibility(tripId: number, level: TripVisibilityLevel, userId: number): Promise<void> {
+    if (level !== 'private') {
+      await this.visibility.publish(tripId, userId, level === 'anonymous');
       return;
     }
     await this.uow.transactional(async () => {

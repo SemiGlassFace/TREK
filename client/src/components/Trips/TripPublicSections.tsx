@@ -1,4 +1,4 @@
-import { Check, Eye, EyeOff, X } from 'lucide-react';
+import { Check, Eye, EyeOff, Globe, X } from 'lucide-react';
 import { useTranslation } from '../../i18n';
 import { DialogButton, DialogSection, fs } from '../shared/DialogShell';
 import { PANEL } from '../shared/dialogParts';
@@ -21,11 +21,15 @@ export function PublicTripCard({ tripId }: { tripId: number }) {
             {t('trips.public.title')}
           </h3>
           <p className="m-0 mt-0.5 leading-normal text-content-faint" style={fs(11.5)}>
-            {pub.isPublic ? t('trips.public.enabled') : t('trips.public.disabled')}
+            {pub.visibility === 'anonymous'
+              ? t('trips.public.enabledAnonymous')
+              : pub.isPublic
+                ? t('trips.public.enabled')
+                : t('trips.public.disabled')}
           </p>
         </div>
       </div>
-      <div>
+      <div className="flex flex-wrap gap-2">
         <DialogButton
           onClick={() => void pub.toggle()}
           disabled={pub.busy}
@@ -33,6 +37,15 @@ export function PublicTripCard({ tripId }: { tripId: number }) {
         >
           {pub.isPublic ? t('trips.public.makePrivate') : t('trips.public.makePublic')}
         </DialogButton>
+        {pub.isPublic && (
+          <DialogButton
+            onClick={() => void pub.toggleAnonymous()}
+            disabled={pub.busy}
+            icon={<Globe size={14} strokeWidth={2.2} />}
+          >
+            {pub.visibility === 'anonymous' ? t('trips.public.makeSignedIn') : t('trips.public.makeAnonymous')}
+          </DialogButton>
+        )}
       </div>
     </section>
   );

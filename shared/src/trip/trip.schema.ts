@@ -176,13 +176,22 @@ export const tripCopyRequestSchema = z.object({
 export type TripCopyRequest = z.infer<typeof tripCopyRequestSchema>;
 
 // Publish or unpublish a trip (owner only).
-export const tripVisibilityRequestSchema = z.object({
-  is_public: z.boolean(),
-});
+// `visibility` is the three-way choice; `is_public` is the older two-way one and still
+// accepted (true = public, false = private).
+export const tripVisibilityLevelSchema = z.enum(['private', 'public', 'anonymous']);
+export type TripVisibilityLevel = z.infer<typeof tripVisibilityLevelSchema>;
+
+export const tripVisibilityRequestSchema = z
+  .object({
+    visibility: tripVisibilityLevelSchema.optional(),
+    is_public: z.boolean().optional(),
+  })
+  .refine((v) => v.visibility !== undefined || v.is_public !== undefined, { message: 'visibility is required' });
 export type TripVisibilityRequest = z.infer<typeof tripVisibilityRequestSchema>;
 
 export const tripVisibilityResponseSchema = z.object({
   is_public: z.boolean(),
+  visibility: tripVisibilityLevelSchema.optional(),
   // Only the read answers who owns the trip; the write echoes the new state.
   is_owner: z.boolean().optional(),
 });
@@ -272,3 +281,21 @@ export type TripCalendarQuery = z.infer<typeof tripCalendarQuerySchema>;
  * routes' `days` query says as 0 or 1, as a boolean for a tool's caller.
  */
 export const tripCalendarDayEventsSchema = z.boolean();
+
+// The trips a visitor without a session sees: finished, not archived, opened to anyone.
+// `share_token` is set only when the trip has a live public link, the one way in.
+export const anonymousTripSchema = z.object({
+  id: idSchema,
+  title: z.string(),
+  description: z.string().nullable(),
+  start_date: z.string().nullable(),
+  end_date: z.string().nullable(),
+  cover_image: z.string().nullable(),
+  album_url: z.string().nullable(),
+  share_token: z.string().nullable(),
+  day_count: z.number(),
+  place_count: z.number(),
+});
+export type AnonymousTrip = z.infer<typeof anonymousTripSchema>;
+
+export const anonymousTripListResponseSchema = z.object({ trips: z.array(anonymousTripSchema) });

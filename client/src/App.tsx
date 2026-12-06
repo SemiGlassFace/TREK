@@ -58,6 +58,7 @@ const ForgotPasswordPage = lazyWithRetry(() => import('./pages/ForgotPasswordPag
 const NativeHandoffPage = lazyWithRetry(() => import('./pages/NativeHandoffPage'))
 const ResetPasswordPage = lazyWithRetry(() => import('./pages/ResetPasswordPage'))
 const DashboardPage = lazyWithRetry(() => import('./pages/DashboardPage'))
+const AnonymousDashboardPage = lazyWithRetry(() => import('./pages/AnonymousDashboardPage'))
 const TripPlannerPage = lazyWithRetry(() => import('./pages/TripPlannerPage'))
 const FilesPage = lazyWithRetry(() => import('./pages/FilesPage'))
 const AdminPage = lazyWithRetry(() => import('./pages/AdminPage'))
@@ -297,7 +298,9 @@ function RootRedirect() {
     )
   }
 
-  return <Navigate to={isAuthenticated ? (target ?? '/dashboard') : '/login'} replace />
+  // Not signed in: the finished trips opened to anyone, with a way to sign in.
+  if (!isAuthenticated) return <AnonymousDashboardPage />
+  return <Navigate to={target ?? '/dashboard'} replace />
 }
 
 /**

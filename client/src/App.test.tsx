@@ -16,6 +16,7 @@ import App from './App'
 // ── Mock page components ───────────────────────────────────────────────────────
 vi.mock('./pages/LoginPage', () => ({ default: () => <div>Login</div> }))
 vi.mock('./pages/DashboardPage', () => ({ default: () => <div>Dashboard</div> }))
+vi.mock('./pages/AnonymousDashboardPage', () => ({ default: () => <div>AnonymousDashboard</div> }))
 vi.mock('./pages/TripPlannerPage', () => ({ default: () => <div>TripPlanner</div> }))
 vi.mock('./pages/FilesPage', () => ({ default: () => <div>Files</div> }))
 vi.mock('./pages/AdminPage', () => ({ default: () => <div>Admin</div> }))
@@ -73,10 +74,10 @@ beforeEach(() => {
 // ── RootRedirect ───────────────────────────────────────────────────────────────
 
 describe('RootRedirect', () => {
-  it('FE-COMP-APP-001: / redirects to /login when not authenticated', async () => {
+  it('FE-COMP-APP-001: / shows the anonymous start page when not authenticated', async () => {
     seedAuth({ isAuthenticated: false })
     renderApp('/')
-    await waitFor(() => expect(screen.getByText('Login')).toBeInTheDocument())
+    await waitFor(() => expect(screen.getByText('AnonymousDashboard')).toBeInTheDocument())
   })
 
   it('FE-COMP-APP-002: / redirects to /dashboard when authenticated', async () => {
@@ -330,10 +331,10 @@ describe('Public routes', () => {
     expect(await screen.findByText('SharedTrip')).toBeInTheDocument()
   })
 
-  it('FE-COMP-APP-014: unknown routes redirect to / which then redirects to /login', async () => {
+  it('FE-COMP-APP-014: unknown routes redirect to / which then shows the anonymous start page', async () => {
     seedAuth({ isAuthenticated: false })
     renderApp('/does-not-exist')
-    await waitFor(() => expect(screen.getByText('Login')).toBeInTheDocument())
+    await waitFor(() => expect(screen.getByText('AnonymousDashboard')).toBeInTheDocument())
   })
 })
 

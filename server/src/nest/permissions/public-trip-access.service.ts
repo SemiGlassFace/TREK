@@ -18,8 +18,17 @@ export class PublicTripAccessService {
     return this.visibility.isPublic(tripId);
   }
 
-  publish(tripId: number, userId: number) {
-    return this.visibility.publish(tripId, userId);
+  publish(tripId: number, userId: number, anonymous = false) {
+    return this.visibility.publish(tripId, userId, anonymous);
+  }
+
+  isAnonymous(tripId: number) {
+    return this.visibility.isAnonymous(tripId);
+  }
+
+  /** Finished, unarchived trips open to visitors without a session. See the repository. */
+  listAnonymousTrips(today: string, now: string) {
+    return this.visibility.listAnonymousTrips(today, now);
   }
 
   unpublish(tripId: number) {

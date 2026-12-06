@@ -1175,12 +1175,12 @@ describe('TripMembersModal', () => {
       expect(screen.getByRole('button', { name: /Make public/ })).toBeInTheDocument();
     });
 
-    it('FE-COMP-MEMBERS-071: publishing sends is_public and flips the button to "Make private"', async () => {
+    it('FE-COMP-MEMBERS-071: publishing sends the level and flips the button to "Make private"', async () => {
       asShareOwner();
       let body: unknown;
       server.use(
         http.get('/api/trips/1/visibility', () => HttpResponse.json({ is_public: false, is_owner: true })),
-        http.put('/api/trips/1/visibility', async ({ request }) => { body = await request.json(); return HttpResponse.json({ is_public: true }); }),
+        http.put('/api/trips/1/visibility', async ({ request }) => { body = await request.json(); return HttpResponse.json({ is_public: true, visibility: 'public' }); }),
       );
       render(<TripMembersModal {...defaultProps} />);
 
@@ -1188,7 +1188,27 @@ describe('TripMembersModal', () => {
       await userEvent.click(await screen.findByRole('button', { name: /Make public/ }));
 
       expect(await screen.findByRole('button', { name: /Make private/ })).toBeInTheDocument();
-      expect(body).toEqual({ is_public: true });
+      expect(body).toEqual({ visibility: 'public' });
+    });
+
+    it('FE-COMP-MEMBERS-071b: a public trip can be opened to everyone and taken back to signed-in only', async () => {
+      asShareOwner();
+      const bodies: unknown[] = [];
+      server.use(
+        http.get('/api/trips/1/visibility', () => HttpResponse.json({ is_public: true, visibility: 'public', is_owner: true })),
+        http.put('/api/trips/1/visibility', async ({ request }) => {
+          const body = (await request.json()) as { visibility: string };
+          bodies.push(body);
+          return HttpResponse.json({ is_public: true, visibility: body.visibility });
+        }),
+      );
+      render(<TripMembersModal {...defaultProps} />);
+
+      await userEvent.click(await screen.findByRole('button', { name: 'Sharing' }));
+      await userEvent.click(await screen.findByRole('button', { name: /Open to everyone/ }));
+      await userEvent.click(await screen.findByRole('button', { name: /Limit to signed-in users/ }));
+
+      expect(bodies).toEqual([{ visibility: 'anonymous' }, { visibility: 'public' }]);
     });
 
     it('FE-COMP-MEMBERS-072: a failed switch keeps the old state and shows the server\'s reason', async () => {
