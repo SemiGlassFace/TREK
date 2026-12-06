@@ -7,6 +7,7 @@ import {
   Eye,
   EyeOff,
   FileDown,
+  Globe,
   Link2,
   LogOut,
   Pencil,
@@ -236,7 +237,13 @@ function PublicTripSection({ tripId }: { tripId: number }) {
   return (
     <Section
       title={t('trips.public.title')}
-      hint={pub.isPublic ? t('trips.public.enabled') : t('trips.public.disabled')}
+      hint={
+        pub.visibility === 'anonymous'
+          ? t('trips.public.enabledAnonymous')
+          : pub.isPublic
+            ? t('trips.public.enabled')
+            : t('trips.public.disabled')
+      }
     >
       <button
         type="button"
@@ -247,6 +254,17 @@ function PublicTripSection({ tripId }: { tripId: number }) {
         {pub.isPublic ? <EyeOff size={14} strokeWidth={2.2} /> : <Eye size={14} strokeWidth={2.2} />}{' '}
         {pub.isPublic ? t('trips.public.makePrivate') : t('trips.public.makePublic')}
       </button>
+      {pub.isPublic && (
+        <button
+          type="button"
+          onClick={() => void pub.toggleAnonymous()}
+          disabled={pub.busy}
+          className={`${PRIMARY} mt-2 justify-center`}
+        >
+          <Globe size={14} strokeWidth={2.2} />{' '}
+          {pub.visibility === 'anonymous' ? t('trips.public.makeSignedIn') : t('trips.public.makeAnonymous')}
+        </button>
+      )}
     </Section>
   );
 }

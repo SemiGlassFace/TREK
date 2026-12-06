@@ -14,6 +14,14 @@ branch (upstream 5.0.0), and what to expect when rebasing onto newer upstream.
   is told the outcome either way.
 - Budget, packing, to-dos, files, chat, members, the offline bundle and the calendar export
   stay members-only.
+- A published trip can be opened further, to **visitors who are not signed in**
+  (`trip_public_visibility.anonymous = 1`, migration `Migration20200101900400_...`). Levels:
+  private (no row), public (signed-in users), anonymous (everyone). `PUT /api/trips/:id/visibility`
+  takes `{ visibility }` (the old `{ is_public }` still works). A visitor without a session
+  lands on `/` and sees only finished, unarchived anonymous trips (`GET /api/anonymous-trips`,
+  `@Public`, `AnonymousTripsController`): no atlas, totals, sidebar, archive or join request. A
+  tile opens only through the trip's live public share link (`/shared/:token`); without one it
+  is not clickable. Anonymous trips stay visible to signed-in users like any public trip.
 
 Where it lives:
 

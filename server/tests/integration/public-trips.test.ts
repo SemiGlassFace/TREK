@@ -113,13 +113,14 @@ describe('Visibility', () => {
     const { owner, trip } = await seedPublicTrip();
     expect((await request(app).get(`/api/trips/${trip.id}/visibility`).set(as(owner.id))).body).toEqual({
       is_public: false,
+      visibility: 'private',
       is_owner: true,
     });
 
-    expect((await publish(trip.id, owner.id)).body).toEqual({ is_public: true });
+    expect((await publish(trip.id, owner.id)).body).toEqual({ is_public: true, visibility: 'public' });
     expect((await request(app).get(`/api/trips/${trip.id}/visibility`).set(as(owner.id))).body.is_public).toBe(true);
 
-    expect((await publish(trip.id, owner.id, false)).body).toEqual({ is_public: false });
+    expect((await publish(trip.id, owner.id, false)).body).toEqual({ is_public: false, visibility: 'private' });
     expect(await countRows(orm, TripPublicVisibility, { trip: trip.id })).toBe(0);
   });
 

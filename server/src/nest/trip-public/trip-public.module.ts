@@ -3,7 +3,7 @@ import { AuditModule } from '../audit/audit.module';
 import { NotificationsModule } from '../notifications/notifications.module';
 import { PermissionsModule } from '../permissions/permissions.module';
 import { TripMembershipModule } from '../trip-membership/trip-membership.module';
-import { TripPublicController } from './trip-public.controller';
+import { AnonymousTripsController, TripPublicController } from './trip-public.controller';
 import { TripPublicService } from './trip-public.service';
 import { MikroOrmModule } from '@mikro-orm/nestjs';
 import { Module } from '@nestjs/common';
@@ -21,7 +21,7 @@ import { Module } from '@nestjs/common';
     TripMembershipModule,
     MikroOrmModule.forFeature([TripJoinRequests]),
   ],
-  controllers: [TripPublicController],
+  controllers: [TripPublicController, AnonymousTripsController],
   providers: [TripPublicService],
   exports: [TripPublicService],
 })

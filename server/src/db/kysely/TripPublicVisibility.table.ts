@@ -6,4 +6,5 @@ export interface TripPublicVisibilityTable {
   trip_id: InsertOptional<number>;
   enabled_at: InsertOptional<string | null>;
   enabled_by: InsertOptional<number | null>;
+  anonymous: InsertOptional<number>;
 }

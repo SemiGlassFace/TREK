@@ -1,3 +1,4 @@
+import type { TripVisibilityLevel } from '@trek/shared';
 import { useEffect, useState } from 'react';
 import { useTranslation } from '../../i18n';
 import { tripPublicRepo } from '../../repo/tripPublicRepo';
@@ -9,9 +10,12 @@ import { useToast } from '../shared/Toast';
 // dialog and the phone sheet: the owner's publish switch and the join requests that
 // follow it. Markup is each shell's own.
 
-/** The owner's switch that makes a trip readable, read-only, by every signed-in user. */
+/**
+ * The owner's choice of who may read the trip, read-only: nobody (private), every
+ * signed-in user (public) or everyone, signed in or not (anonymous).
+ */
 export function usePublicTrip(tripId: number) {
-  const [isPublic, setIsPublic] = useState<boolean | null>(null);
+  const [visibility, setVisibility] = useState<TripVisibilityLevel | null>(null);
   const [busy, setBusy] = useState(false);
   const toast = useToast();
   const { t } = useTranslation();
@@ -19,16 +23,16 @@ export function usePublicTrip(tripId: number) {
   useEffect(() => {
     tripPublicRepo
       .getVisibility(tripId)
-      .then((d) => setIsPublic(!!d.is_public))
-      .catch(() => setIsPublic(null));
+      .then((d) => setVisibility(d.visibility ?? (d.is_public ? 'public' : 'private')))
+      .catch(() => setVisibility(null));
   }, [tripId]);
 
-  const toggle = async () => {
-    if (isPublic === null || refusedOffline(toast, t)) return;
+  const change = async (next: TripVisibilityLevel) => {
+    if (visibility === null || refusedOffline(toast, t)) return;
     setBusy(true);
     try {
-      await tripPublicRepo.setVisibility(tripId, !isPublic);
-      setIsPublic(!isPublic);
+      await tripPublicRepo.setVisibility(tripId, next);
+      setVisibility(next);
     } catch (err: unknown) {
       toast.error(getApiErrorMessage(err, t('common.error')));
     } finally {
@@ -36,7 +40,12 @@ export function usePublicTrip(tripId: number) {
     }
   };
 
-  return { isPublic, busy, toggle };
+  const isPublic = visibility === null ? null : visibility !== 'private';
+  // Private and public swap with one button; anonymous is a step up from public.
+  const toggle = () => change(isPublic ? 'private' : 'public');
+  const toggleAnonymous = () => change(visibility === 'anonymous' ? 'public' : 'anonymous');
+
+  return { visibility, isPublic, busy, toggle, toggleAnonymous };
 }
 
 export interface JoinRequest {

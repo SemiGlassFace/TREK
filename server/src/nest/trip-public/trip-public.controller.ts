@@ -3,6 +3,7 @@ import { AuditService } from '../audit/audit.service';
 import { getClientIp } from '../audit/client-ip';
 import { CurrentUser } from '../auth-core/current-user.decorator';
 import { JwtAuthGuard } from '../auth-core/jwt-auth.guard';
+import { Public } from '../auth-core/public.decorator';
 import { NotFoundError, ValidationError } from '../common/domain-errors';
 import { ResponseContract } from '../common/response-contract';
 import { toRowId } from '../common/row-id';
@@ -24,6 +25,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import {
+  anonymousTripListResponseSchema,
   tripJoinRequestCancelResponseSchema,
   tripJoinRequestDecisionResponseSchema,
   tripJoinRequestListResponseSchema,
@@ -33,6 +35,23 @@ import {
 } from '@trek/shared';
 
 import type { Request } from 'express';
+
+/**
+ * The one answer a visitor without a session gets: finished, unarchived trips their
+ * owners opened to anyone. Its own class because TripPublicController is behind
+ * JwtAuthGuard as a whole.
+ */
+@Controller('api/anonymous-trips')
+export class AnonymousTripsController {
+  constructor(private readonly publicTrips: TripPublicService) {}
+
+  @Get()
+  @Public('The start page for visitors without a session; only trips their owners opened to anyone')
+  @ResponseContract(anonymousTripListResponseSchema)
+  async list() {
+    return { trips: await this.publicTrips.listAnonymousTrips() };
+  }
+}
 
 /**
  * /api/trips/:id/{visibility,join-request,join-requests} — publishing a trip and
@@ -71,7 +90,8 @@ export class TripPublicController {
   @ResponseContract(tripVisibilityResponseSchema)
   async getVisibility(@CurrentUser() user: User, @Param('id') id: string) {
     const { tripId, access } = await this.requireVisible(id, user);
-    return { is_public: await this.publicTrips.isPublic(tripId), is_owner: access.user_id === user.id };
+    const visibility = await this.publicTrips.visibilityOf(tripId);
+    return { is_public: visibility !== 'private', visibility, is_owner: access.user_id === user.id };
   }
 
   @Put(':id/visibility')
@@ -85,14 +105,15 @@ export class TripPublicController {
     @Req() req: Request,
   ) {
     const tripId = this.tripId(id);
-    await this.publicTrips.setPublic(tripId, body.is_public, user.id);
+    const visibility = body.visibility ?? (body.is_public ? 'public' : 'private');
+    await this.publicTrips.setVisibility(tripId, visibility, user.id);
     await this.audit.writeAudit({
       userId: user.id,
       action: 'trip.visibility',
       ip: getClientIp(req),
-      details: { tripId, is_public: body.is_public },
+      details: { tripId, is_public: visibility !== 'private', visibility },
     });
-    return { is_public: body.is_public };
+    return { is_public: visibility !== 'private', visibility };
   }
 
   // ── The requester's side ────────────────────────────────────────────────

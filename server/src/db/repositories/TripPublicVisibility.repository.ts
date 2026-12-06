@@ -26,6 +26,20 @@ type PublicTripDB = Pick<
 > & { t: DB['trips']; u: DB['users'] };
 
 /** Fork: a list/detail row that may belong to somebody else's public trip. */
+/** One tile of the page a visitor without a session sees. */
+export interface AnonymousTripRow {
+  id: number;
+  title: string;
+  description: string | null;
+  start_date: string | null;
+  end_date: string | null;
+  cover_image: string | null;
+  album_url: string | null;
+  share_token: string | null;
+  day_count: number;
+  place_count: number;
+}
+
 export interface PublicTripSelectRow extends TripSelectRow {
   /** 1 for a signed-in non-member reading a public trip, else 0. */
   is_viewer: number;
@@ -103,11 +117,60 @@ export class TripPublicVisibilityRepository extends TrekRepository<TripPublicVis
     return row as PublicTripSelectRow | undefined;
   }
 
-  async publish(trip_id: number, user_id: number): Promise<void> {
+  /** Publishes the trip, or moves an already published one between signed-in-only and anonymous. */
+  async publish(trip_id: number, user_id: number, anonymous = false): Promise<void> {
     await this.upsert(
-      { trip: trip_id, enabledByRef: user_id },
-      { onConflictFields: ['trip'], onConflictAction: 'ignore' },
+      { trip: trip_id, enabledByRef: user_id, anonymous: anonymous ? 1 : 0 },
+      { onConflictFields: ['trip'], onConflictAction: 'merge', onConflictMergeFields: ['anonymous'] },
     );
+  }
+
+  async isAnonymous(trip_id: number): Promise<boolean> {
+    return (await this.count({ trip: trip_id, anonymous: 1 })) > 0;
+  }
+
+  /**
+   * What a visitor without a session may see: finished, not archived trips whose owner
+   * opened them to anyone. Columns are named one by one on purpose (no owner, no members,
+   * no join requests); `share_token` is the newest link that has not expired, or null,
+   * and is the only way into the trip itself.
+   */
+  async listAnonymousTrips(today: string, now: string): Promise<AnonymousTripRow[]> {
+    return (await this.kysely<Pick<DB, 'trips' | 'trip_public_visibility' | 'share_tokens' | 'days' | 'places'>>()
+      .selectFrom('trips as t')
+      .innerJoin('trip_public_visibility as pv', 'pv.trip_id', 't.id')
+      .select((eb) => [
+        't.id',
+        't.title',
+        't.description',
+        't.start_date',
+        't.end_date',
+        't.cover_image',
+        't.album_url',
+        eb
+          .selectFrom('share_tokens as s')
+          .select('s.token')
+          .whereRef('s.trip_id', '=', 't.id')
+          .where((w) => w.or([w('s.expires_at', 'is', null), w('s.expires_at', '>', now)]))
+          .orderBy('s.id', 'desc')
+          .limit(1)
+          .as('share_token'),
+        eb
+          .selectFrom('days as d')
+          .select((c) => c.fn.countAll<number>().as('n'))
+          .whereRef('d.trip_id', '=', 't.id')
+          .as('day_count'),
+        eb
+          .selectFrom('places as p')
+          .select((c) => c.fn.countAll<number>().as('n'))
+          .whereRef('p.trip_id', '=', 't.id')
+          .as('place_count'),
+      ])
+      .where('pv.anonymous', '=', 1)
+      .where((eb) => eb.or([eb('t.is_archived', '=', 0), eb('t.is_archived', 'is', null)]))
+      .where('t.end_date', '<', today)
+      .orderBy('t.end_date', 'desc')
+      .execute()) as AnonymousTripRow[];
   }
 
   async unpublish(trip_id: number): Promise<void> {
