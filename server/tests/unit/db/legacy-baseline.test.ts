@@ -127,6 +127,8 @@ const UNNUMBERED = [
   'Migration20200101900300_a_trip_can_link_its_photo_album',
   // The fork's: trip_public_visibility.anonymous, a published trip open to visitors without a session.
   'Migration20200101900400_a_public_trip_can_be_open_to_anonymous_visitors',
+  // The fork's: trips.cover_position, where a cropped cover stays in view.
+  'Migration20200101900500_a_trip_cover_can_be_positioned',
 ];
 // The last step the positional runner ever had; planLegacyBaseline refuses a
 // schema_version past it.

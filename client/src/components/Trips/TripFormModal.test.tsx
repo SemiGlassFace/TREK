@@ -1588,4 +1588,34 @@ describe('TripFormModal', () => {
       expect(onSave).not.toHaveBeenCalled();
     });
   });
+
+  describe('cover position', () => {
+    const withCover = (over: Partial<Trip> = {}) =>
+      buildTrip({ id: 1, title: 'Iceland', start_date: null, end_date: null, cover_image: '/uploads/covers/a.jpg', ...over });
+    const save = async (user: ReturnType<typeof userEvent.setup>) =>
+      user.click(screen.getByRole('button', { name: /Save|Update/i }));
+
+    it('FE-COMP-TRIPFORM-101: a cover that was not moved sends no position, so a save without cover rights is not refused', async () => {
+      const user = userEvent.setup();
+      const onSave = vi.fn().mockResolvedValue({ trip: withCover() });
+      render(<TripFormModal {...defaultProps} trip={withCover({ cover_position: '50% 20%' })} onSave={onSave} />);
+      await save(user);
+      await waitFor(() => expect(onSave).toHaveBeenCalled());
+      expect(onSave.mock.calls[0][0]).not.toHaveProperty('cover_position');
+    });
+
+    it('FE-COMP-TRIPFORM-102: moving the cover sends the new position with the update', async () => {
+      const user = userEvent.setup();
+      const onSave = vi.fn().mockResolvedValue({ trip: withCover() });
+      render(<TripFormModal {...defaultProps} trip={withCover({ cover_position: '50% 20%' })} onSave={onSave} />);
+      fireEvent.keyDown(screen.getByRole('group', { name: 'Drag to set the crop' }), { key: 'ArrowDown' });
+      await save(user);
+      await waitFor(() => expect(onSave).toHaveBeenCalledWith(expect.objectContaining({ cover_position: '50% 25%' })));
+    });
+
+    it('FE-COMP-TRIPFORM-103: a new trip cannot be dragged, there is nothing saved to hold a position', () => {
+      render(<TripFormModal {...defaultProps} trip={null} />);
+      expect(screen.queryByRole('group', { name: 'Drag to set the crop' })).not.toBeInTheDocument();
+    });
+  });
 });

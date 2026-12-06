@@ -124,6 +124,7 @@ const trip: TranslationStrings = {
   'trip.addons.thisTripOnly': '仅此旅程',
   'trip.form.coverTitle': '封面图片',
   'trip.form.coverHint': '显示在旅行卡片和规划器顶部。',
+  'trip.form.coverDrag': '拖动以调整显示区域',
   'trip.form.aboutTitle': '名称和描述',
   'trip.form.aboutHint': '旅行的名称和内容。',
   'trip.form.whenTitle': '日期和货币',

@@ -32,6 +32,7 @@ import PluginFrame from '../components/Plugins/PluginFrame'
 import { TripCardBadges } from '../components/Plugins/TripCardBadges'
 import type { TripCardBadge } from '../api/client'
 import { usePluginStore } from '../store/pluginStore'
+import { coverPositionStyle } from '../utils/coverPosition'
 import { formatTime, splitReservationDateTime } from '../utils/formatters'
 import { convertDistance, getDistanceUnitLabel } from '../utils/units'
 import { useSettingsStore } from '../store/settingsStore'
@@ -439,7 +440,7 @@ function BoardingPassHero({ trip, bundle, locale, onOpen, onEdit, onCopy, onArch
       onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onOpen() } }}
     >
       {trip.cover_image
-        ? <img className="bg" src={trip.cover_image} alt={trip.title} />
+        ? <img className="bg" src={trip.cover_image} alt={trip.title} style={{ objectPosition: coverPositionStyle(trip) }} />
         : <div className="bg" style={{ background: tripGradient(trip.id) }} />}
       <div className="scrim" />
       <div className="hero-content">
@@ -627,7 +628,7 @@ function TripCard({ trip, locale, badges, matchedPlaces, onOpen, onEdit, onCopy,
     >
       <div className="trip-cover">
         {trip.cover_image
-          ? <img src={trip.cover_image} alt={trip.title} />
+          ? <img src={trip.cover_image} alt={trip.title} style={{ objectPosition: coverPositionStyle(trip) }} />
           : <div style={{ width: '100%', height: '100%', background: tripGradient(trip.id) }} />}
         {/* Top left, where the status used to sit; for everyone who can see the card. */}
         <TripAlbumLink url={trip.album_url} variant="card" />
@@ -663,7 +664,6 @@ function TripCard({ trip, locale, badges, matchedPlaces, onOpen, onEdit, onCopy,
           ) : <span>{t('dashboard.hero.noDates')}</span>}
           <span className={`trip-status-chip ${statusClass}`}><span className="indicator" /> {statusLabel}</span>
         </div>
-        {trip.description && <p className="trip-desc trip-desc-row" title={trip.description}>{trip.description}</p>}
         {matchedPlaces && matchedPlaces.length > 0 && (
           <div className="trip-match" title={matchedPlaces.join(', ')}>
             <MapPin size={12} strokeWidth={2.2} aria-hidden />
@@ -673,10 +673,11 @@ function TripCard({ trip, locale, badges, matchedPlaces, onOpen, onEdit, onCopy,
         <div className="trip-meta" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
           <div><span className="n mono">{trip.day_count ?? 0}</span><span className="k">{t('dashboard.days', { count: trip.day_count ?? 0 })}</span></div>
           <div><span className="n mono">{trip.place_count ?? 0}</span><span className="k">{t('dashboard.places', { count: trip.place_count ?? 0 })}</span></div>
-          <div><span className="n mono">{trip.shared_count ?? 0}</span><span className="k">{t('dashboard.card.buddies', { count: trip.shared_count ?? 0 })}</span></div>
+          <div><span className="n mono">{(trip.shared_count ?? 0) + 1}</span><span className="k">{t('dashboard.card.people', { count: (trip.shared_count ?? 0) + 1 })}</span></div>
         </div>
         <TripCardBadges items={badges ?? []} />
       </div>
+      {trip.description && <p className="trip-desc trip-desc-row" title={trip.description}>{trip.description}</p>}
     </div>
   )
 }

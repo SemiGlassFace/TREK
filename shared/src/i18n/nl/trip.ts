@@ -38,7 +38,8 @@ const trip: TranslationStrings = {
   'trips.public.makePrivate': 'Privé maken',
   'trips.public.makeAnonymous': 'Openstellen voor iedereen (zonder inloggen)',
   'trips.public.makeSignedIn': 'Beperken tot ingelogde gebruikers',
-  'trips.public.enabledAnonymous': 'Bezoekers die niet zijn ingelogd zien deze afgeronde reis op de startpagina. Ze kunnen hem alleen openen via de openbare link.',
+  'trips.public.enabledAnonymous':
+    'Bezoekers die niet zijn ingelogd zien deze afgeronde reis op de startpagina. Ze kunnen hem alleen openen via de openbare link.',
   'trips.anonymous.noLink': 'Deze reis heeft geen openbare link',
   'trips.anonymous.empty': 'Nog geen openbare reizen.',
   'trips.joinRequests.request': 'Vraag om mee te doen',
@@ -132,6 +133,7 @@ const trip: TranslationStrings = {
   'trip.addons.thisTripOnly': 'Alleen deze reis',
   'trip.form.coverTitle': 'Omslagfoto',
   'trip.form.coverHint': 'Staat op de kaart van de reis en bovenaan de planner.',
+  'trip.form.coverDrag': 'Sleep om de uitsnede te kiezen',
   'trip.form.aboutTitle': 'Naam en beschrijving',
   'trip.form.aboutHint': 'Hoe de reis heet en waar hij over gaat.',
   'trip.form.whenTitle': 'Data en valuta',

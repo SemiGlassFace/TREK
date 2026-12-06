@@ -19,4 +19,5 @@ export interface TripsTable {
   reminder_sent_for: InsertOptional<string | null>;
   costs_mode: InsertOptional<string>;
   album_url: InsertOptional<string | null>;
+  cover_position: InsertOptional<string | null>;
 }

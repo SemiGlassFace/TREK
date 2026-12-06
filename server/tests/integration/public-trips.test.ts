@@ -642,3 +642,45 @@ describe('Photo album link', () => {
     expect(one.body.trip.album_url).toBe('https://photos.example.com/a/iceland');
   });
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Where the cover is cropped (trips.cover_position)
+// ─────────────────────────────────────────────────────────────────────────────
+
+describe('Cover position', () => {
+  const setPosition = (tripId: number, userId: number, cover_position: string | null) =>
+    request(app).put(`/api/trips/${tripId}`).set(as(userId)).send({ cover_position });
+
+  it('PUBTRIP-070 — the owner sets the position, it comes back on the trip and in the list, and null centres it again', async () => {
+    const { owner, trip } = await seedPublicTrip();
+
+    const set = await setPosition(trip.id, owner.id, '50% 30%');
+    expect(set.status).toBe(200);
+    expect(set.body.trip.cover_position).toBe('50% 30%');
+
+    const list = await request(app).get('/api/trips').set(as(owner.id));
+    expect(list.body.trips.find((t: { id: number }) => t.id === trip.id).cover_position).toBe('50% 30%');
+
+    const cleared = await setPosition(trip.id, owner.id, null);
+    expect(cleared.status).toBe(200);
+    expect(cleared.body.trip.cover_position).toBeNull();
+  });
+
+  it('PUBTRIP-071 — anything but two percentages is refused, so it can never reach a style attribute', async () => {
+    const { owner, trip } = await seedPublicTrip();
+    for (const bad of ['50% 101%', '-1% 50%', 'center', '50% 50%; background:url(x)', '50 50', '5.5% 50%']) {
+      expect((await setPosition(trip.id, owner.id, bad)).status).toBe(400);
+    }
+    const res = await request(app).get(`/api/trips/${trip.id}`).set(as(owner.id));
+    expect(res.body.trip.cover_position ?? null).toBeNull();
+  });
+
+  it('PUBTRIP-072 — the position follows the cover, not the details: a member without cover rights cannot move it', async () => {
+    const { owner, member, trip } = await seedPublicTrip();
+    await setPosition(trip.id, owner.id, '10% 90%');
+    const res = await setPosition(trip.id, member.id, '0% 0%');
+    expect([403, 404]).toContain(res.status);
+    const one = await request(app).get(`/api/trips/${trip.id}`).set(as(owner.id));
+    expect(one.body.trip.cover_position).toBe('10% 90%');
+  });
+});

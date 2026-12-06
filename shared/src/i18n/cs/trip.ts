@@ -38,7 +38,8 @@ const trip: TranslationStrings = {
   'trips.public.makePrivate': 'Nastavit jako soukromý',
   'trips.public.makeAnonymous': 'Otevřít všem (bez přihlášení)',
   'trips.public.makeSignedIn': 'Omezit na přihlášené uživatele',
-  'trips.public.enabledAnonymous': 'Nepřihlášení návštěvníci vidí tuto dokončenou cestu na úvodní stránce. Otevřít ji mohou jen přes její veřejný odkaz.',
+  'trips.public.enabledAnonymous':
+    'Nepřihlášení návštěvníci vidí tuto dokončenou cestu na úvodní stránce. Otevřít ji mohou jen přes její veřejný odkaz.',
   'trips.anonymous.noLink': 'Tato cesta nemá veřejný odkaz',
   'trips.anonymous.empty': 'Zatím žádné veřejné cesty.',
   'trips.joinRequests.request': 'Požádat o připojení',
@@ -137,6 +138,7 @@ const trip: TranslationStrings = {
   'trip.addons.thisTripOnly': 'Jen tento výlet',
   'trip.form.coverTitle': 'Titulní obrázek',
   'trip.form.coverHint': 'Zobrazí se na kartě cesty a nahoře v plánovači.',
+  'trip.form.coverDrag': 'Přetažením nastavte výřez',
   'trip.form.aboutTitle': 'Název a popis',
   'trip.form.aboutHint': 'Jak se cesta jmenuje a o čem je.',
   'trip.form.whenTitle': 'Data a měna',

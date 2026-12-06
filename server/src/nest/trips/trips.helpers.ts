@@ -61,7 +61,7 @@ export function tripUpdatePermissions(body: object): { action: PermissionKey; re
   if (sent('is_archived')) {
     needed.push({ action: 'trip_archive', refusal: 'No permission to archive/unarchive this trip' });
   }
-  if (sent('cover_image')) {
+  if (sent('cover_image') || sent('cover_position')) {
     needed.push({ action: 'trip_cover_upload', refusal: 'No permission to change cover image' });
   }
   if (sent('costs_mode')) {

@@ -231,6 +231,9 @@ export class TripsMcp {
         .nullable()
         .optional()
         .describe('Cover image path, e.g. /uploads/covers/abc.jpg; null removes the cover'),
+      cover_position: tripUpdateRequestSchema.shape.cover_position.describe(
+        "Where the cover photo stays in view when a card crops it, as 'x% y%' (0-100 each); null centres it",
+      ),
       album_url: tripUpdateRequestSchema.shape.album_url.describe(
         "Link (http or https) to the trip's photo album kept elsewhere; null removes it. Shown as a photos icon on the trip's card",
       ),
@@ -274,6 +277,7 @@ export class TripsMcp {
       currency,
       is_archived,
       cover_image,
+      cover_position,
       album_url,
       day_count,
       reminder_days,
@@ -289,6 +293,7 @@ export class TripsMcp {
       currency?: string;
       is_archived?: boolean;
       cover_image?: string | null;
+      cover_position?: string | null;
       album_url?: string | null;
       day_count?: number;
       reminder_days?: number;
@@ -312,6 +317,7 @@ export class TripsMcp {
       currency,
       is_archived,
       cover_image,
+      cover_position,
       album_url,
       day_count,
       reminder_days,

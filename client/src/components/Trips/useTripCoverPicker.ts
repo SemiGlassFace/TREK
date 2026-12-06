@@ -46,6 +46,10 @@ export function useTripCoverPicker({ trip, title, onCoverUpdate, releasePreviewO
   const previewUrlRef = useRef<string | null>(null);
 
   const [coverPreview, setCoverPreview] = useState<string | null>(null);
+  // Where the cover is cropped, `x% y%` or null for centred; saved with the form, not on its own.
+  const [coverPosition, setCoverPosition] = useState<string | null>(null);
+  // The position the trip was opened with, to send one only when it changed.
+  const storedPosition = useRef<string | null>(null);
   const [pendingCoverFile, setPendingCoverFile] = useState<File | null>(null);
   const [pendingUnsplashUrl, setPendingUnsplashUrl] = useState<string | null>(null);
   const [uploadingCover, setUploadingCover] = useState(false);
@@ -72,8 +76,10 @@ export function useTripCoverPicker({ trip, title, onCoverUpdate, releasePreviewO
   );
 
   /** Back to a clean picker showing `preview` (the trip's stored cover, or none). */
-  const resetCover = (preview: string | null) => {
+  const resetCover = (preview: string | null, position: string | null = null) => {
     setCoverPreview(preview);
+    setCoverPosition(position);
+    storedPosition.current = position;
     setSearchQuery('');
     if (previewUrlRef.current) {
       URL.revokeObjectURL(previewUrlRef.current);
@@ -86,6 +92,7 @@ export function useTripCoverPicker({ trip, title, onCoverUpdate, releasePreviewO
   };
 
   const stagePreview = (file: File) => {
+    setCoverPosition(null);
     if (releasePreviewOnChange) {
       setCoverPreview(URL.createObjectURL(file));
       return;
@@ -103,6 +110,7 @@ export function useTripCoverPicker({ trip, title, onCoverUpdate, releasePreviewO
       fd.append('cover', file);
       const data = await tripsApi.uploadCover(tripId, fd);
       setCoverPreview(data.cover_image);
+      setCoverPosition(null);
       onCoverUpdate?.(tripId, data.cover_image);
       toast.success(t('dashboard.coverSaved'));
     } catch {
@@ -170,6 +178,7 @@ export function useTripCoverPicker({ trip, title, onCoverUpdate, releasePreviewO
       try {
         await tripsApi.update(trip.id, { cover_image: photo.url });
         setCoverPreview(photo.url);
+        setCoverPosition(null);
         onCoverUpdate?.(trip.id, photo.url);
         toast.success(t('dashboard.coverSaved'));
       } catch (err: unknown) {
@@ -180,6 +189,7 @@ export function useTripCoverPicker({ trip, title, onCoverUpdate, releasePreviewO
     } else {
       setPendingUnsplashUrl(photo.url);
       setCoverPreview(photo.url);
+      setCoverPosition(null);
     }
   };
 
@@ -188,6 +198,7 @@ export function useTripCoverPicker({ trip, title, onCoverUpdate, releasePreviewO
       setPendingCoverFile(null);
       setPendingUnsplashUrl(null);
       setCoverPreview(null);
+      setCoverPosition(null);
       return;
     }
     // Nothing pending left, so the preview is a saved trip's stored cover.
@@ -196,6 +207,7 @@ export function useTripCoverPicker({ trip, title, onCoverUpdate, releasePreviewO
     try {
       await tripsApi.update(id, { cover_image: null });
       setCoverPreview(null);
+      setCoverPosition(null);
       onCoverUpdate?.(id, null);
     } catch {
       toast.error(t('dashboard.coverRemoveError'));
@@ -224,8 +236,20 @@ export function useTripCoverPicker({ trip, title, onCoverUpdate, releasePreviewO
     }
   };
 
+  /** The position to send with the save when it differs from the trip's stored one (it needs the cover right, so only then). */
+  const positionPatch = (): { cover_position?: string | null } =>
+    coverPosition !== storedPosition.current ? { cover_position: coverPosition } : {};
+
+  /** Back to a clean picker showing the cover and position the trip has saved (none when creating). */
+  const resetCoverFor = (saved: { cover_image?: string | null; cover_position?: string | null } | null) =>
+    resetCover(saved?.cover_image || null, saved?.cover_position ?? null);
+
   return {
     coverPreview,
+    coverPosition,
+    setCoverPosition,
+    positionPatch,
+    resetCoverFor,
     uploadingCover,
     searchQuery,
     setSearchQuery,

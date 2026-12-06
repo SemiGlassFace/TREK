@@ -38,7 +38,8 @@ const trip: TranslationStrings = {
   'trips.public.makePrivate': 'Κάντε το ιδιωτικό',
   'trips.public.makeAnonymous': 'Άνοιγμα σε όλους (χωρίς σύνδεση)',
   'trips.public.makeSignedIn': 'Περιορισμός σε συνδεδεμένους χρήστες',
-  'trips.public.enabledAnonymous': 'Οι επισκέπτες που δεν έχουν συνδεθεί βλέπουν αυτό το ολοκληρωμένο ταξίδι στην αρχική σελίδα. Μπορούν να το ανοίξουν μόνο μέσω του δημόσιου συνδέσμου του.',
+  'trips.public.enabledAnonymous':
+    'Οι επισκέπτες που δεν έχουν συνδεθεί βλέπουν αυτό το ολοκληρωμένο ταξίδι στην αρχική σελίδα. Μπορούν να το ανοίξουν μόνο μέσω του δημόσιου συνδέσμου του.',
   'trips.anonymous.noLink': 'Αυτό το ταξίδι δεν έχει δημόσιο σύνδεσμο',
   'trips.anonymous.empty': 'Δεν υπάρχουν ακόμη δημόσια ταξίδια.',
   'trips.joinRequests.request': 'Αίτημα συμμετοχής',
@@ -136,6 +137,7 @@ const trip: TranslationStrings = {
   'trip.addons.thisTripOnly': 'Μόνο αυτό το ταξίδι',
   'trip.form.coverTitle': 'Εικόνα εξωφύλλου',
   'trip.form.coverHint': 'Εμφανίζεται στην κάρτα του ταξιδιού και στην κορυφή του σχεδιαστή.',
+  'trip.form.coverDrag': 'Σύρετε για να ορίσετε το κάδρο',
   'trip.form.aboutTitle': 'Όνομα και περιγραφή',
   'trip.form.aboutHint': 'Πώς λέγεται το ταξίδι και τι αφορά.',
   'trip.form.whenTitle': 'Ημερομηνίες και νόμισμα',

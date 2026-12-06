@@ -71,6 +71,14 @@ export const tripAlbumUrlSchema = z
     { message: 'Invalid album link' },
   );
 
+/**
+ * Where a cropped cover stays in view (`trips.cover_position`): a CSS `object-position` of two
+ * percentages, `x% y%`, each 0 to 100. Nothing else is accepted, as it lands in a style attribute.
+ */
+export const tripCoverPositionSchema = z
+  .string()
+  .regex(/^(?:100|[1-9]?\d)% (?:100|[1-9]?\d)%$/, 'Invalid cover position');
+
 export const tripSchema = z.object({
   id: z.number(),
   user_id: z.number(),
@@ -82,6 +90,8 @@ export const tripSchema = z.object({
   cover_image: z.string().nullable().optional(),
   // The photo album link (fork); null/absent when none is set. Shown to everyone who sees the trip's card.
   album_url: z.string().nullable().optional(),
+  // Where the cover is cropped (fork); null/absent is centred.
+  cover_position: z.string().nullable().optional(),
   is_archived: z.number(),
   reminder_days: z.number(),
   // Optional: a trip cached before the column existed has none, and reads as `split`.
@@ -165,6 +175,8 @@ export const tripUpdateRequestSchema = z.object({
   cover_image: z.string().max(2048).nullable().optional(),
   /** Link to a photo album kept elsewhere; null clears it. Needs `trip_edit`. */
   album_url: tripAlbumUrlSchema.nullable().optional(),
+  /** Where a cropped cover stays in view; null centres it again. Needs `trip_cover_upload`. */
+  cover_position: tripCoverPositionSchema.nullable().optional(),
   /** Costs as totals only or split between the travellers; needs `budget_edit`, not `trip_edit`. */
   costs_mode: tripCostsModeSchema.optional(),
 });
@@ -292,6 +304,7 @@ export const anonymousTripSchema = z.object({
   end_date: z.string().nullable(),
   cover_image: z.string().nullable(),
   album_url: z.string().nullable(),
+  cover_position: z.string().nullable(),
   share_token: z.string().nullable(),
   day_count: z.number(),
   place_count: z.number(),

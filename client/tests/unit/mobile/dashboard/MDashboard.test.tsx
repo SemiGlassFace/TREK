@@ -276,7 +276,7 @@ describe('MDashboard', () => {
 
     expect(screen.getByText('12')).toBeInTheDocument();
     expect(screen.getByText('30')).toBeInTheDocument();
-    expect(screen.getByText('dashboard.card.buddies')).toBeInTheDocument();
+    expect(screen.getByText('dashboard.card.people')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'dashboard.archive' }));
     expect(handleArchive).toHaveBeenCalledWith(4);

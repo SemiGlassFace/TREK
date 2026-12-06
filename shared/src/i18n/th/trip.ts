@@ -106,6 +106,7 @@ const trip: TranslationStrings = {
   'trip.addons.thisTripOnly': 'เฉพาะทริปนี้',
   'trip.form.coverTitle': 'ภาพปก',
   'trip.form.coverHint': 'แสดงบนการ์ดทริปและด้านบนของตัววางแผน',
+  'trip.form.coverDrag': 'ลากเพื่อเลือกส่วนที่แสดง',
   'trip.form.aboutTitle': 'ชื่อและคำอธิบาย',
   'trip.form.aboutHint': 'ทริปชื่ออะไรและเกี่ยวกับอะไร',
   'trip.form.whenTitle': 'วันที่และสกุลเงิน',

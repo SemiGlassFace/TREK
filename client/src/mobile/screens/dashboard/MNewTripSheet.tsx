@@ -17,6 +17,7 @@ import MDayImpactList from '../../components/MDayImpactList'
 import MConfirmSheet from '../settings/MConfirmSheet'
 import { useTripRangeGuard, type RangeRemoval } from '../../../hooks/useTripRangeGuard'
 import { dayChips, shrinkTripLines } from '../../../utils/dayImpactLines'
+import CoverPositioner from '../../../components/Trips/CoverPositioner'
 import { useTripCoverPicker } from '../../../components/Trips/useTripCoverPicker'
 import { endDateForNewStart, tripFormError } from '../../../components/Trips/tripFormModel'
 
@@ -85,7 +86,7 @@ export default function MNewTripSheet({ open, trip: tripProp, onClose, onSave, o
     const reminder = trip ? (trip.reminder_days ?? 3) : (remindersEnabled ? 3 : 0)
     setReminderDays(reminder)
     setCustomReminder(!REMINDER_PRESETS.includes(reminder))
-    cover.resetCover(trip?.cover_image || null)
+    cover.resetCoverFor(trip)
     setError('')
     setPendingRemoval(null)
   }, [trip, open])
@@ -115,7 +116,7 @@ export default function MNewTripSheet({ open, trip: tripProp, onClose, onSave, o
     return {
       title: title.trim(),
       description: description.trim() || null,
-      ...(isEditing ? { album_url: albumUrl.trim() || null } : {}),
+      ...(isEditing ? { album_url: albumUrl.trim() || null, ...cover.positionPatch() } : {}),
       start_date: startDate || null,
       end_date: endDate || null,
       currency,
@@ -276,7 +277,7 @@ export default function MNewTripSheet({ open, trip: tripProp, onClose, onSave, o
         {canUploadCover && (
           <>
             <Eyebrow className="mt-3 uppercase">{t('dashboard.coverImage')}</Eyebrow>
-            <CoverField cover={cover} title={title} />
+            <CoverField cover={cover} title={title} editable={isEditing} />
           </>
         )}
 
@@ -381,7 +382,7 @@ function ReminderField({ enabled, days, custom, onPreset, onCustom, onDays }: {
 }
 
 /** The cover: a photo from the device or from Unsplash, with its preview. */
-function CoverField({ cover, title }: { cover: ReturnType<typeof useTripCoverPicker>; title: string }): React.ReactElement {
+function CoverField({ cover, title, editable }: { cover: ReturnType<typeof useTripCoverPicker>; title: string; editable: boolean }): React.ReactElement {
   const { t } = useTranslation()
   const fileRef = useRef<HTMLInputElement>(null)
   const { coverPreview, uploadingCover, searchQuery, setSearchQuery, searchResults, searchError, searching } = cover
@@ -395,8 +396,13 @@ function CoverField({ cover, title }: { cover: ReturnType<typeof useTripCoverPic
         onChange={e => { void cover.selectFile(e.target.files?.[0]); e.target.value = '' }}
       />
       {coverPreview ? (
-        <div className="relative h-[130px] overflow-hidden rounded-[16px]">
-          <img src={coverPreview} alt="" className="h-full w-full object-cover" />
+        <CoverPositioner
+          editable={editable}
+          src={coverPreview}
+          position={cover.coverPosition}
+          onChange={cover.setCoverPosition}
+          className="h-[130px] rounded-[16px]"
+        >
           <div className="absolute bottom-2 end-2 flex gap-[6px]">
             <button
               type="button"
@@ -416,7 +422,7 @@ function CoverField({ cover, title }: { cover: ReturnType<typeof useTripCoverPic
               <X size={14} strokeWidth={2.1} />
             </button>
           </div>
-        </div>
+        </CoverPositioner>
       ) : (
         <button
           type="button"

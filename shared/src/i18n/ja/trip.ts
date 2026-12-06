@@ -38,7 +38,8 @@ const trip: TranslationStrings = {
   'trips.public.makePrivate': '非公開にする',
   'trips.public.makeAnonymous': '誰にでも公開(ログイン不要)',
   'trips.public.makeSignedIn': 'ログイン済みユーザーに限定',
-  'trips.public.enabledAnonymous': 'ログインしていない訪問者には、この終了した旅行がスタートページに表示されます。開けるのは公開リンクからのみです。',
+  'trips.public.enabledAnonymous':
+    'ログインしていない訪問者には、この終了した旅行がスタートページに表示されます。開けるのは公開リンクからのみです。',
   'trips.anonymous.noLink': 'この旅行には公開リンクがありません',
   'trips.anonymous.empty': '公開された旅行はまだありません。',
   'trips.joinRequests.request': '参加をリクエスト',
@@ -125,6 +126,7 @@ const trip: TranslationStrings = {
   'trip.addons.thisTripOnly': 'この旅行のみ',
   'trip.form.coverTitle': 'カバー画像',
   'trip.form.coverHint': '旅行のカードとプランナーの上部に表示されます。',
+  'trip.form.coverDrag': 'ドラッグして表示範囲を調整',
   'trip.form.aboutTitle': '名前と説明',
   'trip.form.aboutHint': '旅行の名前と内容。',
   'trip.form.whenTitle': '日付と通貨',

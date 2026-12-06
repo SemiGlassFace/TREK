@@ -38,7 +38,8 @@ const trip: TranslationStrings = {
   'trips.public.makePrivate': 'Hacer privado',
   'trips.public.makeAnonymous': 'Abrir a todos (sin iniciar sesión)',
   'trips.public.makeSignedIn': 'Limitar a usuarios con sesión iniciada',
-  'trips.public.enabledAnonymous': 'Quienes no han iniciado sesión ven este viaje terminado en la página de inicio. Solo pueden abrirlo mediante su enlace público.',
+  'trips.public.enabledAnonymous':
+    'Quienes no han iniciado sesión ven este viaje terminado en la página de inicio. Solo pueden abrirlo mediante su enlace público.',
   'trips.anonymous.noLink': 'Este viaje no tiene enlace público',
   'trips.anonymous.empty': 'Aún no hay viajes públicos.',
   'trips.joinRequests.request': 'Solicitar unirse',
@@ -132,6 +133,7 @@ const trip: TranslationStrings = {
   'trip.addons.thisTripOnly': 'Solo este viaje',
   'trip.form.coverTitle': 'Imagen de portada',
   'trip.form.coverHint': 'Aparece en la tarjeta del viaje y arriba en el planificador.',
+  'trip.form.coverDrag': 'Arrastra para encuadrar la imagen',
   'trip.form.aboutTitle': 'Nombre y descripción',
   'trip.form.aboutHint': 'Cómo se llama el viaje y de qué trata.',
   'trip.form.whenTitle': 'Fechas y moneda',

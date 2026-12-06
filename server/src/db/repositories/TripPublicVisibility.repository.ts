@@ -35,6 +35,7 @@ export interface AnonymousTripRow {
   end_date: string | null;
   cover_image: string | null;
   album_url: string | null;
+  cover_position: string | null;
   share_token: string | null;
   day_count: number;
   place_count: number;
@@ -147,6 +148,7 @@ export class TripPublicVisibilityRepository extends TrekRepository<TripPublicVis
         't.end_date',
         't.cover_image',
         't.album_url',
+        't.cover_position',
         eb
           .selectFrom('share_tokens as s')
           .select('s.token')

@@ -27,12 +27,17 @@ import {
 import { NumericInput } from '../shared/NumericInput';
 import { useToast } from '../shared/Toast';
 import { CardHead, INPUT, LABEL, PANEL } from '../shared/dialogParts';
+import CoverPositioner from './CoverPositioner';
 import TripDateReview, { dateReviewIsWide } from './TripDateReview';
 import { tripFormError } from './tripFormModel';
 import { useTripCoverPicker } from './useTripCoverPicker';
 
 type DateShiftMode = ShiftMode;
-type TripPayload = TripCreateRequest & { date_shift_mode?: DateShiftMode; album_url?: string | null };
+type TripPayload = TripCreateRequest & {
+  date_shift_mode?: DateShiftMode;
+  album_url?: string | null;
+  cover_position?: string | null;
+};
 
 /**
  * A save held back for a look first: the start of a dated trip moved and the
@@ -101,6 +106,8 @@ export default function TripFormModal({
   const cover = useTripCoverPicker({ trip, title: formData.title, onCoverUpdate, releasePreviewOnChange: false });
   const {
     coverPreview,
+    coverPosition,
+    setCoverPosition,
     uploadingCover,
     searchQuery: coverSearchQuery,
     setSearchQuery: setCoverSearchQuery,
@@ -135,7 +142,7 @@ export default function TripFormModal({
         day_count: trip.day_count || 7,
       });
       setCustomReminder(![0, 1, 3, 9].includes(rd));
-      cover.resetCover(trip.cover_image || null);
+      cover.resetCoverFor(trip);
     } else {
       setFormData({
         title: '',
@@ -222,7 +229,7 @@ export default function TripFormModal({
       start_date: formData.start_date || null,
       end_date: formData.end_date || null,
       currency: formData.currency,
-      ...(isEditing ? { album_url: albumUrl || null } : {}),
+      ...(isEditing ? { album_url: albumUrl || null, ...cover.positionPatch() } : {}),
       reminder_days: formData.reminder_days,
       ...(sendDayCount ? { day_count: dayCount } : {}),
     };
@@ -415,8 +422,13 @@ export default function TripFormModal({
                 />
                 <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handleCoverChange} />
                 {coverPreview ? (
-                  <div className={`relative h-[110px] overflow-hidden rounded-xl`}>
-                    <img src={coverPreview} alt="" className="h-full w-full object-cover" />
+                  <CoverPositioner
+                    editable={isEditing}
+                    src={coverPreview}
+                    position={coverPosition}
+                    onChange={setCoverPosition}
+                    className="h-[110px] rounded-xl"
+                  >
                     <div className="absolute bottom-2 end-2 flex gap-1.5">
                       {/* Chrome sitting on top of a photo, so it is deliberately dark in
                   both themes rather than following the surface tokens. */}
@@ -437,7 +449,7 @@ export default function TripFormModal({
                         <X size={12} />
                       </button>
                     </div>
-                  </div>
+                  </CoverPositioner>
                 ) : (
                   <button
                     type="button"

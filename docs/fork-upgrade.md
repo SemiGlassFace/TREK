@@ -22,6 +22,12 @@ branch (upstream 5.0.0), and what to expect when rebasing onto newer upstream.
   `@Public`, `AnonymousTripsController`): no atlas, totals, sidebar, archive or join request. A
   tile opens only through the trip's live public share link (`/shared/:token`); without one it
   is not clickable. Anonymous trips stay visible to signed-in users like any public trip.
+- **Cover position** (`trips.cover_position`, migration `Migration20200101900500_...`): a CSS
+  `object-position` (`x% y%`) the owner sets by dragging the cover in the Edit trip panel (desktop
+  dialog and phone sheet, shared `CoverPositioner`). Dashboard cards, the hero, the list and the
+  anonymous tiles crop around it; null is centred. It follows the cover's permission
+  (`trip_cover_upload`), is validated by `tripCoverPositionSchema` and settable through the MCP
+  `update_trip`. The form sends it only when it changed.
 
 Where it lives:
 

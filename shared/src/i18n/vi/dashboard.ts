@@ -34,7 +34,7 @@ const dashboard: TranslationStrings = {
   'dashboard.places': 'Địa điểm',
   'dashboard.pass.places': 'Địa điểm',
   'dashboard.members': 'thành viên',
-  'dashboard.card.buddies': 'thành viên',
+  'dashboard.card.people': 'người',
   'dashboard.archive': 'Lưu trữ',
   'dashboard.copyTrip': 'Sao chép',
   'dashboard.copySuffix': 'sao chép',

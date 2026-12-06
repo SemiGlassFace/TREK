@@ -34,7 +34,7 @@ const dashboard: TranslationStrings = {
   'dashboard.places': '場所',
   'dashboard.pass.places': '場所',
   'dashboard.members': '同行者',
-  'dashboard.card.buddies': '同行者',
+  'dashboard.card.people': '人',
   'dashboard.archive': 'アーカイブ',
   'dashboard.copyTrip': 'コピー',
   'dashboard.copySuffix': 'コピー',

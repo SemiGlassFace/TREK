@@ -34,7 +34,8 @@ const trip: TranslationStrings = {
   'trips.public.makePrivate': 'Priváttá tétel',
   'trips.public.makeAnonymous': 'Megnyitás mindenkinek (bejelentkezés nélkül)',
   'trips.public.makeSignedIn': 'Korlátozás a bejelentkezett felhasználókra',
-  'trips.public.enabledAnonymous': 'A be nem jelentkezett látogatók a kezdőoldalon látják ezt a befejezett utazást. Csak a nyilvános linkjén keresztül nyithatják meg.',
+  'trips.public.enabledAnonymous':
+    'A be nem jelentkezett látogatók a kezdőoldalon látják ezt a befejezett utazást. Csak a nyilvános linkjén keresztül nyithatják meg.',
   'trips.anonymous.noLink': 'Ennek az utazásnak nincs nyilvános linkje',
   'trips.anonymous.empty': 'Még nincsenek nyilvános utazások.',
   'trips.joinRequests.request': 'Csatlakozás kérése',
@@ -136,6 +137,7 @@ const trip: TranslationStrings = {
   'trip.addons.thisTripOnly': 'Csak ez az utazás',
   'trip.form.coverTitle': 'Borítókép',
   'trip.form.coverHint': 'Az utazás kártyáján és a tervező tetején jelenik meg.',
+  'trip.form.coverDrag': 'Húzással állítsa be a kivágást',
   'trip.form.aboutTitle': 'Név és leírás',
   'trip.form.aboutHint': 'Hogy hívják az utazást, és miről szól.',
   'trip.form.whenTitle': 'Dátumok és pénznem',

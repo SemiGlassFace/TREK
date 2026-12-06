@@ -38,7 +38,8 @@ const trip: TranslationStrings = {
   'trips.public.makePrivate': '비공개로 전환',
   'trips.public.makeAnonymous': '모두에게 공개(로그인 불필요)',
   'trips.public.makeSignedIn': '로그인한 사용자로 제한',
-  'trips.public.enabledAnonymous': '로그인하지 않은 방문자는 시작 페이지에서 이 종료된 여행을 볼 수 있으며, 공개 링크로만 열 수 있습니다.',
+  'trips.public.enabledAnonymous':
+    '로그인하지 않은 방문자는 시작 페이지에서 이 종료된 여행을 볼 수 있으며, 공개 링크로만 열 수 있습니다.',
   'trips.anonymous.noLink': '이 여행에는 공개 링크가 없습니다',
   'trips.anonymous.empty': '아직 공개된 여행이 없습니다.',
   'trips.joinRequests.request': '참여 요청하기',
@@ -125,6 +126,7 @@ const trip: TranslationStrings = {
   'trip.addons.thisTripOnly': '이 여행만',
   'trip.form.coverTitle': '커버 이미지',
   'trip.form.coverHint': '여행 카드와 플래너 상단에 표시됩니다.',
+  'trip.form.coverDrag': '드래그하여 표시 영역 조정',
   'trip.form.aboutTitle': '이름과 설명',
   'trip.form.aboutHint': '여행의 이름과 내용.',
   'trip.form.whenTitle': '날짜와 통화',

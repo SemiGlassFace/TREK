@@ -2,6 +2,7 @@ import type { AnonymousTrip } from '@trek/shared';
 import { ArrowRight } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from '../../i18n';
+import { coverPositionStyle } from '../../utils/coverPosition';
 import { TripAlbumLink } from './TripAlbumLink';
 
 const dayLabel = (date: string | null, locale: string): string | null =>
@@ -44,7 +45,7 @@ export function AnonymousTripCard({
     >
       <div className="trip-cover">
         {trip.cover_image ? (
-          <img src={trip.cover_image} alt={trip.title} />
+          <img src={trip.cover_image} alt={trip.title} style={{ objectPosition: coverPositionStyle(trip) }} />
         ) : (
           <div className="h-full w-full bg-surface-secondary" />
         )}

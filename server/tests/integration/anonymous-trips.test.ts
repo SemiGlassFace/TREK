@@ -97,6 +97,7 @@ describe('ANONTRIP the visitor list', () => {
     expect(Object.keys(tile).sort()).toEqual([
       'album_url',
       'cover_image',
+      'cover_position',
       'day_count',
       'description',
       'end_date',

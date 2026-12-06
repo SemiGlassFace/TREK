@@ -34,7 +34,7 @@ const dashboard: TranslationStrings = {
   'dashboard.places': 'Tempat',
   'dashboard.pass.places': 'Tempat',
   'dashboard.members': 'Teman perjalanan',
-  'dashboard.card.buddies': 'Teman perjalanan',
+  'dashboard.card.people': 'Orang',
   'dashboard.archive': 'Arsipkan',
   'dashboard.copyTrip': 'Salin',
   'dashboard.copySuffix': 'salinan',

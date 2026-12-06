@@ -38,7 +38,8 @@ const trip: TranslationStrings = {
   'trips.public.makePrivate': 'Сделать приватной',
   'trips.public.makeAnonymous': 'Открыть для всех (без входа)',
   'trips.public.makeSignedIn': 'Ограничить вошедшими пользователями',
-  'trips.public.enabledAnonymous': 'Посетители без входа видят эту завершённую поездку на стартовой странице. Открыть её можно только по публичной ссылке.',
+  'trips.public.enabledAnonymous':
+    'Посетители без входа видят эту завершённую поездку на стартовой странице. Открыть её можно только по публичной ссылке.',
   'trips.anonymous.noLink': 'У этой поездки нет публичной ссылки',
   'trips.anonymous.empty': 'Публичных поездок пока нет.',
   'trips.joinRequests.request': 'Запросить присоединение',
@@ -143,6 +144,7 @@ const trip: TranslationStrings = {
   'trip.addons.thisTripOnly': 'Только эта поездка',
   'trip.form.coverTitle': 'Обложка',
   'trip.form.coverHint': 'Показывается на карточке поездки и вверху планировщика.',
+  'trip.form.coverDrag': 'Перетащите, чтобы выбрать кадр',
   'trip.form.aboutTitle': 'Название и описание',
   'trip.form.aboutHint': 'Как называется поездка и о чём она.',
   'trip.form.whenTitle': 'Даты и валюта',

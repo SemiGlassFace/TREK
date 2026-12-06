@@ -19,6 +19,7 @@ const tile = (over: Record<string, unknown>) => ({
   end_date: '2020-01-03',
   cover_image: null,
   album_url: null,
+  cover_position: null,
   share_token: null,
   day_count: 3,
   place_count: 5,

@@ -464,7 +464,7 @@
    badge at top 16px and runs through the pill. The row has 484px of text to
    itself, one line is the whole title either way. */
 .trek-dash .trips.list-view .trip-name { -webkit-line-clamp: 1; }
-.trek-dash .trips.list-view .trip-body { display: flex; align-items: center; justify-content: flex-end; padding: 16px 36px; gap: 28px; }
+.trek-dash .trips.list-view .trip-body { display: flex; align-items: center; justify-content: flex-end; padding: 8px 36px; gap: 28px; }
 /* Date rendered as a peer of the counts, set off by a vertical divider rather than
    floating alone at the far left. */
 .trek-dash .trips.list-view .trip-dates { margin-bottom: 0; gap: 6px; }
@@ -507,13 +507,15 @@
 .trek-dash .trip-status-chip.upcoming .indicator { background: oklch(0.84 0.18 85); }
 .trek-dash .trip-status-chip.idea .indicator { background: oklch(0.78 0.14 280); }
 /* The trip's own description: one line, cut with an ellipsis, the whole text in its tooltip.
-   Above the title on a grid card's cover; under the dates, across the body, in the list. */
+   Above the title on a grid card's cover; under the whole row, across the card, in the list. */
 .trek-dash .trip-desc { margin: 0; font-size: 13px; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .trek-dash .trip-desc-cover { color: oklch(1 0 0 / .9); text-shadow: 0 1px 6px oklch(0 0 0 / .55); margin-bottom: 4px; }
 .trek-dash .trip-desc-row { display: none; color: var(--ink-3); }
 .trek-dash .trips.list-view .trip-desc-cover { display: none; }
-.trek-dash .trips.list-view .trip-body { flex-wrap: wrap; align-content: center; row-gap: 6px; }
-.trek-dash .trips.list-view .trip-desc-row { display: block; order: 3; flex: 0 0 100%; min-width: 0; text-align: start; }
+.trek-dash .trips.list-view .trip-desc-row { display: block; grid-column: 2; min-width: 0; padding: 0 36px 12px; text-align: end; }
+.trek-dash .trips.list-view .trip-card { grid-template-rows: 1fr auto; height: 112px; }
+.trek-dash .trips.list-view .trip-cover { grid-row: 1 / span 2; height: 100%; min-height: 0; }
+.trek-dash .trips.list-view .trip-status-chip { display: none; }
 /* The photo album: a camera circle like the owner's tools, in the corner opposite them. */
 .trek-dash .trip-album-btn { position: absolute; top: 14px; inset-inline-start: 14px; z-index: 1; }
 .trek-dash .trip-status .indicator { width: 6px; height: 6px; border-radius: 50%; background: oklch(0.84 0.16 145); }
@@ -816,6 +818,9 @@
      The counts stay grid-view-only on mobile. */
   .trek-dash .trips.list-view .trip-card { grid-template-columns: 1fr; min-height: 0; }
   .trek-dash .trips.list-view .trip-cover { height: 110px; aspect-ratio: unset; border-radius: 0; }
+  .trek-dash .trips.list-view .trip-card { grid-template-rows: auto; height: auto; }
+  .trek-dash .trips.list-view .trip-cover { grid-row: auto; height: 110px; }
+  .trek-dash .trips.list-view .trip-desc-row { grid-column: 1; padding: 0 16px 10px; text-align: center; }
   .trek-dash .trips.list-view .trip-cover-content { inset-inline: 16px; bottom: 11px; }
   /* Taller banner (110px), smaller type and the title 11px off the bottom: two
      lines end below the badge here, so the phone row keeps them. */

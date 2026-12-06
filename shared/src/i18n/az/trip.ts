@@ -126,6 +126,7 @@ const trip: TranslationStrings = {
   'trip.addons.thisTripOnly': 'Yalnız bu səyahət',
   'trip.form.coverTitle': 'Örtük şəkli',
   'trip.form.coverHint': 'Səfərin kartında və planlayıcının yuxarısında göstərilir.',
+  'trip.form.coverDrag': 'Kadrı seçmək üçün sürüşdürün',
   'trip.form.aboutTitle': 'Ad və təsvir',
   'trip.form.aboutHint': 'Səfərin adı və nə haqqında olduğu.',
   'trip.form.whenTitle': 'Tarixlər və valyuta',
@@ -173,7 +174,8 @@ const trip: TranslationStrings = {
   'trips.public.makePrivate': 'Gizli et',
   'trips.public.makeAnonymous': 'Hamıya aç (daxil olmadan)',
   'trips.public.makeSignedIn': 'Daxil olmuş istifadəçilərlə məhdudlaşdır',
-  'trips.public.enabledAnonymous': 'Daxil olmayan ziyarətçilər bu başa çatmış səyahəti ana səhifədə görür. Onu yalnız ictimai keçid vasitəsilə aça bilərlər.',
+  'trips.public.enabledAnonymous':
+    'Daxil olmayan ziyarətçilər bu başa çatmış səyahəti ana səhifədə görür. Onu yalnız ictimai keçid vasitəsilə aça bilərlər.',
   'trips.anonymous.noLink': 'Bu səyahətin ictimai keçidi yoxdur',
   'trips.anonymous.empty': 'Hələ ictimai səyahət yoxdur.',
   'trips.joinRequests.request': 'Qoşulmaq üçün sorğu göndər',

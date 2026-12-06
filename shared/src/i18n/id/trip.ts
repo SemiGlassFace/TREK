@@ -38,7 +38,8 @@ const trip: TranslationStrings = {
   'trips.public.makePrivate': 'Jadikan pribadi',
   'trips.public.makeAnonymous': 'Buka untuk semua (tanpa masuk)',
   'trips.public.makeSignedIn': 'Batasi untuk pengguna yang masuk',
-  'trips.public.enabledAnonymous': 'Pengunjung yang belum masuk melihat perjalanan yang sudah selesai ini di halaman awal. Mereka hanya bisa membukanya lewat tautan publiknya.',
+  'trips.public.enabledAnonymous':
+    'Pengunjung yang belum masuk melihat perjalanan yang sudah selesai ini di halaman awal. Mereka hanya bisa membukanya lewat tautan publiknya.',
   'trips.anonymous.noLink': 'Perjalanan ini tidak punya tautan publik',
   'trips.anonymous.empty': 'Belum ada perjalanan publik.',
   'trips.joinRequests.request': 'Minta bergabung',
@@ -129,6 +130,7 @@ const trip: TranslationStrings = {
   'trip.addons.thisTripOnly': 'Hanya perjalanan ini',
   'trip.form.coverTitle': 'Gambar sampul',
   'trip.form.coverHint': 'Tampil di kartu perjalanan dan di bagian atas perencana.',
+  'trip.form.coverDrag': 'Seret untuk mengatur bagian yang tampil',
   'trip.form.aboutTitle': 'Nama dan deskripsi',
   'trip.form.aboutHint': 'Apa nama perjalanan dan tentang apa.',
   'trip.form.whenTitle': 'Tanggal dan mata uang',

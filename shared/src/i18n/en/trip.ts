@@ -38,7 +38,8 @@ const trip: TranslationStrings = {
   'trips.public.makePrivate': 'Make private',
   'trips.public.makeAnonymous': 'Open to everyone (no sign-in)',
   'trips.public.makeSignedIn': 'Limit to signed-in users',
-  'trips.public.enabledAnonymous': 'People who are not signed in see this finished trip on the start page. They can open it only through its public link.',
+  'trips.public.enabledAnonymous':
+    'People who are not signed in see this finished trip on the start page. They can open it only through its public link.',
   'trips.anonymous.noLink': 'This trip has no public link',
   'trips.anonymous.empty': 'No public trips yet.',
   'trips.joinRequests.request': 'Request to Join',
@@ -132,6 +133,7 @@ const trip: TranslationStrings = {
   'trip.addons.thisTripOnly': 'This trip only',
   'trip.form.coverTitle': 'Cover image',
   'trip.form.coverHint': "Shown on the trip's card and at the top of the planner.",
+  'trip.form.coverDrag': 'Drag to set the crop',
   'trip.form.aboutTitle': 'Name and description',
   'trip.form.aboutHint': 'What the trip is called and what it is about.',
   'trip.form.whenTitle': 'Dates and currency',

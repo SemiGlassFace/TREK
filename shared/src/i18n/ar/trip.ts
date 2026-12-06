@@ -38,7 +38,8 @@ const trip: TranslationStrings = {
   'trips.public.makePrivate': 'جعلها خاصة',
   'trips.public.makeAnonymous': 'فتح للجميع (دون تسجيل الدخول)',
   'trips.public.makeSignedIn': 'الاقتصار على المستخدمين المسجّلين',
-  'trips.public.enabledAnonymous': 'يرى الزوار غير المسجّلين هذه الرحلة المنتهية في الصفحة الرئيسية، ولا يمكنهم فتحها إلا عبر رابطها العام.',
+  'trips.public.enabledAnonymous':
+    'يرى الزوار غير المسجّلين هذه الرحلة المنتهية في الصفحة الرئيسية، ولا يمكنهم فتحها إلا عبر رابطها العام.',
   'trips.anonymous.noLink': 'لا يوجد رابط عام لهذه الرحلة',
   'trips.anonymous.empty': 'لا توجد رحلات عامة بعد.',
   'trips.joinRequests.request': 'طلب الانضمام',
@@ -152,6 +153,7 @@ const trip: TranslationStrings = {
   'trip.addons.thisTripOnly': 'لهذه الرحلة فقط',
   'trip.form.coverTitle': 'صورة الغلاف',
   'trip.form.coverHint': 'تظهر على بطاقة الرحلة وفي أعلى المخطط.',
+  'trip.form.coverDrag': 'اسحب لتحديد الجزء الظاهر',
   'trip.form.aboutTitle': 'الاسم والوصف',
   'trip.form.aboutHint': 'اسم الرحلة وموضوعها.',
   'trip.form.whenTitle': 'التواريخ والعملة',
