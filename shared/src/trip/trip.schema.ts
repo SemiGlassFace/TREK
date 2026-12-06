@@ -108,6 +108,7 @@ export const tripSchema = z.object({
   // than the owner or a member; the owner's publish flag; the caller's own request.
   is_viewer: z.union([z.literal(0), z.literal(1)]).optional(),
   is_public: z.union([z.boolean(), z.number()]).optional(),
+  is_anonymous: z.union([z.boolean(), z.number()]).optional(),
   join_request_status: z.string().nullable().optional(),
 });
 export type Trip = z.infer<typeof tripSchema>;

@@ -518,6 +518,12 @@
 .trek-dash .trips.list-view .trip-status-chip { display: none; }
 /* The photo album: a camera circle like the owner's tools, in the corner opposite them. */
 .trek-dash .trip-album-btn { position: absolute; top: 14px; inset-inline-start: 14px; z-index: 1; }
+/* Who can see the trip: a label beside the album camera, not a button. */
+.trek-dash .trip-visibility-btn { position: absolute; top: 14px; inset-inline-start: 14px; z-index: 1; cursor: default; }
+.trek-dash .trip-visibility-btn.trip-visibility-after-album { inset-inline-start: 60px; }
+.trek-dash .trip-visibility-btn:hover { background: oklch(0.22 0.01 260 / .58); transform: none; }
+.trek-dash .trip-visibility-static { cursor: default; }
+.trek-dash .trip-visibility-static:hover { background: oklch(0.22 0.01 260 / .5); transform: none; }
 .trek-dash .trip-status .indicator { width: 6px; height: 6px; border-radius: 50%; background: oklch(0.84 0.16 145); }
 .trek-dash .trip-status.completed .indicator { background: oklch(0.75 0.02 220); }
 .trek-dash .trip-status.upcoming .indicator { background: oklch(0.84 0.18 85); }

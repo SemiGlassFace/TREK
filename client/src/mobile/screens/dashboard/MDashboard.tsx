@@ -26,6 +26,7 @@ import MUserMenu from './MUserMenu'
 import { useMobileDashOrder, useMobileDashVisibility, MobileDashWidget } from './MDashWidgets'
 import MNewTripSheet from './MNewTripSheet'
 import { TripAlbumLink } from '../../../components/Dashboard/TripAlbumLink'
+import { TripVisibilityBadge } from '../../../components/Dashboard/TripVisibilityBadge'
 import MContextMenu from '../../components/MContextMenu'
 import { useLongPress } from '../../components/useLongPress'
 import type { MobileDashToken } from '@trek/shared'
@@ -427,6 +428,7 @@ function MSpotlightCard({ trip, t, onOpen, actions, onLongPress }: {
         ? <img src={trip.cover_image} alt={trip.title} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: coverPositionStyle(trip) }} />
         : <div className="absolute inset-0" style={{ backgroundImage: entityGradient(trip.id) }} />}
       <div className="absolute end-[10px] top-[10px] flex gap-[6px]">
+        <TripVisibilityBadge trip={trip} variant="phone" className={COVER_BTN_CLS} />
         <TripAlbumLink url={trip.album_url} variant="phone" className={COVER_BTN_CLS} />
         {actions.map(a => <CoverActionBtn key={a.key} action={a} />)}
       </div>
@@ -564,6 +566,7 @@ function MTripGridCard({ trip, locale, badge, pluginBadges, actions, onOpen, onL
         <div className="absolute inset-0 bg-[image:linear-gradient(180deg,rgba(0,0,0,.32),rgba(0,0,0,0)_60%)]" />
         <CoverBadge label={badge} offset={8} />
         <div className="absolute end-2 top-2 flex gap-[6px]">
+          <TripVisibilityBadge trip={trip} variant="phone" className={COVER_BTN_CLS} />
           <TripAlbumLink url={trip.album_url} variant="phone" className={COVER_BTN_CLS} />
           {actions.map(a => <CoverActionBtn key={a.key} action={a} />)}
         </div>
@@ -601,6 +604,7 @@ function MTripListCard({ trip, locale, t, pluginBadges, actions, onOpen, onLongP
       <div className="relative h-[188px]" style={coverStyle(trip)}>
         <div className="absolute inset-0 bg-[image:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,0)_42%,rgba(0,0,0,.55))]" />
         <div className="absolute end-3 top-3 flex gap-[7px]">
+          <TripVisibilityBadge trip={trip} variant="phone" className={COVER_BTN_CLS} />
           <TripAlbumLink url={trip.album_url} variant="phone" className={COVER_BTN_CLS} />
           {actions.map(a => <CoverActionBtn key={a.key} action={a} />)}
         </div>

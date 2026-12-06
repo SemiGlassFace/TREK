@@ -68,6 +68,7 @@ export const ASSISTANT_DENIED_TOOLS: Readonly<Record<string, string>> = {
   create_share_link: 'mints a public link, whose token would reach the AI provider',
   get_share_link: 'reads a public link token',
   delete_share_link: 'belongs with the share links above',
+  set_trip_visibility: 'changes who can see the trip',
   get_trip_invite_link: 'reads an invite token',
   create_trip_invite_link: 'mints an invite token',
   delete_trip_invite_link: 'belongs with the invite links above',

@@ -89,6 +89,11 @@ export class TripPublicService implements OnModuleInit {
     ];
   }
 
+  /** Whether the user owns the trip: the literal `user_id` test, as TripOwnerGuard does, so no admin or collaborator passes. */
+  async isOwner(tripId: number, userId: number): Promise<boolean> {
+    return (await this.access.findAccessible(tripId, userId))?.user_id === userId;
+  }
+
   async setVisibility(tripId: number, level: TripVisibilityLevel, userId: number): Promise<void> {
     if (level !== 'private') {
       await this.visibility.publish(tripId, userId, level === 'anonymous');

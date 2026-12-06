@@ -4,6 +4,7 @@ import { NotificationsModule } from '../notifications/notifications.module';
 import { PermissionsModule } from '../permissions/permissions.module';
 import { TripMembershipModule } from '../trip-membership/trip-membership.module';
 import { AnonymousTripsController, TripPublicController } from './trip-public.controller';
+import { TripPublicMcp } from './trip-public.mcp';
 import { TripPublicService } from './trip-public.service';
 import { MikroOrmModule } from '@mikro-orm/nestjs';
 import { Module } from '@nestjs/common';
@@ -22,7 +23,7 @@ import { Module } from '@nestjs/common';
     MikroOrmModule.forFeature([TripJoinRequests]),
   ],
   controllers: [TripPublicController, AnonymousTripsController],
-  providers: [TripPublicService],
+  providers: [TripPublicService, TripPublicMcp],
   exports: [TripPublicService],
 })
 export class TripPublicModule {}

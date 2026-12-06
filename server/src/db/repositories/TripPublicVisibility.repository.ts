@@ -45,6 +45,8 @@ export interface PublicTripSelectRow extends TripSelectRow {
   /** 1 for a signed-in non-member reading a public trip, else 0. */
   is_viewer: number;
   is_public: number;
+  /** 1 when a published trip is also open to visitors without a session. */
+  is_anonymous: number;
   /** The caller's own request on this trip; an accepted one reads as none. */
   join_request_status: string | null;
 }
@@ -99,6 +101,7 @@ export class TripPublicVisibilityRepository extends TrekRepository<TripPublicVis
           .end()
           .as('is_viewer'),
         eb.case().when('pv.trip_id', 'is not', null).then(1).else(0).end().as('is_public'),
+        eb.fn.coalesce('pv.anonymous', eb.val(0)).as('is_anonymous'),
         'jr.status as join_request_status',
       ])
       .where((eb) => eb.or([tripAccessExpr(eb, 't.user_id', 'm.user_id', user_id), eb('pv.trip_id', 'is not', null)]));

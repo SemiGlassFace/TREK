@@ -22,6 +22,7 @@ import {
   LayoutGrid, List, Ticket, X, CalendarPlus, ParkingSquare, LogIn, LogOut, Search, UserPlus,
 } from 'lucide-react'
 import { TripAlbumLink } from '../components/Dashboard/TripAlbumLink'
+import { TripVisibilityBadge } from '../components/Dashboard/TripVisibilityBadge'
 import { IcsSubscribeModal } from '../components/Planner/IcsSubscribeModal'
 import CollectionsWidget from '../components/Dashboard/CollectionsWidget'
 import { useCurrencyConverter } from '../components/Dashboard/useCurrencyConverter'
@@ -450,6 +451,7 @@ function BoardingPassHero({ trip, bundle, locale, onOpen, onEdit, onCopy, onArch
             {badge}
           </div>
           <div className="hero-tools">
+            <TripVisibilityBadge trip={trip} variant="hero" />
             <TripAlbumLink url={trip.album_url} variant="hero" />
             <button type="button" className="hero-tool" aria-label={t('common.edit')} title={t('common.edit')} onClick={(e) => stop(e, onEdit)}><Edit2 size={17} strokeWidth={2.2} /></button>
             <button type="button" className="hero-tool" aria-label={t('dashboard.aria.duplicate')} title={t('dashboard.aria.duplicate')} onClick={(e) => stop(e, onCopy)}><Copy size={17} strokeWidth={2.2} /></button>
@@ -632,6 +634,7 @@ function TripCard({ trip, locale, badges, matchedPlaces, onOpen, onEdit, onCopy,
           : <div style={{ width: '100%', height: '100%', background: tripGradient(trip.id) }} />}
         {/* Top left, where the status used to sit; for everyone who can see the card. */}
         <TripAlbumLink url={trip.album_url} variant="card" />
+        <TripVisibilityBadge trip={trip} variant="card" afterAlbum={!!trip.album_url} />
         <div className="trip-actions">
           {readOnly ? (
             // Someone else's public trip: it can be opened and read, and the owner can be

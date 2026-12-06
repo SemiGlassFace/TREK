@@ -261,6 +261,15 @@ Requires `trips:share`, the same scope that manages public share links.
 
 A feed URL with `?days=0` appended leaves out the all-day summary per day; the tools hand back the plain URL and say so in their descriptions.
 
+### Trip visibility
+
+Requires `trips:share` together with `trips:write`. Only the trip owner can change it.
+
+| Tool | Description |
+|---|---|
+| `get_trip_visibility` | Read who can see the trip: `private`, `public` (signed-in users, read-only) or `anonymous` (everybody, also visitors without an account). |
+| `set_trip_visibility` | Set one of the three levels. Going back to `private` drops pending join requests. The read-only share link of `create_share_link` is a separate thing and is not touched. |
+
 ### Invite links
 
 Requires `trips:share` together with `trips:write`; a client holding only `trips:share` does not see these three tools. This is the link that grants **membership**, not the read-only public view link that `create_share_link` makes.

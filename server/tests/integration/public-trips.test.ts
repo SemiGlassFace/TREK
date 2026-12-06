@@ -51,6 +51,7 @@ type TripCard = {
   id: number;
   is_viewer: number;
   is_public: number;
+  is_anonymous: number;
   join_request_status: string | null;
   feed_token?: string | null;
 };
@@ -109,6 +110,19 @@ async function seedPublicTrip() {
 // ─────────────────────────────────────────────────────────────────────────────
 
 describe('Visibility', () => {
+  it("PUBTRIP-001b — the owner's list says private, signed-in or anonymous for the dashboard icon", async () => {
+    const { owner, trip } = await seedPublicTrip();
+    const levelOf = async () => {
+      const card = tripsOf(await request(app).get('/api/trips').set(as(owner.id))).find((x) => x.id === trip.id);
+      return [card?.is_public, card?.is_anonymous];
+    };
+    expect(await levelOf()).toEqual([0, 0]);
+    await publish(trip.id, owner.id);
+    expect(await levelOf()).toEqual([1, 0]);
+    await request(app).put(`/api/trips/${trip.id}/visibility`).set(as(owner.id)).send({ visibility: 'anonymous' });
+    expect(await levelOf()).toEqual([1, 1]);
+  });
+
   it('PUBTRIP-001 — the owner publishes and unpublishes; GET reports the state', async () => {
     const { owner, trip } = await seedPublicTrip();
     expect((await request(app).get(`/api/trips/${trip.id}/visibility`).set(as(owner.id))).body).toEqual({
