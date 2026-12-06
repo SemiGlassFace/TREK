@@ -38,6 +38,9 @@ vi.mock('../../src/db/database', async () => {
     INSERT INTO trip_public_visibility (trip_id, enabled_by) VALUES (1, 1);
     INSERT INTO trip_join_requests (trip_id, user_id, status) VALUES (1, 2, 'pending');
     UPDATE schema_version SET version = 246;
+    -- Upstream steps 83 and 177 fell on numbers the fork had counted: its installs never got these.
+    DROP TABLE IF EXISTS vacay_shares;
+    DROP TABLE IF EXISTS budget_category_order;
   `);
   return buildDbMock(db);
 });
@@ -46,6 +49,21 @@ describeLegacyUpgrade(
   { fixture: 'legacy-v244', version: 244, reseated: 0, nightOrderIndex: 3, id: 'FORKUP-244' },
   legacyDb,
   () => {
+    it('FORKUP-244-102: the two tables the fork numbering skipped are created, and the budget categories are seeded', async () => {
+      // test-sql-allow: schema introspection
+      const tables = legacyDb
+        .prepare("SELECT name FROM sqlite_master WHERE name IN ('vacay_shares', 'budget_category_order') ORDER BY name")
+        .all();
+      expect(tables).toEqual([{ name: 'budget_category_order' }, { name: 'vacay_shares' }]);
+      // test-sql-allow: schema introspection
+      const seeded = legacyDb.prepare('SELECT COUNT(*) AS n FROM budget_category_order').get() as { n: number };
+      // test-sql-allow: schema introspection
+      const wanted = legacyDb
+        .prepare('SELECT COUNT(*) AS n FROM (SELECT DISTINCT trip_id, category FROM budget_items)')
+        .get() as { n: number };
+      expect(seeded.n).toBe(wanted.n);
+    });
+
     it('FORKUP-244-101: the version was read as upstream 244; the published trip and the pending request come through', async () => {
       const orm = await createTestOrm(legacyDb);
       try {

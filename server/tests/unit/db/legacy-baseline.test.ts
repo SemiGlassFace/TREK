@@ -136,6 +136,8 @@ const UNNUMBERED = [
   'Migration20200101046680_a_signup_address_is_one_the_account_typed_in',
   // The fork's: public trips and their join requests (docs/fork-upgrade.md).
   'Migration20200101900100_public_trips_with_join_requests',
+  // The fork's: the two tables its older builds' numbering skipped (docs/fork-upgrade.md).
+  'Migration20200101900200_tables_a_fork_install_never_got',
 ];
 // The last step the positional runner ever had; planLegacyBaseline refuses a
 // schema_version past it.
