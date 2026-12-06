@@ -297,11 +297,16 @@ export function useTripMembers({ isOpen, tripId, onClose, onMembersChanged }: {
   const realMembers: ListedMember[] = data ? [{ ...data.owner, role: 'owner' }, ...data.members.filter(m => !m.is_guest)] : []
   const guests = data ? data.members.filter(m => m.is_guest) : []
 
+  const isCurrentOwner = !!data && data.owner?.id === user?.id
+  const canManageShare = can('share_manage', trip)
+
   return {
-    user, loading, realMembers, guests, allUsers, availableUsers,
-    isCurrentOwner: !!data && data.owner?.id === user?.id,
+    user, loading, realMembers, guests, allUsers, availableUsers, reload: loadMembers,
+    isCurrentOwner,
     canManageMembers: can('member_manage', trip),
-    canManageShare: can('share_manage', trip),
+    canManageShare,
+    // The owner reaches the Sharing area even without the share permission: it holds the public-trip switch.
+    canOpenSharing: canManageShare || isCurrentOwner,
     selectedUserId, setSelectedUserId, adding, add,
     transferringId, transfer, removingId, remove,
     newGuestName, setNewGuestName, addingGuest, addGuest,

@@ -14,6 +14,15 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 // is done with them, not about decoding a JPEG.
 vi.mock('exifr', () => ({ default: { parse: vi.fn() } }));
 
+// The service reads the file's first bytes before exifr sees them. The path here
+// is a stand-in, so the header read is answered with nothing; exifr is mocked anyway.
+vi.mock('node:fs', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('node:fs')>();
+  const open = async () => ({ read: async () => ({ bytesRead: 0 }), close: async () => undefined });
+  const promises = { ...actual.promises, open } as unknown as typeof actual.promises;
+  return { ...actual, promises, default: { ...actual, promises } };
+});
+
 // The storage layer's job here is only to hand the EXIF reader a real path;
 // materialization (local fast-path vs remote temp download) has its own tests.
 const storageStub = {

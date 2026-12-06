@@ -114,6 +114,8 @@ const SQL_STRING_MESSAGE =
 const RAW_SQL_HOMES = ['src/db/dialect/**', 'src/db/engine/**', 'src/db/migrations/**'];
 const RAW_SQL_LIFECYCLE_FILES = [
   'src/db/email-case-index.ts',
+  // The fork's version rewind, run on the raw connection before the baseline reads schema_version.
+  'src/db/fork-legacy-fixup.ts',
   'src/db/legacy-baseline.ts',
   'src/db/migration-utils.ts',
   'src/db/pre-migrate-snapshot.ts',

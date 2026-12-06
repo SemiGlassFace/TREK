@@ -73,6 +73,8 @@ export const SQLITE_ONLY: Readonly<Record<string, string>> = {
   'tests/integration/legacy-upgrade-v205.test.ts': LEGACY_UPGRADE,
   'tests/integration/legacy-upgrade-v242.test.ts': LEGACY_UPGRADE,
   'tests/integration/legacy-upgrade-v244.test.ts': LEGACY_UPGRADE,
+  // The fork's own upgrade path: the 4.3.3 fork build's SQLite file, read as upstream's 244 (docs/fork-upgrade.md).
+  'tests/integration/fork-upgrade-v244.test.ts': LEGACY_UPGRADE,
 };
 
 const SNAPSHOT_BASELINE_FILE = path.join(__dirname, 'snapshot-suites-baseline.json');

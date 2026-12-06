@@ -134,6 +134,8 @@ const UNNUMBERED = [
   'Migration20200101046660_a_journey_keeps_unsent_digests',
   'Migration20200101046670_south_dakota_keeps_its_own_country_code',
   'Migration20200101046680_a_signup_address_is_one_the_account_typed_in',
+  // The fork's: public trips and their join requests (docs/fork-upgrade.md).
+  'Migration20200101900100_public_trips_with_join_requests',
 ];
 // The last step the positional runner ever had; planLegacyBaseline refuses a
 // schema_version past it.

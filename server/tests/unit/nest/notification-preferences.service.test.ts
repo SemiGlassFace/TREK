@@ -160,7 +160,7 @@ describe('getPreferencesMatrix', () => {
     expect(event_types).toEqual(
       expect.arrayContaining(['journey_invite', 'journey_comment', 'journey_entry_published']),
     );
-    expect(event_types).toHaveLength(19);
+    expect(event_types).toHaveLength(22);
   });
 
   it('NPREF-005 — user scope excludes version_available for everyone including admins', async () => {
@@ -170,7 +170,7 @@ describe('getPreferencesMatrix', () => {
     expect(event_types).toEqual(
       expect.arrayContaining(['journey_invite', 'journey_comment', 'journey_entry_published']),
     );
-    expect(event_types).toHaveLength(19);
+    expect(event_types).toHaveLength(22);
   });
 
   it('NPREF-005b — admin scope returns the admin-scoped events', async () => {

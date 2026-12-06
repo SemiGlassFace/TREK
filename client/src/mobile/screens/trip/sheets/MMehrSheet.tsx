@@ -1,4 +1,4 @@
-import { Settings2, Sparkles } from 'lucide-react'
+import { Settings2, Sparkles, UserPlus, X } from 'lucide-react'
 import { useState } from 'react'
 import MSheet from '../../../components/MSheet'
 import MMenuRow from '../../../components/MMenuRow'
@@ -22,6 +22,11 @@ export default function MMehrSheet({ planner, shell }: MTripSheetsProps) {
   const wide = useIsWide()
   const docked = dockTabIds(new Set(mobileTabs.map(tab => tab.id)))
   const overflowTabs = wide ? [] : mobileTabs.filter(tab => !docked.has(tab.id))
+
+  // A visitor of someone else's public trip has no roster to manage: their one action is
+  // asking the owner to add them, or taking that request back.
+  const join = planner.tripJoin
+  const pending = join.joinStatus === 'pending'
 
   return (
     <MSheet open={open} covered={!open} onClose={shell.closeSheet} variant="bottom" dimTransparent wideWidth="compact" wideAnchor="rail-foot" ariaLabel={t('mobileTrip.more')}>
@@ -52,12 +57,24 @@ export default function MMehrSheet({ planner, shell }: MTripSheetsProps) {
             }}
           />
         )}
-        <MMenuRow
-          icon={Settings2}
-          label={t('trip.settings.title')}
-          disabled={!open}
-          onClick={() => shell.openSheet('members')}
-        />
+        {join.readOnly ? (
+          <MMenuRow
+            icon={pending ? X : UserPlus}
+            label={pending ? t('trips.joinRequests.cancel') : t('trips.joinRequests.request')}
+            disabled={!open}
+            onClick={() => {
+              shell.closeSheet()
+              void (pending ? join.cancelJoin() : join.requestJoin())
+            }}
+          />
+        ) : (
+          <MMenuRow
+            icon={Settings2}
+            label={t('trip.settings.title')}
+            disabled={!open}
+            onClick={() => shell.openSheet('members')}
+          />
+        )}
       </div>
     </MSheet>
   )

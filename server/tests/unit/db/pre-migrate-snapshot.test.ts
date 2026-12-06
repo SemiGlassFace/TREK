@@ -73,7 +73,8 @@ const snapshotsIn = () =>
     .sort();
 
 beforeEach(async () => {
-  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'trek-premigrate-'));
+  // realpath: on macOS os.tmpdir() is /var/... and the code resolves it to /private/var/...
+  dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'trek-premigrate-')));
   dbFile = path.join(dir, 'travel.db');
   orm = await ormFor(dbFile);
   vi.spyOn(console, 'log').mockImplementation(() => {});

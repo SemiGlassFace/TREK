@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react'
 import {
   Archive, ArchiveRestore, ArrowRight, Bell, CalendarDays, CalendarPlus, Copy,
-  Check, ChevronDown, LayoutGrid, List, MapPin, MoreHorizontal, Pencil, Plus, RefreshCw, Sparkles, Tag, Trash2, Users,
+  Check, ChevronDown, LayoutGrid, List, MapPin, MoreHorizontal, Pencil, Plus, RefreshCw, Sparkles, Tag, Trash2, UserPlus, Users, X,
 } from 'lucide-react'
 import { useTranslation } from '../../../i18n'
 import { useDashboard } from '../../../pages/dashboard/useDashboard'
 import {
-  type DashboardTrip, MS_PER_DAY, daysUntil, fullDate, getTripStatus,
+  type DashboardTrip, MS_PER_DAY, daysUntil, fullDate, getTripStatus, isReadOnlyTrip,
 } from '../../../pages/dashboard/dashboardModel'
 import { useAuthStore } from '../../../store/authStore'
 import { useInAppNotificationStore } from '../../../store/inAppNotificationStore'
@@ -66,6 +66,7 @@ export default function MDashboard(): React.ReactElement {
     showForm, setShowForm, editingTrip, setEditingTrip,
     deleteTrip, setDeleteTrip, copyTrip, setCopyTrip, applyCoverUpdate,
     handleCreate, handleUpdate, confirmDelete, handleArchive, handleUnarchive, confirmCopy,
+    handleRequestJoin, handleCancelJoin,
   } = useDashboard()
 
   const user = useAuthStore(s => s.user)
@@ -107,6 +108,12 @@ export default function MDashboard(): React.ReactElement {
   const isArchivedFilter = tripFilter === 'archive'
 
   const actionsFor = (trip: DashboardTrip): CardAction[] => {
+    // Someone else's public trip: the only thing to do is ask to join, or take that back.
+    if (isReadOnlyTrip(trip)) {
+      return trip.join_request_status === 'pending'
+        ? [{ key: 'cancel-join', label: t('trips.joinRequests.cancel'), icon: <X size={15} strokeWidth={2.1} />, onClick: () => void handleCancelJoin(trip) }]
+        : [{ key: 'join', label: t('trips.joinRequests.request'), icon: <UserPlus size={15} strokeWidth={2.1} />, onClick: () => void handleRequestJoin(trip) }]
+    }
     if (isArchivedFilter) {
       return [
         { key: 'copy', label: t('dashboard.aria.duplicate'), icon: <Copy size={15} strokeWidth={2.1} />, onClick: () => setCopyTrip(trip) },
