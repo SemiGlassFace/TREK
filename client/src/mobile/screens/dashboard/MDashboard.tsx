@@ -507,7 +507,8 @@ function SpotlightPill({ icon, label }: { icon: React.ReactElement; label: strin
 }
 
 // ── Trip cards ───────────────────────────────────────────────────────────────
-const COVER_BADGE_CLS = 'flex h-[34px] w-[34px] items-center justify-center rounded-full border border-white/25 bg-[color:var(--overlay)] text-white backdrop-blur-[8px]'
+const COVER_GLASS_CLS = 'rounded-full border border-white/25 bg-[color:var(--overlay)] text-white backdrop-blur-[8px]'
+const COVER_BADGE_CLS = `flex h-[34px] w-[34px] items-center justify-center ${COVER_GLASS_CLS}`
 
 /** Who sees the trip and its photo album, beside the cover's menu button. */
 function CoverTripBadges({ trip }: { trip: DashboardTrip }): React.ReactElement {
@@ -530,7 +531,7 @@ function CoverMenuButton({ onOpen }: { onOpen?: () => void }): React.ReactElemen
       onKeyDown={e => e.stopPropagation()}
       // A dark ground, not a white veil: over a bright sky the veil and its white
       // icon disappeared together.
-      className="m-round-control absolute end-2 top-2 grid size-11 place-items-center rounded-full border border-white/25 bg-[color:var(--overlay)] text-white backdrop-blur-[8px]"
+      className={`m-round-control absolute end-2 top-2 grid size-11 place-items-center ${COVER_GLASS_CLS}`}
     >
       <MoreHorizontal size={20} aria-hidden />
     </button>

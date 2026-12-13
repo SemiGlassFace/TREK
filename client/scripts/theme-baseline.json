@@ -228,7 +228,6 @@
   "mobile/screens/trip/tabs/tabChrome.tsx": 3,
   "mobile/screens/vacay/MVacay.tsx": 1,
   "mobile/screens/vacay/vacayDayModel.ts": 1,
-  "pages/DashboardPage.tsx": 1,
   "pages/FilesPage.tsx": 11,
   "pages/ForgotPasswordPage.tsx": 18,
   "pages/HelpPage.tsx": 21,

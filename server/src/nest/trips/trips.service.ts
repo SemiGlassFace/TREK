@@ -436,7 +436,8 @@ export class TripsService {
     const trip = await this.tripsRepo.findRaw(tripId); // TP24
     if (!trip) throw new NotFoundError('Trip not found');
 
-    const { title, description, currency, is_archived, cover_image, cover_position, album_url, reminder_days, costs_mode } = data;
+    const { title, description, currency, is_archived, cover_image, reminder_days, costs_mode } = data;
+    const { cover_position = trip.cover_position, album_url = trip.album_url } = data;
     const { add_tags, remove_tags, date_shift_mode, ...details } = data;
     const patchTags = !!(add_tags?.length || remove_tags?.length);
     const onlyPatchingTags = patchTags && Object.values(details).every(value => value === undefined);
@@ -448,10 +449,6 @@ export class TripsService {
     const newCurrency = currency || trip.currency;
     const newArchived = is_archived !== undefined ? (is_archived ? 1 : 0) : trip.is_archived;
     const newCover = cover_image !== undefined ? cover_image : trip.cover_image;
-    // Where the cover is cropped (fork): null clears it back to centred, left out keeps it.
-    const newCoverPosition = cover_position !== undefined ? cover_position : trip.cover_position;
-    // The photo album link (fork): sent as null/'' clears it, left out keeps it.
-    const newAlbum = album_url !== undefined ? album_url : trip.album_url;
     // A stored trip is read as one of the two modes the column allows.
     const storedCostsMode = trip.costs_mode === TripsCostsMode.TOTALS ? TripsCostsMode.TOTALS : TripsCostsMode.SPLIT;
     const newCostsMode = costs_mode ?? storedCostsMode;
@@ -490,8 +487,8 @@ export class TripsService {
         // silently un-nulling a column the caller never asked to change.
         is_archived: newArchived,
         cover_image: newCover ?? null,
-        cover_position: newCoverPosition ?? null,
-        album_url: newAlbum ?? null,
+        cover_position: cover_position ?? null,
+        album_url: album_url ?? null,
         reminder_days: newReminder,
         costs_mode: newCostsMode,
       });

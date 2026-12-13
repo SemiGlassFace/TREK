@@ -5,6 +5,7 @@ import { AtlasStats } from '../components/Dashboard/AtlasStats';
 import EmptyState from '../components/shared/EmptyState';
 import { TripCardSkeleton } from '../components/shared/Skeleton';
 import '../styles/dashboard.css';
+import '../styles/publicStart.css';
 import { useAnonymousDashboard } from './anonymous/useAnonymousDashboard';
 
 const HEADING = 'm-0 text-title font-semibold text-content';

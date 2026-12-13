@@ -92,7 +92,13 @@ import { Module } from '@nestjs/common';
       AppSettings,
     ]),
   ],
-  controllers: [AtlasController, AtlasMeshController, TravelStatsController, PublicStatsController, AnonymousStatsController],
+  controllers: [
+    AtlasController,
+    AtlasMeshController,
+    TravelStatsController,
+    PublicStatsController,
+    AnonymousStatsController,
+  ],
   providers: [
     AtlasFlightsService,
     AtlasGlobeMcp,

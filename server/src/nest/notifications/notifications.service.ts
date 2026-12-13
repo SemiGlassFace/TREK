@@ -22,6 +22,7 @@ import { NotificationPreferencesService, type PreferencesMatrix } from './notifi
 import { NtfyService, type NtfyConfig } from './transports/ntfy.service';
 import { WebPushService } from './transports/web-push.service';
 import { WebhookService } from './transports/webhook.service';
+import { TRIP_JOIN_NOTIFICATIONS } from './trip-join-notifications';
 import { InjectRepository } from '@mikro-orm/nestjs';
 import { Injectable } from '@nestjs/common';
 import type { ChannelTestResult } from '@trek/shared';
@@ -111,7 +112,7 @@ function withSender(row: NotificationJoinRow): NotificationRow {
 
 // ── Event config map ───────────────────────────────────────────────────────
 
-interface EventNotifConfig {
+export interface EventNotifConfig {
   inAppType: 'simple' | 'navigate';
   titleKey: string;
   textKey: string | ((params: Record<string, string>) => string);
@@ -345,27 +346,7 @@ const EVENT_NOTIFICATION_CONFIG: Record<string, EventNotifConfig> = {
     textKey: 'notifications.synologySessionCleared.text',
     navigateTarget: () => null,
   },
-  // Public trips: the owner is asked (boolean, with accept/reject callbacks supplied
-  // by the sender), the requester is told the outcome.
-  trip_join_request: {
-    inAppType: 'simple',
-    titleKey: 'notif.trip_join_request.title',
-    textKey: 'notif.trip_join_request.text',
-    navigateTarget: (p) => (p.tripId ? `/trips/${p.tripId}` : null),
-  },
-  trip_join_accepted: {
-    inAppType: 'navigate',
-    titleKey: 'notif.trip_join_accepted.title',
-    textKey: 'notif.trip_join_accepted.text',
-    navigateTextKey: 'notif.action.view_trip',
-    navigateTarget: (p) => (p.tripId ? `/trips/${p.tripId}` : null),
-  },
-  trip_join_rejected: {
-    inAppType: 'simple',
-    titleKey: 'notif.trip_join_rejected.title',
-    textKey: 'notif.trip_join_rejected.text',
-    navigateTarget: () => null,
-  },
+  ...TRIP_JOIN_NOTIFICATIONS,
 };
 
 // ── Fallback config for unknown event types ────────────────────────────────

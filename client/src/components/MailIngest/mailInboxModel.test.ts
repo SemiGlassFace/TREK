@@ -3,7 +3,7 @@ import type { MailIngestInboxEntry } from '@trek/shared';
 import { MAIL_INGEST_REASONS } from '@trek/shared';
 import { describe, expect, it } from 'vitest';
 
-import { actionsOf, canUndo, entryDates, entryTitle, reasonText } from './mailInboxModel';
+import { actionsOf, canUndo, entryDates, entryTitle, newestFirst, reasonText } from './mailInboxModel';
 
 function entry(
   over: Partial<MailIngestInboxEntry> = {},
@@ -87,5 +87,12 @@ describe('mailInboxModel', () => {
     expect(canUndo({ resolution: 'auto_applied', undo_until: '2026-06-08T00:00:00Z' }, now)).toBe(true);
     expect(canUndo({ resolution: 'auto_applied', undo_until: '2026-06-01T00:00:00Z' }, now)).toBe(false);
     expect(canUndo({ resolution: 'pending', undo_until: '2026-06-08T00:00:00Z' }, now)).toBe(false);
+  });
+});
+
+describe('newestFirst', () => {
+  it('orders by start date, latest first, and puts undated trips last', () => {
+    const trips = [{ start_date: '2014-06-17' }, { start_date: null }, { start_date: '2019-07-04' }];
+    expect(newestFirst(trips).map((trip) => trip.start_date)).toEqual(['2019-07-04', '2014-06-17', null]);
   });
 });

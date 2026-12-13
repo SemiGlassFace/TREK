@@ -97,3 +97,8 @@ export function canUndo(entry: { undo_until: string | null; resolution: string }
     Date.parse(entry.undo_until) > now
   );
 }
+
+/** The trips the picker offers, latest start first; a trip without dates goes last. */
+export function newestFirst<T extends { start_date: string | null }>(trips: T[]): T[] {
+  return [...trips].sort((a, b) => (b.start_date ?? '').localeCompare(a.start_date ?? ''));
+}

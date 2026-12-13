@@ -8,7 +8,7 @@ import { mailIngestRepo } from '../../repo/mailIngestRepo';
 import { tripRepo } from '../../repo/tripRepo';
 import { useMailIngestStore } from '../../store/mailIngestStore';
 import { useToast } from '../shared/Toast';
-import { actionsOf, type InboxAction } from './mailInboxModel';
+import { actionsOf, newestFirst, type InboxAction } from './mailInboxModel';
 import { closeMailInbox, useMailInboxOpen } from './mailInboxOpener';
 
 export interface InboxTrip {
@@ -58,12 +58,14 @@ export function useMailInbox() {
       .list()
       .then(({ trips: active }) =>
         setTrips(
-          active.map(({ id, title, start_date, end_date }) => ({
-            id,
-            title,
-            start_date: start_date ?? null,
-            end_date: end_date ?? null,
-          }))
+          newestFirst(
+            active.map(({ id, title, start_date, end_date }) => ({
+              id,
+              title,
+              start_date: start_date ?? null,
+              end_date: end_date ?? null,
+            }))
+          )
         )
       )
       .catch(() => setTrips([]));

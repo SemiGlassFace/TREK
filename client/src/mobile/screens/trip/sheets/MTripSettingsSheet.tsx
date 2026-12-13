@@ -249,7 +249,7 @@ function PublicTripSection({ tripId }: { tripId: number }) {
         type="button"
         onClick={() => void pub.toggle()}
         disabled={pub.busy}
-        className={`${PRIMARY} justify-center`}
+        className={`${PRIMARY_ACTION} justify-center`}
       >
         {pub.isPublic ? <EyeOff size={14} strokeWidth={2.2} /> : <Eye size={14} strokeWidth={2.2} />}{' '}
         {pub.isPublic ? t('trips.public.makePrivate') : t('trips.public.makePublic')}
@@ -259,7 +259,7 @@ function PublicTripSection({ tripId }: { tripId: number }) {
           type="button"
           onClick={() => void pub.toggleAnonymous()}
           disabled={pub.busy}
-          className={`${PRIMARY} mt-2 justify-center`}
+          className={`${PRIMARY_ACTION} mt-2 justify-center`}
         >
           <Globe size={14} strokeWidth={2.2} />{' '}
           {pub.visibility === 'anonymous' ? t('trips.public.makeSignedIn') : t('trips.public.makeAnonymous')}

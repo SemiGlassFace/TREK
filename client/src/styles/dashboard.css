@@ -908,30 +908,3 @@
 /* A figure's line while the stats load: its real text, invisible under the
    shimmer, so it wraps as the loaded line will and the cards keep their height (#3009). */
 .trek-dash .atlas-card .delta .delta-pending { color: transparent; border-radius: 4px; }
-
-/* The visitor's start page: the same tiles between the two trip sections, all four on a phone too. */
-.trek-dash .atlas.atlas-public {
-  margin: 28px 0 8px;
-}
-@media (max-width: 720px) {
-  .trek-dash .atlas.atlas-public {
-    grid-template-columns: 1fr 1fr;
-  }
-  .trek-dash .atlas.atlas-public .atlas-card.passport,
-  .trek-dash .atlas.atlas-public .atlas-card:last-child {
-    display: block;
-  }
-  .trek-dash .atlas.atlas-public .atlas-card {
-    padding: 16px;
-  }
-}
-
-/* The start page for visitors keeps its top bar in view while the trips scroll under it. */
-.trek-dash .public-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  margin: -4px -12px 0;
-  padding: max(8px, env(safe-area-inset-top)) 12px 8px;
-  background: var(--bg);
-}
