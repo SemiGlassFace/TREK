@@ -476,5 +476,10 @@ export const collabTrip: CaseGroup = {
       args: noArgs,
       first: { tool: 'enable_all_trips_calendar_feed', args: noArgs },
     },
+    {
+      tool: 'set_trip_visibility',
+      reason: 'Who may see the trip is read on open; PUT /api/trips/:id/visibility broadcasts nothing either.',
+      args: (s) => ({ tripId: s.trip.id, visibility: 'public' }),
+    },
   ],
 };
