@@ -28,12 +28,15 @@ function retrySelectedEngine(next: Settings[keyof Settings]) {
   if (next === 'mapbox-gl' || next === 'maplibre-gl') clearGlEngineFailure(next)
 }
 
+export const GUEST_DARK_MODE_KEY = 'trek_guest_dark_mode'
+
 interface SettingsState {
   settings: Settings
   isLoaded: boolean
 
   loadSettings: () => Promise<void>
   updateSetting: (key: keyof Settings, value: Settings[keyof Settings]) => Promise<void>
+  setDarkModeLocal: (dark: boolean) => void
   setLanguageLocal: (lang: string) => void
   setLanguageTransient: (lang: string) => void
   updateSettings: (settingsObj: Partial<Settings>) => Promise<void>
@@ -237,6 +240,12 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
       console.error('Failed to save setting:', err)
       throw new Error(getApiErrorMessage(err, 'Error saving setting'))
     }
+  },
+
+  // A visitor without a session has no account to save to; the choice stays on this device.
+  setDarkModeLocal: (dark: boolean) => {
+    localStorage.setItem(GUEST_DARK_MODE_KEY, dark ? 'dark' : 'light')
+    set((state) => ({ settings: { ...state.settings, dark_mode: dark ? 'dark' : 'light' } }))
   },
 
   setLanguageLocal: (lang: string) => {

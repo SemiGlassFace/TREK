@@ -8,12 +8,12 @@ import CopyTripDialog from '../components/shared/CopyTripDialog'
 import CustomSelect from '../components/shared/CustomSelect'
 import PlaceAvatar from '../components/shared/PlaceAvatar'
 import EmptyState from '../components/shared/EmptyState'
-import { Skeleton, SpotlightSkeleton, TripCardSkeleton } from '../components/shared/Skeleton'
+import { SpotlightSkeleton, TripCardSkeleton } from '../components/shared/Skeleton'
 import MobileTopBar from '../components/Layout/MobileTopBar'
 import HelpAnchor from '../components/Help/HelpAnchor'
 import { useDashboard } from './dashboard/useDashboard'
 import {
-  type DashboardTrip, type HeroBundle, type TravelStats, type UpcomingReservation,
+  type DashboardTrip, type HeroBundle, type UpcomingReservation,
   MOMENT_LABEL, MS_PER_DAY, daysUntil, fullDate, getTripStatus, isReadOnlyTrip, upcomingKey,
 } from './dashboard/dashboardModel'
 import {
@@ -37,7 +37,7 @@ import type { TripCardBadge } from '../api/client'
 import { usePluginStore } from '../store/pluginStore'
 import { coverPositionStyle } from '../utils/coverPosition'
 import { formatTime, splitReservationDateTime } from '../utils/formatters'
-import { convertDistance, getDistanceUnitLabel } from '../utils/units'
+import { AtlasStats } from '../components/Dashboard/AtlasStats'
 import { useSettingsStore } from '../store/settingsStore'
 import { useAddonStore } from '../store/addonStore'
 import { normalizeAppearance } from '@trek/shared'
@@ -128,6 +128,7 @@ function DashboardPageDesktop(): React.ReactElement {
   // component — DashboardPage routes them to MDashboard — so only the desktop set applies.
   const appearanceCfg = useSettingsStore(s => s.settings.appearance)
   const dashCfg = normalizeAppearance(appearanceCfg).dashboard
+  const distanceUnit = useSettingsStore(s => s.settings.distance_unit)
   const sideWidgets = dashCfg.desktop
   const showCurrency = sideWidgets.currency
   const showTimezones = sideWidgets.timezones
@@ -183,7 +184,7 @@ function DashboardPageDesktop(): React.ReactElement {
               />
             )}
 
-            <AtlasStats stats={stats} />
+            <AtlasStats stats={stats} distanceUnit={distanceUnit} desktop={dashCfg.desktop} mobile={dashCfg.mobile} />
 
             <section>
               <div className="sec-head">
@@ -497,115 +498,6 @@ function BoardingPassHero({ trip, bundle, locale, onOpen, onEdit, onCopy, onArch
 }
 
 // ── Atlas / stats row ────────────────────────────────────────────────────────
-function formatCompactDistance(value: number): string {
-  const safeValue = Number.isFinite(value) ? Math.max(0, value) : 0
-  // String() keeps a '.' decimal regardless of locale (no "1,5k" in non-English UIs).
-  if (safeValue >= 1000) {
-    return `${String(Math.round(safeValue / 100) / 10)}k`
-  }
-  const rounded = Math.round(safeValue * 10) / 10
-  if (safeValue > 0 && rounded === 0) return '<0.1'
-  return String(rounded)
-}
-
-function AtlasStats({ stats }: { stats: TravelStats | null }): React.ReactElement | null {
-  const { t } = useTranslation()
-  const distanceUnit = useSettingsStore(s => s.settings.distance_unit) || 'metric'
-  const appearance = useSettingsStore(s => s.settings.appearance)
-  const dash = normalizeAppearance(appearance).dashboard
-
-  // Widget visibility — this row only ever renders on the desktop page.
-  const showAtlas = dash.desktop.atlas
-  const showTrips = dash.desktop.tripsTotal
-  const showDays = dash.desktop.daysTraveled
-  const showDistance = dash.desktop.distanceFlown
-  if (!showAtlas && !showTrips && !showDays && !showDistance) return null
-
-  // Reflow: the grid spreads the visible tiles to full width (the passport stays
-  // proportionally wider). Set as CSS vars so the responsive media queries still win.
-  const atlasTemplate =
-    [dash.desktop.atlas && '1.5fr', dash.desktop.tripsTotal && '1fr', dash.desktop.daysTraveled && '1fr', dash.desktop.distanceFlown && '1fr']
-      .filter(Boolean).join(' ') || '1fr'
-  const atlasTemplateM =
-    [dash.mobile.tripsTotal && '1fr', dash.mobile.daysTraveled && '1fr'].filter(Boolean).join(' ') || '1fr'
-
-  // stats stays null until travelStats() answers, and that call carries no loading
-  // flag of its own, so every tile below used to render its zero fallback in the
-  // meantime. On a slow connection that reads as "no trips", which is the whole of
-  // #2115. A dash placeholder says "not yet" where a 0 says "none".
-  const statsPending = stats === null
-  const countries = stats?.countries || []
-  const distanceKm = stats?.totalDistanceKm || 0
-  const distance = convertDistance(distanceKm, distanceUnit)
-  const distanceText = formatCompactDistance(distance)
-  const equatorDistance = convertDistance(40075, distanceUnit)
-  const equatorTimes = (distance / equatorDistance).toFixed(2)
-  const distanceLabel = getDistanceUnitLabel(distanceUnit)
-
-  return (
-    <section className="atlas" style={{ '--atlas-template': atlasTemplate, '--atlas-template-m': atlasTemplateM } as React.CSSProperties}>
-      {showAtlas && (
-        <div className="atlas-card passport">
-          <div className="label">{t('dashboard.atlas.countriesVisited')}</div>
-          <div className="value mono">
-            {statsPending ? <Skeleton width={44} height={30} radius={6} /> : countries.length}
-            {' '}<span className="unit text-[oklch(1_0_0_/_.55)]">{t('dashboard.atlas.ofTotal', { total: 195 })}</span>
-          </div>
-          <div className="passport-flags">
-            {countries.slice(0, 5).map((c, i) => (
-              <span key={i} className="flag" title={c}>
-                <img src={`https://flagcdn.com/w40/${c.toLowerCase()}.png`} alt={c} loading="lazy" />
-              </span>
-            ))}
-            {countries.length > 5 && <span className="flag more">+{countries.length - 5}</span>}
-          </div>
-          <div className="delta" />
-        </div>
-      )}
-
-      {showTrips && (
-        <div className="atlas-card">
-          <div className="label">{t('dashboard.atlas.tripsTotal')}</div>
-          <div className="value mono">{statsPending ? <Skeleton width={44} height={30} radius={6} /> : stats.totalTrips ?? 0}</div>
-          <div className="delta">{statsPending ? <span className="trek-skeleton delta-pending">{t('dashboard.atlas.placesMapped', { count: 0 })}</span> : t('dashboard.atlas.placesMapped', { count: stats.totalPlaces ?? 0 })}</div>
-          <svg className="spark" width="80" height="36" viewBox="0 0 80 36">
-            <polyline points="0,30 12,26 22,28 32,18 44,22 56,10 68,14 80,4" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </div>
-      )}
-
-      {showDays && (
-        <div className="atlas-card">
-          <div className="label">{t('dashboard.atlas.daysTraveled')}</div>
-          <div className="value mono">
-            {statsPending ? <Skeleton width={44} height={30} radius={6} /> : stats.totalDays ?? 0}
-            {' '}<span className="unit">{t('dashboard.atlas.daysUnit')}</span>
-          </div>
-          <div className="delta">{t('dashboard.atlas.acrossAllTrips')}</div>
-          <svg className="spark" width="80" height="36" viewBox="0 0 80 36">
-            <path d="M0 30 Q10 24 20 26 T40 20 T60 14 T80 10" fill="none" strokeWidth="2" strokeLinecap="round" />
-          </svg>
-        </div>
-      )}
-
-      {showDistance && (
-        <div className="atlas-card">
-          <div className="label">{t('dashboard.atlas.distanceFlown')}</div>
-          <div className="value mono">
-            {statsPending ? <Skeleton width={60} height={30} radius={6} /> : distanceText}
-            {' '}<span className="unit">{distanceLabel}</span>
-          </div>
-          <div className="delta">{statsPending ? <span className="trek-skeleton delta-pending">{t('dashboard.atlas.aroundEquator', { count: '0.00' })}</span> : t('dashboard.atlas.aroundEquator', { count: equatorTimes })}</div>
-          <svg className="spark" width="80" height="36" viewBox="0 0 80 36">
-            <circle cx="40" cy="18" r="14" fill="none" stroke="oklch(0.88 0.01 70)" strokeWidth="2" />
-            <circle cx="40" cy="18" r="14" fill="none" strokeWidth="2" strokeDasharray="58 88" strokeLinecap="round" transform="rotate(-90 40 18)" />
-          </svg>
-        </div>
-      )}
-    </section>
-  )
-}
-
 // ── Trip card ────────────────────────────────────────────────────────────────
 function TripCard({ trip, locale, badges, matchedPlaces, onOpen, onEdit, onCopy, onArchive, onDelete, onRequestJoin, onCancelJoin }: {
   trip: DashboardTrip; locale: string; badges?: TripCardBadge[]; onOpen: () => void

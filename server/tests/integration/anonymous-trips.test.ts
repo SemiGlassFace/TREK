@@ -4,6 +4,7 @@
  * public link when there is one. Most cases are negatives: what must not leak.
  */
 import { buildApp } from '../../src/bootstrap';
+import { ANONYMOUS_STATS_PER_MINUTE } from '../../src/nest/atlas/anonymous-stats.controller';
 import { authCookie } from '../helpers/auth';
 import type { FactoryOrm } from '../helpers/factories/context';
 import { makeShareToken, makeTrip } from '../helpers/factories/trips';
@@ -169,5 +170,33 @@ describe('ANONTRIP the visitor list', () => {
     const statuses = await Promise.all(urls.map(async (url) => (await request(app).get(url)).status));
     expect(statuses).toEqual([401, 401, 401]);
     expect((await request(app).post(`/api/trips/${trip.id}/join-request`)).status).toBe(401);
+  });
+});
+
+describe('ANONTRIP the totals', () => {
+  it('ANONTRIP-020 are those of the account with the most open trips, private trips counted', async () => {
+    const { user: owner } = await makeUser(orm);
+    const opened = await Promise.all(Array.from({ length: 12 }, () => makeTrip(orm, owner.id, PAST)));
+    await makeTrip(orm, owner.id, PAST);
+    await opened.reduce(async (before, trip) => {
+      await before;
+      await setVisibility(trip.id, owner.id, { visibility: 'anonymous' });
+    }, Promise.resolve());
+    const { stats } = (await request(app).get('/api/anonymous-trips/stats')).body;
+    expect(stats.totalTrips).toBe(13);
+    expect(Object.keys(stats).sort()).toEqual([
+      'countries',
+      'totalDays',
+      'totalDistanceKm',
+      'totalPlaces',
+      'totalTrips',
+    ]);
+  });
+
+  it('ANONTRIP-021 refuses a visitor who asks too often', async () => {
+    const statuses = await Promise.all(
+      Array.from({ length: ANONYMOUS_STATS_PER_MINUTE + 1 }, () => request(app).get('/api/anonymous-trips/stats')),
+    );
+    expect(statuses.map((res) => res.status)).toContain(429);
   });
 });

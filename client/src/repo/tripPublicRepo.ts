@@ -1,5 +1,6 @@
 import {
   anonymousTripListResponseSchema,
+  anonymousTripStatsResponseSchema,
   tripJoinRequestListResponseSchema,
   tripVisibilityResponseSchema,
   type TripVisibilityLevel,
@@ -27,6 +28,11 @@ export const tripPublicRepo = {
   async listAnonymous() {
     const { data } = await apiClient.get('/anonymous-trips');
     return anonymousTripListResponseSchema.parse(data).trips;
+  },
+
+  async anonymousStats() {
+    const { data } = await apiClient.get('/anonymous-trips/stats');
+    return anonymousTripStatsResponseSchema.parse(data).stats;
   },
 
   async requestJoin(tripId: number | string) {

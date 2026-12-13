@@ -12,11 +12,13 @@ import { PluginGuardsModule } from '../../nest-rpc/plugin-guards.module';
 import { AddonsModule } from '../addons/addons.module';
 import { UserLookupModule } from '../auth-core/user-lookup.module';
 import { RateLimitModule } from '../common/rate-limit.module';
+import { PermissionsModule } from '../permissions/permissions.module';
 import { ApiTokenGuard } from '../public-api/api-token.guard';
 import { RealtimeModule } from '../realtime/realtime.module';
 import { SchedulingModule } from '../scheduling/scheduling.module';
 import { SettingsModule } from '../settings/settings.module';
 import { TokensModule } from '../tokens/tokens.module';
+import { AnonymousStatsController } from './anonymous-stats.controller';
 import { AtlasFlightsService } from './atlas-flights.service';
 import { AtlasGlobeMcp } from './atlas-globe.mcp';
 import { AtlasMeshController } from './atlas-mesh.controller';
@@ -70,6 +72,7 @@ import { Module } from '@nestjs/common';
   imports: [
     PluginGuardsModule,
     SettingsModule,
+    PermissionsModule,
     AddonsModule,
     TokensModule,
     RateLimitModule,
@@ -89,7 +92,7 @@ import { Module } from '@nestjs/common';
       AppSettings,
     ]),
   ],
-  controllers: [AtlasController, AtlasMeshController, TravelStatsController, PublicStatsController],
+  controllers: [AtlasController, AtlasMeshController, TravelStatsController, PublicStatsController, AnonymousStatsController],
   providers: [
     AtlasFlightsService,
     AtlasGlobeMcp,

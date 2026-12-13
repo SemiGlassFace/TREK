@@ -177,6 +177,22 @@ export class TripPublicVisibilityRepository extends TrekRepository<TripPublicVis
       .execute()) as AnonymousTripRow[];
   }
 
+  /** The account whose figures the start page shows: the owner of the most anonymous, unarchived trips. */
+  async findAnonymousStatsOwner(): Promise<number | null> {
+    const row = await this.kysely<Pick<DB, 'trips' | 'trip_public_visibility'>>()
+      .selectFrom('trip_public_visibility as pv')
+      .innerJoin('trips as t', 't.id', 'pv.trip_id')
+      .select('t.user_id')
+      .where('pv.anonymous', '=', 1)
+      .where((eb) => eb.or([eb('t.is_archived', '=', 0), eb('t.is_archived', 'is', null)]))
+      .groupBy('t.user_id')
+      .orderBy((eb) => eb.fn.countAll(), 'desc')
+      .orderBy('t.user_id', 'asc')
+      .limit(1)
+      .executeTakeFirst();
+    return row?.user_id ?? null;
+  }
+
   async unpublish(trip_id: number): Promise<void> {
     await this.nativeDelete({ trip: trip_id });
   }

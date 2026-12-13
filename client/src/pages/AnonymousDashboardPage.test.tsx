@@ -26,7 +26,12 @@ const tile = (over: Record<string, unknown>) => ({
   finished: true,
   ...over,
 });
-const serve = (trips: unknown[]) => server.use(http.get('/api/anonymous-trips', () => HttpResponse.json({ trips })));
+const STATS = { countries: ['PL', 'ES'], totalTrips: 186, totalDays: 995, totalPlaces: 986, totalDistanceKm: 279400 };
+const serve = (trips: unknown[], stats: typeof STATS | null = null) =>
+  server.use(
+    http.get('/api/anonymous-trips', () => HttpResponse.json({ trips })),
+    http.get('/api/anonymous-trips/stats', () => HttpResponse.json({ stats }))
+  );
 
 // FE-PAGE-ANON-001 onwards
 
@@ -99,5 +104,35 @@ describe('AnonymousDashboardPage', () => {
     expect(screen.getAllByRole('region')).toHaveLength(1);
     expect(screen.queryByRole('separator')).not.toBeInTheDocument();
     expect(document.querySelector('hr')).not.toBeInTheDocument();
+  });
+
+  it('FE-PAGE-ANON-006: the totals stand between the trips to come and the finished ones', async () => {
+    serve(
+      [
+        tile({ id: 1, title: 'Lapland', start_date: '2999-01-01', end_date: '2999-01-03', finished: false }),
+        tile({ id: 2, title: 'Iceland' }),
+      ],
+      STATS
+    );
+    render(<AnonymousDashboardPage />);
+    const total = await screen.findByText('186');
+    const after = Node.DOCUMENT_POSITION_FOLLOWING;
+    expect(screen.getByRole('region', { name: 'Planned' }).compareDocumentPosition(total) & after).toBeTruthy();
+    expect(total.compareDocumentPosition(screen.getByRole('region', { name: 'Completed' })) & after).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'My Trips' })).toBeInTheDocument();
+    expect(screen.getByAltText('TREK')).toHaveAttribute('src', '/logo-dark.svg');
+  });
+
+  it('FE-PAGE-ANON-007: the theme button switches and remembers the choice', async () => {
+    serve([]);
+    render(<AnonymousDashboardPage />);
+    await userEvent.click(await screen.findByRole('button', { name: /dark mode/i }));
+    expect(localStorage.getItem('trek_guest_dark_mode')).toBe('dark');
+    // App turns the setting into the .dark class; the page follows the class.
+    document.documentElement.classList.add('dark');
+    await waitFor(() => expect(screen.getByAltText('TREK')).toHaveAttribute('src', '/logo-light.svg'));
+    await userEvent.click(screen.getByRole('button', { name: /light mode/i }));
+    expect(localStorage.getItem('trek_guest_dark_mode')).toBe('light');
+    document.documentElement.classList.remove('dark');
   });
 });

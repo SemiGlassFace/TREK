@@ -31,6 +31,10 @@ export class PublicTripAccessService {
     return this.visibility.listAnonymousTrips(now);
   }
 
+  findAnonymousStatsOwner(): Promise<number | null> {
+    return this.visibility.findAnonymousStatsOwner();
+  }
+
   unpublish(tripId: number) {
     return this.visibility.unpublish(tripId);
   }

@@ -335,4 +335,17 @@ export const anonymousTripSchema = z.object({
 });
 export type AnonymousTrip = z.infer<typeof anonymousTripSchema>;
 
+// Totals of the account that opened the most trips to anyone, private trips included
+// (the owner's choice): counts and country codes, never a title or a place.
+export const anonymousTripStatsSchema = z.object({
+  countries: z.array(z.string()),
+  totalTrips: z.number(),
+  totalDays: z.number(),
+  totalPlaces: z.number(),
+  totalDistanceKm: z.number(),
+});
+export type AnonymousTripStats = z.infer<typeof anonymousTripStatsSchema>;
+
 export const anonymousTripListResponseSchema = z.object({ trips: z.array(anonymousTripSchema) });
+// Null when no trip is open to anyone.
+export const anonymousTripStatsResponseSchema = z.object({ stats: anonymousTripStatsSchema.nullable() });
